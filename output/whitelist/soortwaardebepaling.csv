@@ -1,0 +1,39 @@
+uri,notatie,label
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_1,SWB_1,standaard
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_2,SWB_2,opgelost
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_3,SWB_3,totaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_5,SWB_5,gefilterd
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_7,SWB_7,multi totaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_8,SWB_8,multi opgelost
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_13,SWB_13,chloor oxydeerbaar
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_14,SWB_14,niet-chloor oxydeerbaar
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_15,SWB_15,ontbindbare
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_16,SWB_16,vrij
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_17,SWB_17,anorganisch totaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_18,SWB_18,organisch gefiltreerd
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_19,SWB_19,organisch totaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_22,SWB_22,vrijstelbaar in zwak zuur
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_25,SWB_25,organisch
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_26,SWB_26,totaal incl. oxiden
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_42,SWB_42,organisch niet purgeerbaar
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_43,SWB_43,organisch opgelost
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_44,SWB_44,organisch niet vluchtig totaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_45,SWB_45,organisch niet vluchtig opgelost
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_48,SWB_48,adsorbeerbaar
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_49,SWB_49,extraheerbaar
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_50,SWB_50,purgeerbaar
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_51,SWB_51,vluchtig
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_52,SWB_52,anorganisch
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_53,SWB_53,anorganisch opgelost
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_54,SWB_54,opgelost na 120h
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_71,SWB_71,opgelost na Zahn Wellens
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_72,SWB_72,waterdamp vluchtig
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_73,SWB_73,anorganisch gefiltreerd
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_74,SWB_74,totaal gefiltreerd
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_78,SWB_78,elementair
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_82,SWB_82,enkel gasvormig
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_84,SWB_84,Eluaat
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_85,SWB_85,Eluaat LS0.1
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_86,SWB_86,Eluaat LS0.2
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_87,SWB_87,Eluaat LS0.5
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_89,SWB_89,Eluaat LS10

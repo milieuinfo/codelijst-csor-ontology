@@ -1,0 +1,36 @@
+# config.yml — configuratie van de sorteerpipeline (zie README.md)
+
+# Ontologie en criteria (bron van waarheid voor de definities en de deterministische regels)
+ontologie: src/main/resources/be/vlaanderen/omgeving/data/ns/csor/csor.ttl
+criteria: src/main/resources/be/vlaanderen/omgeving/data/ns/csor/csor-criteria.ttl
+
+# Bron: het VOLLEDIGE register, per codelijst-repo op een vastgepinde commit.
+# De HEAD van die repo's is na publicatie gefilterd; daarom nooit 'HEAD' of 'main' gebruiken.
+# Een nieuwe registerversie opnemen = de sha hieronder ophogen.
+bron:
+  basismap: ..   # relatief t.o.v. dit project: /Volumes/Code/git/csor
+  pad: src/main/resources/be/vlaanderen/omgeving/data/id/conceptscheme/csor/{naam}/{naam}.ttl
+  repos:
+    drager:                  {repo: codelijst-csor-drager,                  naam: drager,                 commit: 9a628af2d3aa}
+    eenheid:                 {repo: codelijst-csor-eenheid,                 naam: eenheid,                commit: a21fd7e25071}
+    kwalificeerbaaraspect:   {repo: codelijst-csor-kwalificeerbaar-aspect,  naam: kwalificeerbaaraspect,  commit: 075599f41d59}
+    kwantificeerbaaraspect:  {repo: codelijst-csor-kwantificeerbaar-aspect, naam: kwantificeerbaaraspect, commit: 9e03e8a7cba7}
+    natuurkundigedimensie:   {repo: codelijst-csor-natuurkundige-dimensie,  naam: natuurkundigedimensie,  commit: 6eac7c5eef76}
+    parameter:               {repo: codelijst-csor-parameter,               naam: parameter,              commit: 2be76bb99f03}
+    parameteraspect:         {repo: codelijst-csor-parameteraspect,         naam: parameteraspect,        commit: fa5e334183a3}
+    resultaattype:           {repo: codelijst-csor-resultaat-type,          naam: resultaattype,          commit: 63bf37805ea3}
+    soortwaardebepaling:     {repo: codelijst-csor-soort-waardebepaling,    naam: soortwaardebepaling,    commit: dc0ebe0d9899}
+    variabele:               {repo: codelijst-csor-variabele,               naam: variabele,              commit: c05157059772}
+
+# Lokale modellen (llama-swap, OpenAI-compatibel). Ingevuld na installatie (Deel A).
+llm:
+  endpoint: http://127.0.0.1:8080/v1
+  modellen: [qwen3.8-27b-direct, muse-glimmer-30b-direct]   # namen in llama-swap; leeg = s03 overgeslagen
+  temperature: 0
+  seed: 42
+  timeout_s: 600
+
+# Drempels
+ijking:
+  min_overeenstemming_consensus: 0.90   # daaronder gaat alle modeluitvoer naar review
+  min_gecontroleerd: 30            # minimum aantal nagekeken regels in ijkset.csv voor de drempel

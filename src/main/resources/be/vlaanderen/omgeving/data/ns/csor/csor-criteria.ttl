@@ -1,0 +1,301 @@
+@prefix csor:    <https://data.omgeving.vlaanderen.be/ns/csor#> .
+@prefix srt:     <https://data.omgeving.vlaanderen.be/ns/csor-sortering#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix iadopt:  <https://w3id.org/iadopt/ont/> .
+
+#################################################################
+# csor-criteria.ttl — sortering van de CSOR-elementen volgens csor.ttl
+#
+# Drie delen:
+#   1. BESTEMMINGEN   doelklassen buiten de CSOR-codelijsten (procedure, project, ...), met een
+#                     definitie, zodat de taalkundige stap ze kan kiezen;
+#   2. CODELIJSTEN    per conceptschema welke doelklassen er thuishoren (srt:toegelatenKlasse)
+#                     en welke klassen de taalkundige stap mag kiezen (srt:kandidaatKlasse);
+#   3. CRITERIA       deterministische regels als SPARQL. Elke regel geeft per element een
+#                     doelklasse. Sterkte:
+#                       srt:Hard      beslist (tenzij een andere harde regel iets anders zegt:
+#                                     dan review);
+#                       srt:Standaard beslist alleen als geen harde regel het element raakt;
+#                       srt:Signaal   beslist niet, maar gaat als hint mee naar de taalkundige
+#                                     stap en in de tabel.
+#
+# Een criterium-query is een SELECT met ?element (verplicht), en optioneel ?doelconcept (een
+# bestaand concept waar het element naartoe kan) en ?reden (tekst). Prefixen csor, srt, skos,
+# owl, rdf en rdfs zijn beschikbaar. Elke regel verwijst met dcterms:source naar de definitie
+# in csor.ttl waaruit hij volgt.
+#################################################################
+
+srt:
+    a owl:Ontology ;
+    rdfs:label "CSOR-sortering: bestemmingen, codelijsten en criteria"@nl ;
+    owl:imports csor: ;
+    owl:versionInfo "0.1" ;
+    dcterms:modified "2026-12-11"^^xsd:date .
+
+#################################
+### 1. BESTEMMINGEN
+#################################
+
+srt:Bestemming a owl:Class ;
+    rdfs:label "Bestemming"@nl ;
+    skos:definition "Een doelklasse buiten de CSOR-codelijsten: het element hoort niet in een codelijst van het register maar ergens anders in het observatiemodel, of nergens."@nl .
+
+srt:Procedure a srt:Bestemming ;
+    rdfs:label "Procedure"@nl ;
+    skos:closeMatch sosa:Procedure ;
+    skos:definition "Hoe een waarde verkregen wordt: een analysemethode (GC-MS, LC-MS), een toets of bioassay (CALUX, Microtox, luminescentieremming), of een berekening (indexberekening). Hoort bij de observatie (sosa:usedProcedure), niet in de geobserveerde eigenschap."@nl ;
+    skos:example "SWB_75 LC-MS; SWB_76 GC-MS; SWB_83 Nieuwe indexberekening; een CALUX-toets als variabele."@nl .
+
+srt:Staalnametoestel a srt:Bestemming ;
+    rdfs:label "Staalnametoestel"@nl ;
+    skos:closeMatch sosa:Sampler ;
+    skos:definition "Het toestel waarmee een staal genomen wordt (passieve sampler, filter). Hoort bij de staalname (sosa:Sampler), niet bij de drager of de soort waardebepaling."@nl ;
+    skos:example "DR_4 passiveSamplingFilter; SWB_41 pesticiden sampler."@nl .
+
+srt:Project a srt:Bestemming ;
+    rdfs:label "Project"@nl ;
+    skos:closeMatch prov:Activity ;
+    skos:definition "Het kader of meetprogramma waarin gemeten werd. Hoort in de provenance van de observatie (prov:Activity), niet in de eigenschap."@nl ;
+    skos:example "SWB_64 MUC project; SWB_65 MUCd project."@nl .
+
+srt:Statistiek a srt:Bestemming ;
+    rdfs:label "Statistiek"@nl ;
+    skos:definition "Een statistische bewerking van waarden (gemiddelde, maximum, standaarddeviatie, percentiel). In I-ADOPT een statistische modifier bovenop de variabele (iadopt:hasStatisticalModifier), geen fractie of vorm en geen eigen variabele."@nl ;
+    skos:example "SWB_40 standaard deviatie; 'Maximale temperatuur' als variabele."@nl .
+
+srt:Afleiding a srt:Bestemming ;
+    rdfs:label "Afleiding"@nl ;
+    skos:closeMatch csor:ParameterAfleidingVeelterm, csor:ParameterAfleidingVerhouding, csor:ParameterAfleidingRWZIRendement ;
+    skos:definition "Een rekenregel tussen parameters: een som, een verschil, een verhouding of een rendement. Wordt gemodelleerd als parameterafleiding (csor:ParameterAfleiding*), niet als variabele of aspect."@nl ;
+    skos:example "BZV/N-verhouding; Rendement CZV tov influentbelasting; '= PFOStotaal - PFOS'."@nl .
+
+srt:Opsplitsen a srt:Bestemming ;
+    rdfs:label "Opsplitsen"@nl ;
+    skos:definition "Het element voegt in één label twee onderdelen van het observatiemodel samen die in verschillende codelijsten thuishoren, typisch een ding of fenomeen (variabele) met een grootheid (aspect). Het hoort als geheel in geen enkele codelijst: het wordt opgesplitst in bestaande of nieuwe concepten van de juiste codelijsten, en de parameters en parameteraspecten die ernaar verwijzen worden omgehangen."@nl ;
+    skos:scopeNote "Niet: een label dat enkel een grootheid of eigenschap benoemt, ook als die van het medium is (Temperatuur, pH, Geleidbaarheid): dat is een kwantificeerbaar aspect, met de drager als ObjectOfInterest. Niet: wanneer het tweede onderdeel een statistiek, een methode of toets, of een rekenregel is: dan gaan Statistiek, Procedure en Afleiding voor."@nl ;
+    skos:example "V_1709 Windrichting (fenomeen wind + aspect richting); V_1957 Windsnelheid, scalair (fenomeen wind + aspect snelheid)."@nl .
+
+srt:Verwijderen a srt:Bestemming ;
+    rdfs:label "Verwijderen"@nl ;
+    skos:definition "Het element benoemt niets dat in het observatiemodel een plaats heeft: een verzamelnaam ('PCB individueel'), een testconcept, een fout aangemaakt concept, of een waarde die niets benoemt ('geen')."@nl ;
+    skos:example "KWA_15 geen; KWA_146 Fout aangemaakt; PFAS individueel."@nl .
+
+srt:GeenBeperking a srt:Bestemming ;
+    rdfs:label "Geen beperking"@nl ;
+    skos:definition "De waarde 'standaard' in de soort waardebepaling: ze zegt dat er geen beperking tot een fractie of vorm is. Volgens csor:SoortWaardebepaling vervalt ze (geen beperking = geen waarde). OVERGANG: zolang parameters er nog naar verwijzen, blijft ze in de codelijst soortwaardebepaling toegelaten."@nl .
+
+#################################
+### 2. CODELIJSTEN
+### srt:toegelatenKlasse: een element van deze codelijst staat op zijn plaats als zijn
+###                       doelklasse hierbij hoort.
+### srt:kandidaatKlasse:  de klassen waaruit de taalkundige stap kiest voor een element van
+###                       deze codelijst. Bewust ruim: een element kan overal terechtkomen.
+#################################
+
+srt:Codelijst a owl:Class ;
+    rdfs:label "Codelijst"@nl ;
+    skos:definition "Een CSOR-conceptschema, met de doelklassen die erin thuishoren."@nl .
+
+srt:toegelatenKlasse a owl:ObjectProperty ; rdfs:domain srt:Codelijst .
+srt:kandidaatKlasse a owl:ObjectProperty ; rdfs:domain srt:Codelijst .
+srt:schema a owl:DatatypeProperty ; rdfs:domain srt:Codelijst ;
+    skos:definition "Naam van het conceptschema (laatste padsegment van de conceptschema-URI)."@nl .
+srt:taalkundig a owl:DatatypeProperty ; rdfs:domain srt:Codelijst ;
+    skos:definition "Waar als elementen die geen criterium raken, taalkundig beoordeeld worden; onwaar als ze dan rechtstreeks naar review gaan."@nl .
+
+srt:variabele a srt:Codelijst ; srt:schema "variabele" ; srt:taalkundig true ;
+    srt:toegelatenKlasse csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen .
+srt:drager a srt:Codelijst ; srt:schema "drager" ; srt:taalkundig true ;
+    srt:toegelatenKlasse csor:Drager .
+srt:soortwaardebepaling a srt:Codelijst ; srt:schema "soortwaardebepaling" ; srt:taalkundig true ;
+    srt:toegelatenKlasse csor:FractieOfVorm, srt:GeenBeperking .
+srt:kwantificeerbaaraspect a srt:Codelijst ; srt:schema "kwantificeerbaaraspect" ; srt:taalkundig true ;
+    srt:toegelatenKlasse csor:KwantificeerbaarAspect .
+srt:kwalificeerbaaraspect a srt:Codelijst ; srt:schema "kwalificeerbaaraspect" ; srt:taalkundig true ;
+    srt:toegelatenKlasse csor:KwalificeerbaarAspect .
+srt:natuurkundigedimensie a srt:Codelijst ; srt:schema "natuurkundigedimensie" ; srt:taalkundig true ;
+    srt:toegelatenKlasse csor:NatuurkundigeDimensie .
+srt:eenheid a srt:Codelijst ; srt:schema "eenheid" ; srt:taalkundig false ;
+    srt:toegelatenKlasse csor:Eenheid .
+srt:resultaattype a srt:Codelijst ; srt:schema "resultaattype" ; srt:taalkundig false ;
+    srt:toegelatenKlasse csor:Resultaattype .
+srt:parameter a srt:Codelijst ; srt:schema "parameter" ; srt:taalkundig false ;
+    srt:toegelatenKlasse csor:Parameter .
+srt:parameteraspect a srt:Codelijst ; srt:schema "parameteraspect" ; srt:taalkundig false ;
+    srt:toegelatenKlasse csor:ParameterAspect .
+
+# Kandidaatklassen voor de taalkundige stap: dezelfde lijst voor alle getoetste codelijsten.
+srt:variabele srt:kandidaatKlasse
+        csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
+        csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
+        csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
+        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+srt:drager srt:kandidaatKlasse
+        csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
+        csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
+        csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
+        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+srt:soortwaardebepaling srt:kandidaatKlasse
+        csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
+        csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
+        csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
+        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+srt:kwantificeerbaaraspect srt:kandidaatKlasse
+        csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
+        csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
+        csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
+        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+srt:kwalificeerbaaraspect srt:kandidaatKlasse
+        csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
+        csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
+        csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
+        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+srt:natuurkundigedimensie srt:kandidaatKlasse
+        csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
+        csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
+        csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
+        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+
+#################################
+### 3. CRITERIA
+#################################
+
+srt:Criterium a owl:Class ;
+    rdfs:label "Criterium"@nl ;
+    skos:definition "Een deterministische regel die elementen van één codelijst een doelklasse geeft."@nl .
+srt:Sterkte a owl:Class .
+srt:Hard a srt:Sterkte ; rdfs:label "hard"@nl .
+srt:Standaard a srt:Sterkte ; rdfs:label "standaard"@nl .
+srt:Signaal a srt:Sterkte ; rdfs:label "signaal"@nl .
+srt:codelijst a owl:ObjectProperty ; rdfs:domain srt:Criterium ; rdfs:range srt:Codelijst .
+srt:doelklasse a owl:ObjectProperty ; rdfs:domain srt:Criterium .
+srt:sterkte a owl:ObjectProperty ; rdfs:domain srt:Criterium ; rdfs:range srt:Sterkte .
+srt:query a owl:DatatypeProperty ; rdfs:domain srt:Criterium .
+
+# --- variabele ------------------------------------------------------------------------------
+
+srt:stof-inchikey a srt:Criterium ;
+    rdfs:label "variabele met InChIKey is een stof"@nl ;
+    skos:definition "Een InChIKey wordt uit één chemische structuur berekend: de variabele is een stof (of een isomeermengsel, dat als stofgroep ook een variabele is)."@nl ;
+    dcterms:source csor:Stof, csor:inchikey ;
+    srt:codelijst srt:variabele ; srt:doelklasse csor:Stof ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element csor:inchikey ?ik . }""" .
+
+srt:stof-cas a srt:Criterium ;
+    rdfs:label "variabele met CAS-nummer maar zonder InChIKey is wellicht chemisch"@nl ;
+    skos:definition "Een CAS-nummer zegt enkel dat iets als stof of materiaal geïdentificeerd wordt: meestal een stof, mengsel of stofgroep, maar het CAS-register bevat ook mineralen, UVCB's (extracten, aardoliefracties), eiwitten en zelfs micro-organismen (Bacillus thuringiensis, 68038-71-1). Daarom geen harde regel: het nummer gaat als hint mee naar de taalkundige stap. Variabelen met CAS én InChIKey beslist srt:stof-inchikey al."@nl ;
+    dcterms:source csor:Stof, csor:cas ;
+    srt:codelijst srt:variabele ; srt:doelklasse csor:Stof ; srt:sterkte srt:Signaal ;
+    srt:query """SELECT ?element ?reden WHERE { ?element csor:cas ?cas . FILTER NOT EXISTS { ?element csor:inchikey ?ik } BIND(CONCAT("CAS ", STR(?cas), " zonder InChIKey") AS ?reden) }""" .
+
+srt:variabele-verzamelnaam a srt:Criterium ;
+    rdfs:label "verzamelnaam 'individueel'"@nl ;
+    skos:definition "Een label met 'individueel' benoemt geen ding maar de verzameling van afzonderlijke stoffen; het is geen ObjectOfInterest."@nl ;
+    dcterms:source csor:Variabele, srt:Verwijderen ;
+    srt:codelijst srt:variabele ; srt:doelklasse srt:Verwijderen ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:prefLabel ?l . FILTER(REGEX(STR(?l), "individueel", "i")) }""" .
+
+srt:variabele-is-aspectlabel a srt:Criterium ;
+    rdfs:label "label van de variabele is het label van een kwantificeerbaar aspect"@nl ;
+    skos:definition "Een variabele met hetzelfde label als een kwantificeerbaar aspect is wellicht een eigenschap (een grootheid), geen ding. Geen harde regel: ook het aspect zelf kan verkeerd zijn (bezinkbare stoffen, neerslag)."@nl ;
+    dcterms:source csor:Variabele, csor:KwantificeerbaarAspect ;
+    srt:codelijst srt:variabele ; srt:doelklasse csor:KwantificeerbaarAspect ; srt:sterkte srt:Signaal ;
+    srt:query """SELECT ?element ?doelconcept WHERE {
+        ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/variabele> ; skos:prefLabel ?l .
+        ?doelconcept skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/kwantificeerbaaraspect> ; skos:prefLabel ?l2 .
+        FILTER(LCASE(STR(?l)) = LCASE(STR(?l2)))
+    }""" .
+
+# --- drager ---------------------------------------------------------------------------------
+
+srt:drager-deeltjesfractie a srt:Criterium ;
+    rdfs:label "PM10, PM2.5 en TSP als drager zijn een beperking"@nl ;
+    skos:definition "Een deeltjesfractie is geen drager maar een beperking (FractieOfVorm) op de drager lucht."@nl ;
+    dcterms:source csor:Drager, csor:FractieOfVorm ;
+    srt:codelijst srt:drager ; srt:doelklasse csor:FractieOfVorm ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/drager> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "^(PM ?10|PM ?2[.,]5|TSP)$", "i")) }""" .
+
+srt:drager-staalnametoestel a srt:Criterium ;
+    rdfs:label "sampler of filter als drager is een staalnametoestel"@nl ;
+    dcterms:source csor:Drager, srt:Staalnametoestel ;
+    srt:codelijst srt:drager ; srt:doelklasse srt:Staalnametoestel ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/drager> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "sampl|filter", "i")) }""" .
+
+# --- soort waardebepaling -------------------------------------------------------------------
+
+srt:swb-standaard a srt:Criterium ;
+    rdfs:label "'standaard' is geen beperking"@nl ;
+    dcterms:source csor:SoortWaardebepaling, srt:GeenBeperking ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse srt:GeenBeperking ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(LCASE(STR(?l)) = "standaard") }""" .
+
+srt:swb-eindpunt a srt:Criterium ;
+    rdfs:label "ecotoxicologisch eindpunt (EC50, LC50) is een grootheid"@nl ;
+    skos:definition "Een eindpunt met blootstellingsduur is een eigen grootheid (kwantificeerbaar aspect), geen fractie of vorm."@nl ;
+    dcterms:source csor:SoortWaardebepaling, csor:KwantificeerbaarAspect ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse csor:KwantificeerbaarAspect ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "^[EL]C50", "i")) }""" .
+
+srt:swb-analysemethode a srt:Criterium ;
+    rdfs:label "analysemethode is een procedure"@nl ;
+    dcterms:source csor:SoortWaardebepaling, srt:Procedure ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse srt:Procedure ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "^(GC|LC)-MS$|berekening", "i")) }""" .
+
+srt:swb-project a srt:Criterium ;
+    rdfs:label "project is provenance"@nl ;
+    skos:definition "Enkel waarden die alleen een project noemen; een fractie plus project ('organisch niet purgeerbaar MUC-project') gaat naar de taalkundige stap."@nl ;
+    dcterms:source csor:SoortWaardebepaling, srt:Project ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse srt:Project ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "^MUCd? project$", "i")) }""" .
+
+srt:swb-staalnametoestel a srt:Criterium ;
+    rdfs:label "sampler is een staalnametoestel"@nl ;
+    dcterms:source csor:SoortWaardebepaling, srt:Staalnametoestel ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse srt:Staalnametoestel ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "sampler", "i")) }""" .
+
+srt:swb-statistiek a srt:Criterium ;
+    rdfs:label "statistiek is een statistische modifier"@nl ;
+    dcterms:source csor:SoortWaardebepaling, srt:Statistiek ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse srt:Statistiek ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "deviatie|gemiddelde|percentiel|maximum|minimum", "i")) }""" .
+
+# --- aspecten -------------------------------------------------------------------------------
+
+srt:aspect-benoemt-niets a srt:Criterium ;
+    rdfs:label "aspect dat niets benoemt"@nl ;
+    dcterms:source csor:KwantificeerbaarAspect, srt:Verwijderen ;
+    srt:codelijst srt:kwantificeerbaaraspect ; srt:doelklasse srt:Verwijderen ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/kwantificeerbaaraspect> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "^(geen|fout aangemaakt)$", "i")) }""" .
+
+# --- codelijsten zonder taalkundige toets ---------------------------------------------------
+# Deze codelijsten worden niet inhoudelijk gesorteerd: hun klasse volgt uit de structuur.
+# Parameters en parameteraspecten krijgen hun status pas in s06 (doorrekening).
+
+srt:eenheid-standaard a srt:Criterium ;
+    rdfs:label "eenheid"@nl ;
+    srt:codelijst srt:eenheid ; srt:doelklasse csor:Eenheid ; srt:sterkte srt:Standaard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/eenheid> . FILTER NOT EXISTS { ?element a skos:Collection } }""" .
+
+srt:resultaattype-standaard a srt:Criterium ;
+    rdfs:label "resultaattype"@nl ;
+    srt:codelijst srt:resultaattype ; srt:doelklasse csor:Resultaattype ; srt:sterkte srt:Standaard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/resultaattype> . }""" .
+
+srt:parameter-standaard a srt:Criterium ;
+    rdfs:label "parameter"@nl ;
+    srt:codelijst srt:parameter ; srt:doelklasse csor:Parameter ; srt:sterkte srt:Standaard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameter> . }""" .
+
+srt:parameteraspect-standaard a srt:Criterium ;
+    rdfs:label "parameteraspect"@nl ;
+    srt:codelijst srt:parameteraspect ; srt:doelklasse csor:ParameterAspect ; srt:sterkte srt:Standaard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> . }""" .

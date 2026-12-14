@@ -1,0 +1,972 @@
+@prefix csor:    <https://data.omgeving.vlaanderen.be/ns/csor#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix pubchemrdf: <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/> .
+@prefix iadopt:  <https://w3id.org/iadopt/ont/> .
+
+#################################################################
+# csor.ttl — de CSOR-ontologie (codelijst-csor-ontology)
+#
+# Dit bestand is de bron van waarheid voor de klassen van het CSO-register en hun definities.
+# De sorteerpipeline (pipeline/) leest de skos:definition, skos:scopeNote en skos:example van
+# elke klasse en toetst daaraan elk element van de codelijsten. Een definitie aanscherpen is dus
+# meteen een wijziging aan de toetsing: de volgende run toont welke elementen verschuiven.
+#
+# OPBOUW VAN EEN DEFINITIE
+#   skos:definition  wat het is (genus) en wat het onderscheidt van de andere klassen
+#   skos:scopeNote   wat er niet onder valt, met concrete voorbeelden uit het register
+#   skos:example     typische instanties
+#   rdfs:comment     beschrijving van de huidige praktijk (niet normatief)
+#
+# HERKOMST (versie 0.1, 2026-12-11)
+#   Klassen, properties, restricties en definities overgenomen uit de werkversie
+#   csor-testing/model_herwerking/ontologie/csor-model.ttl (2026-11-18), zonder de open
+#   modelvragen en zonder verwijzingen naar bevindingen. Wijzigingen worden voortaan hier
+#   gedaan en in CHANGELOG.md bijgehouden.
+#################################################################
+
+#################################
+### ONTOLOGY
+#################################
+
+csor:
+    a owl:Ontology ;
+    rdfs:label "CSOR-ontologie"@nl ;
+    rdfs:comment "Ontologie voor de codelijsten van het Vlaamse CSO-register (chemische stoffen en omgevingsparameters): variabelen, dragers, soorten waardebepaling, aspecten, natuurkundige dimensies, eenheden, parameters, parameteraspecten en afleidingen. De definities zijn normatief: de sorteerpipeline toetst elk element eraan."@nl ;
+    owl:versionInfo "0.4" ;
+    dcterms:modified "2026-12-11"^^xsd:date .
+
+#################################
+### CLASSES
+#################################
+
+csor:Drager
+    a owl:Class ;
+    rdfs:label "Drager"@nl ;
+    rdfs:comment "Een drager beschrijft het medium waarin het kenmerk geobserveerd wordt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:Eenheid
+    a owl:Class ;
+    rdfs:label "Eenheid"@nl ;
+    rdfs:comment "Een maat waarin een natuurkundige dimensie of een kwantificeerbaar aspect numeriek kan worden uitgedrukt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:KwalificeerbaarAspect
+    a owl:Class ;
+    rdfs:label "KwalificeerbaarAspect"@nl ;
+    rdfs:comment "Een kwalificeerbaar aspect drukt uit dat de waarde die aan een observatie kan worden toegekend, beperkt is tot classificaties opgenomen in een elders gepubliceerde lijst."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:KwantificeerbaarAspect
+    a owl:Class ;
+    rdfs:label "KwantificeerbaarAspect"@nl ;
+    rdfs:comment "Een kwantificeerbaar aspect duidt aan wat de interpretatie is van de numerieke waarde van een meting binnen een natuurkundige dimensie."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:NatuurkundigeDimensie
+    a owl:Class ;
+    rdfs:label "NatuurkundigeDimensie"@nl ;
+    rdfs:comment "Een natuurkundige dimensie duidt aan welke grootheid gebruikt wordt om de observatie te doen."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:OrganisatieSpecifiekeReferentie
+    a owl:Class ;
+    rdfs:label "OrganisatieSpecifiekeReferentie"@nl ;
+    rdfs:comment "Een referentie naar een concept die specifiek is voor een bepaalde organisatie (bv. een legacy-identifier). Modelleert de referentie zelf als een apart object; de eigenlijke gegevens (waarde, auteur, type) worden uitgedrukt met externe properties (prov:, dc:, dcterms:), zie CLASS RESTRICTIONS."@nl ;
+    rdfs:isDefinedBy csor: .
+
+csor:Parameter
+    a owl:Class ;
+    rdfs:label "Parameter"@nl ;
+    rdfs:comment "Een parameter specificeert een soort uitspraak over een variabele door deze te koppelen aan de context waarin de observatie gebeurt (drager) en de wijze waarop de observatie gebeurt (soort waardebepaling)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:ParameterAfleidingRWZIRendement
+    a owl:Class ;
+    rdfs:label "ParameterAfleidingRWZIRendement"@nl ;
+    rdfs:comment "Een afleiding van een parameter op basis van RWZI-rendement (het rendement van een rioolwaterzuiveringsinstallatie): koppelt een bron- en een doelparameter."@nl ;
+    rdfs:isDefinedBy csor: .
+
+csor:ParameterAfleidingVeelterm
+    a owl:Class ;
+    rdfs:label "ParameterAfleidingVeelterm"@nl ;
+    rdfs:comment "Een afleiding van een doelparameter als optelling van meerdere termen (zie csor:VeeltermParameterTerm) — een veelterm."@nl ;
+    rdfs:isDefinedBy csor: .
+
+csor:ParameterAfleidingVerhouding
+    a owl:Class ;
+    rdfs:label "ParameterAfleidingVerhouding"@nl ;
+    rdfs:comment "Een afleiding van een doelparameter als verhouding (teller/noemer) tussen twee termen."@nl ;
+    rdfs:isDefinedBy csor: .
+
+csor:ParameterAspect
+    a owl:Class ;
+    rdfs:label "ParameterAspect"@nl ;
+    rdfs:comment "Een parameteraspect geeft de manier aan waarop de waarde van een parameter is uitgedrukt. Elk parameteraspect koppelt een parameter aan een kwantificeerbaar of kwalificeerbaar aspect."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:ParameterAspectOmzetting
+    a owl:Class ;
+    rdfs:label "ParameterAspectOmzetting"@nl ;
+    rdfs:comment "Definieert de omzetting tussen twee parameteraspecten, elk met hun eigen eenheid, en de conversiefactor tussen beide."@nl ;
+    rdfs:isDefinedBy csor: .
+
+csor:ParameterTerm
+    a owl:Class ;
+    rdfs:label "ParameterTerm"@nl ;
+    rdfs:comment "Een term binnen een verhoudingsafleiding van een parameter (teller of noemer, zie csor:heeftTeller/csor:heeftNoemer). Blanke-knoop-klasse."@nl ;
+    rdfs:isDefinedBy csor: .
+
+csor:Resultaattype
+    a owl:Class ;
+    rdfs:label "Resultaattype"@nl ;
+    rdfs:comment "Het type resultaat dat voor een parameter of observatie gebruikt wordt. Erratum: eerdere schemaversies declareerden deze klasse als `ResultaatType` (hoofdletter T); die spelling heeft nul instanties in de echte data en is hier niet aangehouden."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:SoortWaardebepaling
+    a owl:Class ;
+    rdfs:label "SoortWaardebepaling"@nl ;
+    rdfs:comment "De wijze waarop de observatie of waardebepaling gebeurt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:Variabele
+    a owl:Class ;
+    rdfs:label "Variabele"@nl ;
+    rdfs:comment "Een variabele beschrijft waarover een observatie of uitspraak gebeurt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf skos:Concept .
+
+csor:VeeltermParameterTerm
+    a owl:Class ;
+    rdfs:label "VeeltermParameterTerm"@nl ;
+    rdfs:comment "Een term binnen een veelterm-afleiding van een parameter (zie csor:heeftTerm) — niet elke term is verplicht om de optelling te mogen maken (zie csor:verplicht). Blanke-knoop-klasse."@nl ;
+    rdfs:isDefinedBy csor: .
+
+#################################
+### PROPERTIES — GENERIEK
+#################################
+
+csor:symbool
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Symbool"@nl ;
+    rdfs:comment "Symbool dat gebruikt wordt om het concept weer te geven."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+#################################
+### PROPERTIES — EENHEDEN / ASPECTEN / DIMENSIES
+#################################
+
+csor:toepasbareEenheid
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Toepasbare eenheid"@nl ;
+    rdfs:comment "Eenheid die toepasbaar is voor een specifiek kwantificeerbaar aspect."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Eenheid ;
+    owl:inverseOf csor:heeftKwantificeerbaarAspect .
+
+csor:heeftKwantificeerbaarAspect
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "heeft kwantificeerbaar aspect"@nl ;
+    rdfs:comment "Geeft op een eenheid de kwantificeerbare aspecten waarvoor deze eenheid toepasbaar is. Inverse van csor:toepasbareEenheid — bevestigd doordat beide richtingen exact hetzelfde aantal koppelingen (383) tellen in de echte data."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:KwantificeerbaarAspect .
+
+csor:heeftNatuurkundigeDimensie
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Natuurkundige dimensie"@nl ;
+    rdfs:comment "De link met de natuurkundige dimensie. Wordt zowel op csor:Eenheid als csor:KwantificeerbaarAspect gebruikt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:NatuurkundigeDimensie .
+
+csor:conversiefactor
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Conversiefactor"@nl ;
+    rdfs:comment "Factor waarmee gerekend kan worden om van een bron- naar een doel-eenheid of -parameteraspect te gaan. Wordt gebruikt op csor:Eenheid (eenheidsconversie) en csor:ParameterAspectOmzetting (parameteraspect-omzetting)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:decimal .
+
+csor:referentieEenheid
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Referentie-eenheid"@nl ;
+    rdfs:comment "De referentie-eenheid van de natuurkundige dimensie."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Eenheid .
+
+csor:uitgedruktIn
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Uitgedrukt in"@nl ;
+    rdfs:comment "De variabele waarin het resultaat van een kwantificeerbaar aspect uitgedrukt wordt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Variabele .
+
+csor:kwantificeerbaarAspectType
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Kwantificeerbaar aspect type"@nl ;
+    rdfs:comment "Mogelijke waarden, bijvoorbeeld INDIVIDUELE_OBSERVATIE of VRACHT."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:classificatielijst
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Referentie naar classificatielijst"@nl ;
+    rdfs:comment "De referentie naar een codelijst met geldige classificatiewaarden voor dit kwalificeerbaar aspect. Gedeclareerd maar nul instanties in de huidige data — zie ontwerpprincipe hierboven."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range rdfs:Resource .
+
+#################################
+### PROPERTIES — RESULTATEN
+#################################
+
+csor:heeftResultaattype
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Resultaattype"@nl ;
+    rdfs:comment "De link met het resultaattype. Wordt gebruikt op csor:KwantificeerbaarAspect en csor:KwalificeerbaarAspect."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Resultaattype .
+
+#################################
+### PROPERTIES — PARAMETER
+#################################
+
+csor:heeftVariabele
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Variabele"@nl ;
+    rdfs:comment "De variabele waarover de parameter een uitspraak doet."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Variabele .
+
+csor:heeftSoortWaardebepaling
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Soort waardebepaling"@nl ;
+    rdfs:comment "De wijze waarop de observatie of waardebepaling gebeurt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:SoortWaardebepaling .
+
+csor:heeftDrager
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Drager"@nl ;
+    rdfs:comment "De drager of context waarin de observatie gebeurt."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Drager .
+
+csor:heeftAfleiding
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "heeft afleiding"@nl ;
+    rdfs:comment "De afleiding die voor deze parameter gedefinieerd is."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range [ owl:unionOf ( csor:ParameterAfleidingVeelterm csor:ParameterAfleidingVerhouding csor:ParameterAfleidingRWZIRendement ) ] .
+
+csor:saroadCode
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Saroad-code"@nl ;
+    rdfs:comment "Saroad-code gekoppeld aan de parameter."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:cas
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "CAS-code"@nl ;
+    rdfs:comment "CAS Registry Number (Chemical Abstracts Service) van de stof waarover de variabele gaat."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:eea
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "EEA-code"@nl ;
+    rdfs:comment "EEA-code gekoppeld aan de variabele — empirisch vaak het EC/EINECS-nummer van de stof (zie scripts/check_variabele_identity.py::eea_ec_crosscheck)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:iupacNaam
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "IUPAC-naam"@nl ;
+    rdfs:comment "Gestandaardiseerde, unieke naam voor een chemische stof, opgesteld volgens de nomenclatuur van de International Union of Pure and Applied Chemistry (IUPAC)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:inchikey
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "InChIKey"@nl ;
+    rdfs:comment "De InChIKey: een gehashte, vaste-lengte (25 tekens) afgeleide van de volledige InChI-structuurcode (International Chemical Identifier), bedoeld om snel en ondubbelzinnig naar een chemische stof te kunnen zoeken in databanken. Niet te verwarren met de volledige InChI-string zelf (csor definieert daar momenteel geen apart veld voor)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:eionetDD
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "eionetDD-code"@nl ;
+    rdfs:comment "EionetDD-code gekoppeld aan de parameter. Gedeclareerd maar nul instanties in de huidige data — zie ontwerpprincipe hierboven."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string .
+
+csor:verkorteNotatie
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Verkorte notatie"@nl ;
+    rdfs:comment "Samengestelde omschrijving op basis van de variabele- en soortwaardebepaling-omschrijving (zonder de drageromschrijving)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf skos:altLabel .
+
+#################################
+### PROPERTIES — PARAMETERASPECT
+#################################
+
+csor:heeftParameter
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Heeft parameter"@nl ;
+    rdfs:comment "De parameter die gekoppeld is aan dit parameteraspect."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Parameter .
+
+csor:heeftParameterAspect
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "heeft parameteraspect"@nl ;
+    rdfs:comment "Een parameteraspect gekoppeld aan de parameter. Inverse van csor:heeftParameter — bevestigd doordat het totaal aantal koppelingen in beide richtingen overeenkomt (8547)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:ParameterAspect ;
+    owl:inverseOf csor:heeftParameter .
+
+csor:geldigTot
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Is geldig tot"@nl ;
+    rdfs:comment "De datum tot wanneer dit concept geldig is/was; leeg voor concepten zonder gekende einddatum."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dcterms:valid .
+
+csor:heeftAspect
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Heeft aspect"@nl ;
+    rdfs:comment "Het aspect dat gekoppeld is aan dit parameteraspect."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range [ owl:unionOf ( csor:KwantificeerbaarAspect csor:KwalificeerbaarAspect ) ] .
+
+#################################
+### PROPERTIES — PARAMETERASPECTOMZETTING
+#################################
+
+csor:heeftBronParameterAspect
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Parameteraspect van"@nl ;
+    rdfs:comment "Het bron-parameteraspect van de omzetting."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:ParameterAspect .
+
+csor:heeftDoelParameterAspect
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Parameteraspect naar"@nl ;
+    rdfs:comment "Het doel-parameteraspect van de omzetting."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:ParameterAspect .
+
+csor:heeftBronEenheid
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Eenheid van"@nl ;
+    rdfs:comment "De bron-eenheid van de omzetting."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Eenheid .
+
+csor:heeftDoelEenheid
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Eenheid naar"@nl ;
+    rdfs:comment "De doel-eenheid van de omzetting."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Eenheid .
+
+csor:omkeerbaar
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Omkeerbaar"@nl ;
+    rdfs:comment "Geeft aan of een omzetting tussen parameteraspecten in beide richtingen mag gebeuren."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:boolean .
+
+#################################
+### PROPERTIES — AFLEIDINGEN
+#################################
+
+csor:heeftDoelParameter
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "heeft doelparameter"@nl ;
+    rdfs:comment "De parameter waarvoor een omzetting, afleiding of mapping gedefinieerd wordt (de target/output-parameter). Wordt gebruikt op csor:ParameterAfleidingVeelterm, csor:ParameterAfleidingVerhouding, csor:ParameterAfleidingRWZIRendement en csor:ParameterAspectOmzetting."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Parameter .
+
+csor:heeftBronParameter
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "heeft bronparameter"@nl ;
+    rdfs:comment "Een parameter die als invoer gebruikt wordt in een afleiding, term of berekening (de source/input-parameter). Wordt gebruikt op csor:VeeltermParameterTerm en rechtstreeks op csor:ParameterAfleidingRWZIRendement."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:Parameter .
+
+csor:heeftTerm
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "Term"@nl ;
+    rdfs:comment "Een term die deel uitmaakt van een veelterm-afleiding."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:VeeltermParameterTerm .
+
+csor:heeftTeller
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "teller"@nl ;
+    rdfs:comment "De term die de teller vormt in een parameterafleiding als verhouding."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:ParameterTerm .
+
+csor:heeftNoemer
+    a owl:ObjectProperty, rdf:Property ;
+    rdfs:label "noemer"@nl ;
+    rdfs:comment "De term die de noemer vormt in een parameterafleiding als verhouding."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range csor:ParameterTerm .
+
+csor:factor
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "Factor"@nl ;
+    rdfs:comment "Multiplicatieve constante die de grootte of schaal van een term bepaalt binnen een veelterm-afleiding."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:decimal .
+
+csor:verplicht
+    a owl:DatatypeProperty, rdf:Property ;
+    rdfs:label "verplicht"@nl ;
+    rdfs:comment "Duidt aan of deze term verplicht is in een veelterm-afleiding (niet elke term hoeft aanwezig te zijn om de optelling te mogen maken)."@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:range xsd:boolean .
+
+#################################
+### CLASS RESTRICTIONS
+###
+### Per-klasse cardinaliteits-/bereikrestricties, afgeleid uit de werkelijke instantiedata
+###. Enkel restricties die door de data ondubbelzinnig
+### ondersteund worden; geen restricties voor csor:ParameterTerm/csor:VeeltermParameterTerm zelf
+### (blanke-knoop-caveat) en geen restricties voor properties die bij minder dan ~90% van de
+### instanties voorkomen (die blijven optioneel, enkel via rdfs:range getypeerd).
+#################################
+
+csor:Eenheid rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftNatuurkundigeDimensie ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftKwantificeerbaarAspect ; owl:minCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:conversiefactor ; owl:maxCardinality 1 ] .
+
+csor:KwalificeerbaarAspect rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftResultaattype ; owl:cardinality 1 ] .
+
+csor:KwantificeerbaarAspect rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftNatuurkundigeDimensie ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:toepasbareEenheid ; owl:minCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftResultaattype ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:kwantificeerbaarAspectType ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:uitgedruktIn ; owl:maxCardinality 1 ] .
+
+csor:NatuurkundigeDimensie rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:referentieEenheid ; owl:cardinality 1 ] .
+
+csor:OrganisatieSpecifiekeReferentie rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty prov:value ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty dc:type ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty dc:subject ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty dc:creator ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty dcterms:creator ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty dcterms:references ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty skos:prefLabel ; owl:cardinality 1 ] .
+
+csor:Parameter rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftDrager ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftVariabele ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftParameterAspect ; owl:minCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:saroadCode ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:cas ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:eea ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:geldigTot ; owl:maxCardinality 1 ] .
+
+csor:ParameterAfleidingRWZIRendement rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftBronParameter ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftDoelParameter ; owl:cardinality 1 ] .
+
+csor:ParameterAfleidingVeelterm rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftTerm ; owl:minCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftDoelParameter ; owl:cardinality 1 ] .
+
+csor:ParameterAfleidingVerhouding rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftDoelParameter ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftTeller ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftNoemer ; owl:cardinality 1 ] .
+
+csor:ParameterAspect rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftAspect ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftParameter ; owl:cardinality 1 ] .
+
+csor:ParameterAspectOmzetting rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:heeftBronParameterAspect ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftDoelParameterAspect ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftBronEenheid ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftDoelEenheid ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftDoelParameter ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:omkeerbaar ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:conversiefactor ; owl:cardinality 1 ] .
+
+csor:Variabele rdfs:subClassOf
+    [ a owl:Restriction ; owl:onProperty csor:cas ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:inchikey ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:iupacNaam ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:eea ; owl:maxCardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/compound> ; owl:maxCardinality 1 ] .
+
+#################################
+### AXIOMS
+#################################
+
+# Elke instantie behoort tot precies één van de 17 CSOR-klassen (empirisch geverifieerd: 0 van de
+# 274.931 triples typeert een subject als meer dan één van deze klassen tegelijk).
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        csor:Drager
+        csor:Eenheid
+        csor:KwalificeerbaarAspect
+        csor:KwantificeerbaarAspect
+        csor:NatuurkundigeDimensie
+        csor:OrganisatieSpecifiekeReferentie
+        csor:Parameter
+        csor:ParameterAfleidingRWZIRendement
+        csor:ParameterAfleidingVeelterm
+        csor:ParameterAfleidingVerhouding
+        csor:ParameterAspect
+        csor:ParameterAspectOmzetting
+        csor:ParameterTerm
+        csor:Resultaattype
+        csor:SoortWaardebepaling
+        csor:Variabele
+        csor:VeeltermParameterTerm
+    ) .
+
+#################################
+### DEFINITIES
+###
+### Strikte definities van het doelmodel, getoetst aan het volledige register.
+###
+### Opbouw van elke definitie: wat het is (genus) en wat het onderscheidt van de andere
+### klassen (differentia). Het model splitst een observatie in onafhankelijke dimensies:
+###
+###   WAT        Variabele            het bestanddeel: stof, stofgroep, organisme(groep)
+###                                   (I-ADOPT ObjectOfInterest)
+###   WAARIN     Drager               het medium, de matrix (I-ADOPT Matrix)
+###   WELK DEEL  SoortWaardebepaling  de fractie of vorm (I-ADOPT Constraint)
+###   GROOTHEID  KwantificeerbaarAspect / KwalificeerbaarAspect
+###                                   wat de waarde voorstelt (I-ADOPT Property)
+###
+###   Eenheid, analysemethode, staalnametoestel en project horen in de observatie
+###   (resultaat, sosa:usedProcedure, sosa:Sampler, provenance), niet in de eigenschap.
+###
+###   Parameter       = Variabele x Drager x SoortWaardebepaling   (combinatie uniek in de data)
+###   ParameterAspect = Parameter x Aspect                         (combinatie uniek in de data)
+###                   = sosa:observedProperty = iadopt:Variable
+###
+### Een begrip hoort in precies één dimensie. Een kenmerk zoals temperatuur of debiet is dus
+### een grootheid en geen variabele; het ObjectOfInterest is dan de drager zelf. Of
+### iets variabele of drager is, hangt af van zijn rol: water is drager bij 'DDT in
+### water' en kan bestanddeel zijn van de bodem.
+###
+### De klassen ParameterAfleidingVerhouding, ParameterAfleidingRWZIRendement, ParameterTerm,
+### ParameterAspectOmzetting en OrganisatieSpecifiekeReferentie komen niet in het
+### voorbeeldnetwerk voor; hun definities zijn rechtstreeks aan het register getoetst.
+#################################
+
+# --- WAT: variabele -------------------------------------------------------------------------
+
+csor:Variabele
+    skos:definition "Het ding waarvan een eigenschap geobserveerd wordt: een bestanddeel van de drager, namelijk een chemische stof, een omschreven groep van chemische stoffen, een organisme of omschreven groep van organismen, fysisch omschreven materiaal (zwevende deeltjes, minerale korrels, microplastics), of een natuurlijk fenomeen (wind, neerslag). De variabele benoemt enkel wát geobserveerd wordt: niet waarin (drager), niet welk deel, welke fractie of vorm (beperking: soort waardebepaling) en niet welke grootheid (aspect). In I-ADOPT het ObjectOfInterest (iadopt:hasObjectOfInterest)."@nl ;
+    skos:scopeNote "De grootheid hoort in het aspect, niet in de variabele. Niet op zijn plaats: (1) eigenschappen als variabele (Temperatuur, pH, Debiet, Volume, Geleidbaarheid): de eigenschap staat dan tweemaal in het parameteraspect, en het ObjectOfInterest is eigenlijk de drager; een eigenschap van een fenomeen in het label (Windrichting, Windsnelheid) hoort ook in het aspect: de variabele is dan het fenomeen (wind); (2) meetcondities, methoden of statistieken in het label (Geleidbaarheid (20°C), Microplastics (FTIR), Zwarte koolstof - 370 nm, Maximale Temperatuur); (3) toetsen (CALUX, Microtox: een procedure) en testorganismen (Daphnia magna, Danio rerio: de context van een ecotoxicologische toets, niet het onderwerp); (4) rekenregels (= PFOStotaal - PFOS) en verhoudingen of rendementen (BZV/N-verhouding, Rendement CZV tov influentbelasting): afleidingen; (5) verzamelnamen (PCB individueel, PFAS individueel). Grensgevallen: methodegedefinieerde grootheden (BZV, CZV, Kjeldahlstikstof, Droge stof, Vochtgehalte) en operationeel afgebakende fracties (Zwevende stoffen, PM10, korrelgrootte). Of iets variabele of drager is, hangt af van zijn rol in de observatie; binnen één parameter zijn variabele en drager verschillend. Een stof wordt geïdentificeerd met csor:cas, csor:inchikey of een PubChem-compound; een organisme heeft nu geen taxonverwijzing. Let op de naam: de CSOR-variabele is het I-ADOPT-ObjectOfInterest, terwijl een iadopt:Variable overeenkomt met een csor:ParameterAspect."@nl ;
+    skos:example "V_403 pp'-Dichloordifenyltrichloorethaan (stof, CAS 50-29-3); V_1256 Norfloxacine (stof); V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt) (stofgroep, zonder CAS); V_261 Escherichia Coli (organisme, geteld per volume water)."@nl .
+
+# --- WAARIN: drager -------------------------------------------------------------------------
+
+csor:Drager
+    skos:definition "Het medium (de matrix) waarin de variabele zich bevindt en waarin ze bemonsterd en geanalyseerd wordt: water, lucht, regen, het vaste deel van de aarde, biota. Een deeltjesfractie (PM10, PM2.5, TSP) is geen drager maar een beperking op de drager lucht. De drager bepaalt de context, niet wat geobserveerd wordt (variabele) en niet welke fractie of vorm (soort waardebepaling). In I-ADOPT de matrix (iadopt:hasMatrix)."@nl ;
+    skos:scopeNote "Een drager is een medium, geen staalnametoestel, staalnamewijze of proces. Niet op zijn plaats: passiveSamplingFilter (DR_4, een staalnametoestel: sosa:Sampler). Grensgevallen: bulk depositie (DR_10) en wet-only depositie (DR_13) noemen naast de matrix (neerslag) ook de staalnamewijze; materiaal (DR_14) is geen afgebakend medium. De drager is niet de sosa:FeatureOfInterest: die is het concrete waterlichaam, de lozing of het staal. Ook de specifieke matrix van een staal (afvalwater, oppervlaktewater) is een kenmerk van het staal en hoort niet in de drager. Is de geobserveerde eigenschap een eigenschap van het medium zelf (Temperatuur, pH), dan is de drager het ObjectOfInterest (iadopt:hasObjectOfInterest)."@nl ;
+    skos:example "DR_1 water; DR_2 vaste deel van de aarde; lucht bij 'lood in PM10', met PM10 als beperking op de drager."@nl .
+
+# --- HOE: soort waardebepaling --------------------------------------------------------------
+
+csor:SoortWaardebepaling
+    skos:definition "Een beperking die zegt welk deel, welke fractie of vorm van de variabele of van de drager bedoeld is, bv. opgelost, totaal, gefilterd, organisch, vrij, adsorbeerbaar, PM10 (aerodynamische diameter < 10 µm), korreldiameter 2-63 µm. Een parameter heeft nul of meer beperkingen; geen beperking is geen waarde ('standaard' vervalt). Criterium: een beperking verandert wat de waarde betekent, niet enkel hoe ze verkregen werd. In I-ADOPT een iadopt:Constraint; csor:heeftBeperkingOpVariabele en csor:heeftBeperkingOpDrager zeggen wat ze afbakent (iadopt:constrains). Voorgestelde naam: Beperking; 'soort waardebepaling' klinkt als een methode."@nl ;
+    skos:scopeNote "Hoe, waarmee en in welk kader gemeten wordt, hoort niet in de soort waardebepaling maar in de observatie. Niet op zijn plaats: analysemethoden (GC-MS, LC-MS: sosa:usedProcedure), staalnametoestellen (pesticiden sampler, SWB_41: sosa:Sampler), projecten (MUC, MUCd: provenance), statistieken (standaard deviatie, SWB_40: iadopt:StatisticalModifier), berekeningen (Nieuwe indexberekening, SWB_83: procedure) en ecotoxicologische eindpunten of blootstellingsduren (EC50 (48h), 72h: een eigen grootheid met een beperking). Grensgeval: voorbehandelingen (Eluaat LS10, na Zahn Wellens, extraheerbaar) bepalen welke fractie gemeten wordt, maar de test zelf is een procedure. Twee parameters die enkel verschillen in methode, toestel of project beschrijven dezelfde eigenschap."@nl ;
+    skos:example "opgelost en totaal (fractie, op de variabele); PM10 (op de drager lucht bij 'arseen in PM10', op de variabele zwevende deeltjes bij V_1901 PM10); korreldiameter 2-63 µm (op de variabele minerale korrels, V_488); Eluaat LS10 (voorbehandeling, grensgeval)."@nl .
+
+# --- PARAMETER ------------------------------------------------------------------------------
+
+csor:Parameter
+    skos:definition "Wat gemeten wordt, zonder de grootheid: de combinatie van precies één variabele (het ding), één drager (het medium) en één soort waardebepaling (de fractie of vorm), bv. 'fosfor, totaal, in water'. Elke combinatie komt hoogstens één keer voor. Pas het parameteraspect voegt de grootheid toe."@nl ;
+    skos:scopeNote "Een parameter is geen observeerbare eigenschap: ze mist de grootheid. Ze is daarom geen sosa:Property en geen iadopt:Variable; hoogstens een groepering van variabelen (iadopt:VariableSet). Twee parameters met dezelfde variabele verschillen in drager of in soort waardebepaling; twee parameters die enkel verschillen in analysemethode, staalnametoestel of project beschrijven hetzelfde. Een samengestelde parameter (som of verschil) wordt met een parameterafleiding gedefinieerd, niet met een label."@nl ;
+    skos:example "P_580 = V_403 pp'-DDT x DR_1 water x SWB_1 standaard; P_2237 = V_1436 PFHxS totaal x DR_2 vaste deel van de aarde x SWB_1 standaard."@nl .
+
+# --- UITGEDRUKT: aspecten -------------------------------------------------------------------
+
+csor:KwantificeerbaarAspect
+    skos:definition "Een grootheid: wat de numerieke waarde van een observatie voorstelt (massaconcentratie, vracht, debiet, temperatuur, geleidbaarheid), met precies één natuurkundige dimensie en de eenheden die daarvoor toepasbaar zijn. Een aspect is onafhankelijk van de variabele: hetzelfde aspect geldt voor veel stoffen. In I-ADOPT een iadopt:Property."@nl ;
+    skos:scopeNote "Een aspect is een grootheid, geen ding, fenomeen of toestel. Niet op zijn plaats: 'bezinkbare stoffen' (KWA_18, een ding), 'neerslag' (KWA_22, een fenomeen), 'geen' (KWA_15, benoemt geen grootheid), 'massa per filter' (KWA_103, noemt het staalnametoestel). Label, dimensie en eenheden moeten dezelfde grootheid noemen: 'debiet (vracht)' (KWA_10) heeft de dimensie volume; het is een volume over een periode, geen debiet. Grensgeval: componenten die I-ADOPT als beperking beschrijft, zitten in CSOR in het aspect: uitgedrukt als element of verbinding (dan is csor:uitgedruktIn verplicht), de basis van de matrix (per droge stof, per nat gewicht), referentiecondities (Nm³) en toxische equivalenten (TEQ). Daardoor kunnen twee aspecten met dezelfde dimensie onvergelijkbare waarden geven: KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof hebben allebei ND_3."@nl ;
+    skos:example "KWA_1 massaconcentratie (ND_1) voor Norfloxacine en Cefazoline in water; KWA_2 vracht per tijd (ND_2) voor pp'-DDT; KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof (beide ND_3) in de vaste aarde."@nl .
+
+csor:KwalificeerbaarAspect
+    skos:definition "Een kwalitatieve eigenschap: de waarde van een observatie is een klasse uit een vooraf vastgelegde lijst, geen getal (bv. Aanwezigheid, Aantoonbaarheid). Verschilt van een kwantificeerbaar aspect doordat er geen natuurkundige dimensie of eenheid is. In I-ADOPT een iadopt:Property."@nl ;
+    skos:scopeNote "Niet in het voorbeeldnetwerk; getoetst aan de 3 instanties in het register (Aanwezigheid, Sterkte van aanwezigheid, Aantoonbaarheid). De waardenlijst staat nu in de skos:definition van de instanties, niet in een eigen codelijst (csor:classificatielijst heeft geen instanties)."@nl .
+
+csor:NatuurkundigeDimensie
+    skos:definition "De soort grootheid (quantity kind) waartoe een kwantificeerbaar aspect en een eenheid behoren, bv. massaconcentratie, massa per tijd, lengte, temperatuur, los van de stof, het medium en de referentiebasis. Eenheden met dezelfde dimensie zijn in elkaar om te rekenen; de dimensie heeft precies één referentie-eenheid met conversiefactor 1. Komt overeen met qudt:QuantityKind."@nl ;
+    skos:scopeNote "Een dimensie is geen eenheid en geen rekeneenheid. Niet op zijn plaats: 'mol' (ND_22, een eenheid; de dimensie is hoeveelheid stof), 'inwonersequivalent' (ND_21), 'Effect eenheden' (ND_25) en 'arbitraire eenheid per volume' (ND_43). 'Geen' (ND_18) staat voor dimensieloos. De dimensie zegt niet hoe een waarde geïnterpreteerd wordt: massaverhouding en massaverhouding per droge stof hebben dezelfde dimensie (ND_3)."@nl ;
+    skos:example "ND_1 massaconcentratie m.l(-3), referentie E_1 milligram per liter; ND_2 massa per tijd m.t(-1), referentie E_10 gram per dag; ND_3 massaverhouding m.m(-1), referentie E_26."@nl .
+
+csor:Eenheid
+    skos:definition "Een meeteenheid: de maat waarin de waarde van een grootheid numeriek uitgedrukt wordt, binnen precies één natuurkundige dimensie, met een conversiefactor ten opzichte van de referentie-eenheid van die dimensie. Welke eenheden voor een bepaald kwantificeerbaar aspect gebruikt mogen worden, legt het aspect vast (csor:toepasbareEenheid), niet de eenheid."@nl ;
+    skos:scopeNote "In een observatie staat de eenheid op het resultaat (qudt:hasUnit), niet in de geobserveerde eigenschap; ook I-ADOPT sluit eenheden uit de variabele uit. Een eenheid die een element, een matrixbasis of referentiecondities noemt (kilogram stikstof per dag, mg/kg droge stof, mg/Nm³), herhaalt informatie van het aspect; CSOR koppelt zo'n eenheid met skos:broader aan haar basiseenheid (189 eenheden, bv. 'kilogram stikstof per dag' onder 'kilogram per dag')."@nl ;
+    skos:example "E_10 gram per dag (referentie-eenheid van ND_2, factor 1); E_11 kilogram per dag (factor 1000 t.o.v. E_10); E_1 milligram per liter (referentie van ND_1); E_2 nanogram per liter (factor 0,000001)."@nl .
+
+csor:Resultaattype
+    skos:definition "De vorm waarin het resultaat van een observatie voorgesteld wordt, vastgelegd per aspect. De waardenlijst telt 4 instanties: Meting, Classificatie, Aantal en Temporele Observatie."@nl ;
+    skos:scopeNote "Geen van de 4 instanties heeft een skos:definition in de data; het onderscheid tussen bv. Meting en Aantal is dus nog niet vastgelegd."@nl ;
+    skos:example "RT_1 Meting, het resultaattype van KWA_1, KWA_2, KWA_3 en KWA_110."@nl .
+
+csor:ParameterAspect
+    skos:definition "Een observeerbare eigenschap: precies één grootheid (kwantificeerbaar of kwalificeerbaar aspect) van precies één parameter, bv. 'P t (totaal in water): massaconcentratie fosfor'. Elke combinatie komt hoogstens één keer voor. Het parameteraspect is wat een observatie observeert (sosa:observedProperty) en het enige CSOR-niveau dat aan de definitie van iadopt:Variable voldoet. Resultaten van hetzelfde parameteraspect zijn onderling vergelijkbaar, eventueel na omrekening tussen toepasbare eenheden."@nl ;
+    skos:scopeNote "Eenheid, analysemethode, staalnametoestel, project en statistiek horen niet in het parameteraspect: de eenheid staat op het resultaat (qudt:hasUnit), methode en toestel op de observatie (sosa:usedProcedure, sosa:madeBySensor), het project in de provenance, een statistiek in een afgeleide variabele (iadopt:StatisticalModifier). Het aspect moet passen bij de variabele. Niet op zijn plaats: een grootheid met een andere dimensie dan de eigenschap in de variabele, bv. 'T (standaard in water): massaconcentratie' (PAS_7189), 'Vol (standaard in water): massa' (PAS_1890, een staalhoeveelheid in gram), 'FColi (standaard in water): turbiditeit' (PAS_560). Het label is af te leiden uit de koppelingen."@nl ;
+    skos:example "PAS_6259 = P_580 x KWA_2 vracht per tijd; PAS_3145 = P_1804 Norfloxacine in water x KWA_1 massaconcentratie; PAS_1838 'Q (standaard in water): debiet' als sosa:observedProperty in de SSN/SOSA-voorbeelden (afvalwater_debieten)."@nl .
+
+# --- AFLEIDINGEN ----------------------------------------------------------------------------
+
+csor:ParameterAfleidingVeelterm
+    skos:definition "Een rekenregel die de waarde van één doelparameter bepaalt als de som van de waarden van bronparameters, elk vermenigvuldigd met een factor. Elke bijdrage is een csor:VeeltermParameterTerm. Verschilt van een verhouding-afleiding (quotiënt van teller en noemer) en van een parameteraspect-omzetting (zelfde parameter, ander aspect)."@nl ;
+    skos:scopeNote "De afleiding geldt op parameterniveau: ze legt niet vast in welk aspect of welke eenheid de termen opgeteld worden. Ze is geen concept in een codelijst."@nl ;
+    skos:example "AFL_29 DDT, totaal: P_290 = 1 x 24DDT + 1 x 44DDT; AFL_34 EFSA-PFAS: P_2268 = som van 4 PFAS."@nl .
+
+csor:VeeltermParameterTerm
+    skos:definition "Eén bijdrage aan een veelterm-afleiding: precies één bronparameter, een vermenigvuldigingsfactor, en de aanduiding of een waarde voor die bronparameter aanwezig moet zijn om de som te mogen berekenen. Verschilt van een csor:ParameterTerm (operand van een verhouding) door die aanduiding: in een som mag een term ontbreken, in een verhouding niet."@nl ;
+    skos:example "In AFL_11 (som van 43 PFAS) zijn 6 van de 43 termen verplicht, waaronder PFHxS totaal; in de andere afleidingen van het voorbeeldnetwerk is geen enkele term verplicht."@nl .
+
+csor:ParameterAfleidingVerhouding
+    skos:definition "Een rekenregel die de waarde van één doelparameter bepaalt als het quotiënt van twee operanden: een teller en een noemer, elk een csor:ParameterTerm met precies één bronparameter en een factor. Verschilt van een veelterm-afleiding (som van een willekeurig aantal termen) en van een rendementsafleiding (één bronparameter, verwijderd aandeel)."@nl ;
+    skos:scopeNote "De afleiding legt niet vast in welk aspect teller en noemer genomen worden; voor een dimensieloos verhoudingsgetal moeten ze in dezelfde dimensie staan. 4 instanties in het register."@nl ;
+    skos:example "AFL_99 CZV/BZV-verhoudingen: teller Chemisch zuurstofverbruik in water, noemer Biochemisch zuurstofverbruik na 5d. in water, beide factor 1; AFL_96 BZV/P-verhouding: teller BZV5, noemer Fosfor totaal in water."@nl .
+
+csor:ParameterTerm
+    skos:definition "Eén operand van een verhouding-afleiding, teller of noemer: precies één bronparameter en een vermenigvuldigingsfactor. Verschilt van een csor:VeeltermParameterTerm doordat een operand altijd aanwezig moet zijn; er is dus geen aanduiding 'verplicht'."@nl ;
+    skos:scopeNote "8 instanties in het register (teller en noemer van 4 verhoudingen), allemaal met factor 1."@nl .
+
+csor:ParameterAfleidingRWZIRendement
+    skos:definition "Een rekenregel die de waarde van één doelparameter bepaalt als het zuiveringsrendement van een rioolwaterzuiveringsinstallatie (RWZI) voor precies één bronparameter: het aandeel van de influentbelasting van die parameter dat in de installatie verwijderd wordt. Verschilt van een veelterm- en een verhouding-afleiding doordat er één bronparameter is en de rekenregel (influent tegenover effluent) in de klasse besloten ligt in plaats van in termen."@nl ;
+    skos:scopeNote "Influent en effluent zijn in de data niet als aparte parameters of dragers gemodelleerd: de bronparameter is de gewone parameter (bv. Fosfor totaal in water). 5 instanties in het register."@nl ;
+    skos:example "AFL_101: doelparameter 'Rendement P t tov influentbelasing in water' (sic) uit bronparameter 'Fosfor totaal in water'; AFL_100 idem voor BZV5."@nl .
+
+csor:ParameterAspectOmzetting
+    skos:definition "Een omrekenregel tussen twee parameteraspecten van dezelfde parameter: een waarde van het bron-parameteraspect in de broneenheid, vermenigvuldigd met de conversiefactor, geeft de waarde van het doel-parameteraspect in de doeleenheid. Verschilt van een afleiding doordat wat, waarin en hoe bepaald (de parameter) niet verandert, alleen de uitdrukking. Verschilt van een eenheidsconversie (csor:conversiefactor op csor:Eenheid) doordat de twee aspecten verschillen, in referentiestof (vracht naar vracht zuurstof), referentiebasis of grootheid (hardheid naar massaconcentratie)."@nl ;
+    skos:scopeNote "In alle 20 instanties hebben bron- en doel-parameteraspect dezelfde parameter, en liggen bron- en doeleenheid binnen de toepasbare eenheden van hun aspect."@nl ;
+    skos:example "Ca o (opgelost in water): hardheid in Franse hardheidsgraden x 4 = massaconcentratie in milligram per liter; TOC in vaste deel van de aarde: gram koolstof per kilogram droge stof x 0,1 = procent."@nl .
+
+csor:OrganisatieSpecifiekeReferentie
+    skos:definition "De code waarmee één organisatie een CSOR-parameter in haar eigen informatiesysteem aanduidt: een waarde (prov:value) van een bepaald soort (dc:subject: ID, SYMBOOL of OMSCHRIJVING), toegekend door die organisatie (dcterms:creator), voor precies één parameter (dcterms:references). Verschilt van alle andere klassen doordat ze niets zegt over de observatie zelf: ze vertaalt enkel tussen een externe code en een bestaande parameter."@nl ;
+    skos:scopeNote "In het register verwijzen alle 8461 instanties naar een csor:Parameter; er zijn geen referenties naar variabelen, aspecten of parameteraspecten."@nl ;
+    skos:example "OSR_14: VMM-legacy-ID 1388 voor P_14 (OVO000092); OSR_3220: DOV-symbool 'Ala' voor P_1161 (OVO027735)."@nl .
+
+# --- PROPERTIES -----------------------------------------------------------------------------
+
+csor:heeftVariabele
+    skos:definition "Koppelt een parameter aan het ding waarvan een eigenschap geobserveerd wordt: een stof, stofgroep of organisme(groep). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasObjectOfInterest, behalve wanneer de variabele een eigenschap is (zie csor:Variabele)."@nl .
+csor:heeftDrager
+    skos:definition "Koppelt een parameter aan het medium waarin de variabele zich bevindt (water, lucht, vaste deel van de aarde, biota). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasMatrix; is de geobserveerde eigenschap een eigenschap van het medium zelf, dan met iadopt:hasObjectOfInterest."@nl .
+csor:heeftSoortWaardebepaling
+    skos:definition "Koppelt een parameter aan een beperking tot een deel, fractie of vorm (opgelost, totaal, PM10, korreldiameter 2-63 µm). Nul of meer per parameter; gebruik bij voorkeur de deelproperties csor:heeftBeperkingOpVariabele of csor:heeftBeperkingOpDrager, die zeggen wat de beperking afbakent. Komt in I-ADOPT overeen met iadopt:hasConstraint, enkel voor waarden die een fractie of vorm zijn (csor:FractieOfVorm)."@nl .
+csor:heeftParameter
+    skos:definition "Koppelt een parameteraspect aan de parameter (ding, medium, fractie of vorm) waarvan het één grootheid beschrijft. Precies één per parameteraspect."@nl .
+csor:heeftAspect
+    skos:definition "Koppelt een parameteraspect aan zijn grootheid: precies één kwantificeerbaar of kwalificeerbaar aspect. De dimensie van de grootheid moet passen bij de variabele van de parameter. Sub-property van iadopt:hasProperty (zie I-ADOPT-ALIGNERING)."@nl .
+csor:heeftNatuurkundigeDimensie
+    skos:definition "Koppelt een kwantificeerbaar aspect of een eenheid aan zijn soort grootheid (quantity kind). Precies één. Een aspect en al zijn toepasbare eenheden hebben dezelfde dimensie (getoetst: 397 van 397)."@nl .
+csor:toepasbareEenheid
+    skos:definition "Koppelt een kwantificeerbaar aspect aan een eenheid waarin resultaten voor dat aspect uitgedrukt mogen worden. Die eenheid hoort bij dezelfde natuurkundige dimensie als het aspect."@nl .
+csor:referentieEenheid
+    skos:definition "Koppelt een natuurkundige dimensie aan de eenheid met conversiefactor 1, waartegen de conversiefactoren van de andere eenheden van die dimensie gelden."@nl .
+csor:conversiefactor
+    skos:definition "Op een eenheid: het getal waarmee een waarde in die eenheid vermenigvuldigd wordt om ze in de referentie-eenheid van de dimensie uit te drukken. Op een parameteraspect-omzetting: het getal waarmee een waarde van het bron-parameteraspect in de broneenheid vermenigvuldigd wordt om de waarde van het doel-parameteraspect in de doeleenheid te krijgen. Twee verschillende betekenissen onder één property."@nl .
+csor:uitgedruktIn
+    skos:definition "Koppelt een kwantificeerbaar aspect aan het element of de verbinding waarin de hoeveelheid van de variabele uitgedrukt wordt, los van de stof die geobserveerd wordt, bv. nitraat uitgedrukt als stikstof (aspect 'massaconcentratie stikstof'). Verwijst naar een variabele, niet naar een eenheid. Verplicht wanneer het label van het aspect een element of verbinding noemt. In I-ADOPT een beperking (iadopt:Constraint) op de grootheid."@nl ;
+    skos:example "'massaconcentratie stikstof' en 'vracht stikstof' zijn uitgedrukt in Stikstof."@nl .
+csor:heeftResultaattype
+    skos:definition "Koppelt een aspect aan het soort resultaat dat een observatie van dat aspect oplevert (bv. Meting). Precies één per aspect."@nl .
+csor:heeftAfleiding
+    skos:definition "Koppelt een doelparameter aan een rekenregel die zijn waarde uit andere parameters bepaalt. Inverse richting van csor:heeftDoelParameter."@nl .
+csor:heeftDoelParameter
+    skos:definition "Koppelt een afleiding of omzetting aan de parameter waarvan ze de waarde bepaalt. Precies één."@nl .
+csor:heeftTerm
+    skos:definition "Koppelt een veelterm-afleiding aan een van haar termen."@nl .
+csor:heeftBronParameter
+    skos:definition "Koppelt een term (of een rendementsafleiding) aan de parameter waarvan de waarde als invoer dient."@nl .
+csor:factor
+    skos:definition "Het getal waarmee de waarde van de bronparameter van een term vermenigvuldigd wordt voor ze opgeteld wordt."@nl .
+csor:verplicht
+    skos:definition "Waar als een waarde voor de bronparameter van deze term aanwezig moet zijn om de som te mogen berekenen; onwaar als de term mag ontbreken."@nl .
+csor:heeftTeller
+    skos:definition "Koppelt een verhouding-afleiding aan de operand in de teller. Precies één."@nl .
+csor:heeftNoemer
+    skos:definition "Koppelt een verhouding-afleiding aan de operand in de noemer. Precies één."@nl .
+csor:heeftBronParameterAspect
+    skos:definition "Koppelt een parameteraspect-omzetting aan het parameteraspect waarvan omgerekend wordt. Precies één."@nl .
+csor:heeftDoelParameterAspect
+    skos:definition "Koppelt een parameteraspect-omzetting aan het parameteraspect waarnaar omgerekend wordt. Precies één, met dezelfde parameter als het bron-parameteraspect."@nl .
+csor:heeftBronEenheid
+    skos:definition "Koppelt een parameteraspect-omzetting aan de eenheid waarin de bronwaarde staat; een toepasbare eenheid van het aspect van het bron-parameteraspect."@nl .
+csor:heeftDoelEenheid
+    skos:definition "Koppelt een parameteraspect-omzetting aan de eenheid waarin het resultaat staat; een toepasbare eenheid van het aspect van het doel-parameteraspect."@nl .
+csor:omkeerbaar
+    skos:definition "Waar als de omzetting ook in de omgekeerde richting toegepast mag worden, met de inverse van de conversiefactor."@nl .
+
+# --- PROPERTIES: identificatie en beschrijving ----------------------------------------------
+
+csor:symbool
+    skos:definition "Een korte code die een concept binnen zijn klasse aanduidt, zoals vakmensen ze gebruiken (bv. 44DDT, STD, m.l(-3), VRACHT_PER_TIJD, K). Verschilt van skos:notation, de technische identificator (V_403, P_580, KWA_2), en van skos:prefLabel, de voluit geschreven naam. Uniek binnen de klasse."@nl ;
+    skos:scopeNote "Uniek in het register voor Variabele, Eenheid, KwantificeerbaarAspect, KwalificeerbaarAspect, NatuurkundigeDimensie en SoortWaardebepaling; niet voor Parameter. Drager en Resultaattype hebben geen symbool."@nl .
+
+csor:cas
+    skos:definition "Het CAS Registry Number van de chemische stof die een variabele is: twee tot zeven cijfers, twee cijfers en een controlecijfer, gescheiden door koppeltekens. Enkel voor een variabele die één stof is; een stofgroep heeft er geen."@nl ;
+    skos:scopeNote "Alle 1262 waarden in het register hebben het juiste formaat. 4 staan op een parameter in plaats van op de variabele."@nl ;
+    skos:example "V_403 pp'-DDT: 50-29-3; V_1256 Norfloxacine: 70458-96-7."@nl .
+
+csor:inchikey
+    skos:definition "De InChIKey van de chemische stof die een variabele is: een uit de structuur berekende sleutel van 27 tekens in drie blokken (14 letters, 10 letters, 1 letter), gescheiden door koppeltekens. Enkel voor een variabele die één stof met een bekende structuur is."@nl ;
+    skos:scopeNote "Alle 1234 waarden in het register hebben het juiste formaat."@nl ;
+    skos:example "V_403 pp'-DDT: YVGGHNCTFXOJCH-UHFFFAOYSA-N."@nl .
+
+csor:iupacNaam
+    skos:definition "De systematische naam van de chemische stof die een variabele is, volgens de nomenclatuurregels van de IUPAC (International Union of Pure and Applied Chemistry), in het Engels. Verschilt van skos:prefLabel, de Nederlandse gebruiksnaam."@nl ;
+    skos:example "V_403 pp'-DDT: 1-chloro-4-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]benzene."@nl .
+
+csor:eea
+    skos:definition "Het EC-nummer (EINECS-, ELINCS- of NLP-nummer) van de chemische stof die een variabele is: drie cijfers, drie cijfers en een controlecijfer, gescheiden door koppeltekens."@nl ;
+    skos:scopeNote "In het register bevat deze property twee soorten codes: 120 van de 176 waarden zijn EC-nummers, de andere zijn EEA-codes (WISE-determinanden) die per stofvorm of fractie verschillen en op 10 parameters staan. Deze definitie houdt enkel de eerste betekenis over; de naam 'eea' past daar niet bij."@nl ;
+    skos:example "V_1256 Norfloxacine: 274-614-4."@nl .
+
+csor:saroadCode
+    skos:definition "De code van een parameter in SAROAD (Storage and Retrieval of Aerometric Data), het codestelsel voor luchtkwaliteitsgegevens: vijf cijfers. Enkel voor parameters met een luchtgerelateerde drager."@nl ;
+    skos:scopeNote "Alle 793 waarden in het register hebben vijf cijfers en staan op parameters met drager lucht, bulk depositie, TSP, regen, PM10, PM2.5 of wet-only depositie. De code staat op de parameter en niet op de variabele, omdat ze per drager verschilt."@nl .
+
+csor:eionetDD
+    skos:definition "De code van een parameter in de Eionet Data Dictionary van het Europees Milieuagentschap."@nl ;
+    skos:scopeNote "Nul instanties in het register."@nl .
+
+csor:verkorteNotatie
+    skos:definition "Een naam van een parameter zonder de drager: het label van de variabele, gevolgd door het label van de soort waardebepaling als die niet 'standaard' is."@nl ;
+    skos:scopeNote "Deze regel geldt zonder uitzondering voor alle 4593 parameters in het register (3691 met soort waardebepaling 'standaard', 902 met een andere). De waarde is dus volledig afleidbaar."@nl ;
+    skos:example "P_580: 'pp'Dichloordifenyltrichloorethaan'; een parameter met Eluaat LS10: '1,1,1-Trichloorethaan Eluaat LS10'."@nl .
+
+csor:geldigTot
+    skos:definition "De datum tot wanneer een concept gebruikt mag worden. Na die datum is het concept vervallen en draagt het owl:deprecated true."@nl ;
+    skos:scopeNote "Gebruikt op 29 parameters, 16 parameteraspecten en 10 variabelen. Alle 55 datums liggen in het verleden (peildatum 2026-11-16), en alle betrokken concepten zijn deprecated: data en definitie zijn consistent. Of de datum zelf nog geldig is (tot en met), is niet vastgelegd."@nl .
+
+# --- PROPERTIES: inverse koppelingen en waardenlijsten ---------------------------------------
+
+csor:heeftParameterAspect
+    skos:definition "Koppelt een parameter aan een parameteraspect waarin hij uitgedrukt wordt. Inverse van csor:heeftParameter; elke parameter heeft er minstens één."@nl ;
+    skos:scopeNote "61 van de 4593 parameters hebben geen parameteraspect, in geen van beide richtingen."@nl .
+
+csor:heeftKwantificeerbaarAspect
+    skos:definition "Koppelt een eenheid aan een kwantificeerbaar aspect waarvoor ze toepasbaar is. Inverse van csor:toepasbareEenheid; elke eenheid is voor minstens één aspect toepasbaar."@nl ;
+    skos:scopeNote "15 van de 360 eenheden zijn voor geen enkel aspect toepasbaar."@nl .
+
+csor:kwantificeerbaarAspectType
+    skos:definition "Een indeling van kwantificeerbare aspecten in twee waarden: VRACHT voor grootheden die een getransporteerde of geloosde hoeveelheid uitdrukken, en INDIVIDUELE_OBSERVATIE voor alle andere."@nl ;
+    skos:scopeNote "VRACHT staat op 22 aspecten: vracht, vracht per tijd, vracht van een referentiestof (stikstof, fosfor, ...), molvracht, debiet (vracht), inwonersequivalent en massa per geproduceerde massa. INDIVIDUELE_OBSERVATIE op de andere 117."@nl .
+
+csor:classificatielijst
+    skos:definition "Koppelt een kwalificeerbaar aspect aan de codelijst (een skos:ConceptScheme) die de toegelaten klassen voor het resultaat bevat."@nl ;
+    skos:scopeNote "Nul instanties in het register: de toegelaten klassen van de 3 kwalificeerbare aspecten staan nu in de tekst van hun skos:definition."@nl .
+
+#################################
+### I-ADOPT-ALIGNERING
+###
+### Overgenomen uit OSLOthema-SSNSOSA-VL (csor.ttl, sectie I-ADOPT-ALIGNERING, 2026-10-08).
+### I-ADOPT 1.1.0, namespace https://w3id.org/iadopt/ont/.
+###
+### Gealigneerd: enkel de klassen waarvan ELKE instantie de I-ADOPT-rol heeft.
+###   csor:ParameterAspect ⊂ iadopt:Variable    precies één grootheid, één ding, één matrix
+###   csor:*Aspect         ⊂ iadopt:Property    de grootheid
+###   csor:heeftAspect     ⊂ iadopt:hasProperty
+### Bewust NIET gealigneerd, omdat een deel van de instanties de rol niet heeft:
+###   csor:Variabele ⊄ iadopt:Entity                eigenschappen, toetsen, rekenregels
+###   csor:SoortWaardebepaling ⊄ iadopt:Constraint  methoden, toestellen, projecten
+###   csor:Parameter ⊄ iadopt:Variable              geen grootheid
+###   heeftVariabele / heeftDrager / heeftSoortWaardebepaling hangen aan de parameter, niet aan
+###   het parameteraspect: de I-ADOPT-componenten worden per parameteraspect gematerialiseerd
+###   niet met een owl:propertyChainAxiom op een externe property.
+### De deelklassen hieronder maken de rol expliciet voor de instanties die WEL passen. Een
+### variabele of soort waardebepaling die in geen deelklasse past, staat niet op haar plaats.
+### De I-ADOPT-ontologie zelf wordt niet geladen; de axioma's leggen geen restricties op de data.
+#################################
+
+csor:ParameterAspect rdfs:subClassOf iadopt:Variable .
+csor:KwantificeerbaarAspect rdfs:subClassOf iadopt:Property .
+csor:KwalificeerbaarAspect rdfs:subClassOf iadopt:Property .
+csor:heeftAspect rdfs:subPropertyOf iadopt:hasProperty .
+
+csor:Stof
+    a owl:Class ;
+    rdfs:label "Stof"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:Variabele, iadopt:Entity ;
+    skos:definition "Een variabele die één chemische stof is (een element of verbinding), herkenbaar aan een CAS-nummer of InChIKey, of een element zonder CAS-nummer. In I-ADOPT een ObjectOfInterest."@nl ;
+    skos:example "V_403 pp'-DDT; V_1256 Norfloxacine; V_1476 Trifluormethaansulfonzuur."@nl .
+
+csor:Stofgroep
+    a owl:Class ;
+    rdfs:label "Stofgroep"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:Variabele, iadopt:Entity ;
+    skos:definition "Een variabele die een omschreven groep of som van chemische stoffen is, omschreven door haar leden (bv. Som van de 43 PFAS, Xylenen (m+p)) of door een chemisch criterium (bv. Alkanen C10-C12). In I-ADOPT een ObjectOfInterest; een iadopt:SymmetricSystem wanneer de delen gekend zijn (veelterm-afleiding)."@nl ;
+    skos:example "V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt); V_2 alfa+beta+gamma+delta Hexachloorcyclohexaan."@nl .
+
+csor:Organisme
+    a owl:Class ;
+    rdfs:label "Organisme"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:Variabele, iadopt:Entity ;
+    skos:definition "Een variabele die een organisme of omschreven groep van organismen is die zelf bestudeerd wordt (geteld, aangetoond) als bestanddeel van de drager. Niet: een testorganisme in een ecotoxicologische toets. In I-ADOPT een ObjectOfInterest."@nl ;
+    skos:example "V_261 Escherichia Coli; Clostridium Perfringens; Dinophysis acuminata."@nl .
+
+csor:Materiaal
+    a owl:Class ;
+    rdfs:label "Materiaal"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:Variabele, iadopt:Entity ;
+    skos:definition "Een variabele die fysisch omschreven materiaal is: een bestanddeel van de drager dat niet door zijn chemische samenstelling maar door zijn vorm of toestand afgebakend wordt (zwevende deeltjes in lucht, zwevende stof in water, minerale korrels in de bodem, microplastics, zwarte koolstof). Een grootte- of andere afbakening is geen deel van het materiaal maar een beperking (csor:FractieOfVorm). In I-ADOPT een ObjectOfInterest."@nl ;
+    skos:example "zwevende deeltjes met beperking PM10 (V_1901); minerale korrels met beperking korreldiameter 2-63 µm (V_488); zwevende stof (V_316)."@nl .
+
+csor:Fenomeen
+    a owl:Class ;
+    rdfs:label "Fenomeen"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:Variabele, iadopt:Entity ;
+    skos:definition "Een variabele die een natuurlijk fenomeen is: een proces of verschijnsel in de omgeving (wind, neerslag) waarvan een eigenschap geobserveerd wordt. Een fenomeen is geen bestanddeel van de drager dat door zijn samenstelling (stof, stofgroep), soort (organisme) of vorm (materiaal) afgebakend wordt, maar een gebeurtenis of beweging die in de drager plaatsvindt. Het label benoemt enkel het fenomeen; de grootheid (richting, snelheid, hoeveelheid) hoort in het aspect. In I-ADOPT een ObjectOfInterest."@nl ;
+    skos:scopeNote "Niet: een eigenschap van het medium zelf (temperatuur of druk van lucht, pH van water): daar is de drager het ObjectOfInterest en is er geen fenomeen. Niet: de drager regen, het medium waarin stoffen gemeten worden (lood in regen); het fenomeen neerslag is wat er gemeten wordt als de hoeveelheid gevallen neerslag de grootheid is. Niet op zijn plaats: een fenomeen met de grootheid in het label (Windrichting V_1709, Windsnelheid V_1957 en V_1739): de variabele wordt 'wind', richting of snelheid gaat naar het aspect (bestemming srt:Opsplitsen)."@nl ;
+    skos:example "wind met aspect hoek (nu V_1709 Windrichting, P_2631 in lucht) of snelheid (nu V_1957 en V_1739 Windsnelheid); neerslag met als aspect de gevallen hoeveelheid (V_308)."@nl .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( csor:Stof csor:Stofgroep csor:Organisme csor:Materiaal csor:Fenomeen ) .
+
+csor:FractieOfVorm
+    a owl:Class ;
+    rdfs:label "FractieOfVorm"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:SoortWaardebepaling, iadopt:Constraint ;
+    skos:definition "Een beperking die een deel, fractie of vorm van de variabele of de drager afbakent: een vorm (opgelost, totaal, gefilterd, organisch, vrij, adsorbeerbaar) of een groottefractie (PM10, PM2,5, korreldiameter 2-63 µm, deeltjesdiameter 10-100 nm). Een groottefractie heeft haar grenzen als gegevens: csor:grensGrootheid (korreldiameter, aerodynamische diameter), csor:ondergrens, csor:bovengrens en csor:grensEenheid. In I-ADOPT een iadopt:Constraint. 'standaard' (SWB_1) is geen beperking en dus geen FractieOfVorm."@nl .
+
+csor:heeftBeperkingOpVariabele
+    a owl:ObjectProperty ;
+    rdfs:label "heeft beperking op variabele"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subPropertyOf csor:heeftSoortWaardebepaling ;
+    rdfs:domain csor:Parameter ;
+    rdfs:range csor:FractieOfVorm ;
+    skos:definition "Koppelt een parameter aan een beperking die de variabele afbakent: opgelost fosfor, zwevende deeltjes kleiner dan 10 µm (PM10), minerale korrels van 2 tot 63 µm. In I-ADOPT: iadopt:hasConstraint met iadopt:constrains naar het ObjectOfInterest."@nl .
+
+csor:heeftBeperkingOpDrager
+    a owl:ObjectProperty ;
+    rdfs:label "heeft beperking op drager"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subPropertyOf csor:heeftSoortWaardebepaling ;
+    rdfs:domain csor:Parameter ;
+    rdfs:range csor:FractieOfVorm ;
+    skos:definition "Koppelt een parameter aan een beperking die de drager afbakent: arseen in de PM10-fractie van lucht. In I-ADOPT: iadopt:hasConstraint met iadopt:constrains naar de matrix."@nl .
+
+csor:grensGrootheid
+    a owl:ObjectProperty ;
+    rdfs:label "grootheid van de grens"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:domain csor:FractieOfVorm ;
+    rdfs:range csor:KwantificeerbaarAspect ;
+    skos:definition "De grootheid waarop een groottefractie afgebakend wordt, bv. korreldiameter, aerodynamische diameter, deeltjesdiameter."@nl .
+
+csor:ondergrens
+    a owl:DatatypeProperty ;
+    rdfs:label "ondergrens"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:domain csor:FractieOfVorm ;
+    rdfs:range xsd:decimal ;
+    skos:definition "De ondergrens van een groottefractie, in csor:grensEenheid; afwezig = geen ondergrens."@nl .
+
+csor:bovengrens
+    a owl:DatatypeProperty ;
+    rdfs:label "bovengrens"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:domain csor:FractieOfVorm ;
+    rdfs:range xsd:decimal ;
+    skos:definition "De bovengrens van een groottefractie, in csor:grensEenheid; afwezig = geen bovengrens. Bij PM10 de aerodynamische diameter met 50 % afscheiding (EN 12341)."@nl .
+
+csor:grensEenheid
+    a owl:ObjectProperty ;
+    rdfs:label "eenheid van de grens"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:domain csor:FractieOfVorm ;
+    rdfs:range csor:Eenheid ;
+    skos:definition "De eenheid van csor:ondergrens en csor:bovengrens, bv. micrometer, nanometer."@nl .
+
+csor:Testorganisme
+    a owl:Class ;
+    rdfs:label "Testorganisme"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf iadopt:Entity ;
+    skos:definition "Een organisme dat in een ecotoxicologische of bioanalytische toets als meetinstrument dient: het wordt blootgesteld aan het staal, en zijn reactie (lichtuitstraling, groei, mobiliteit, sterfte) geeft de giftigheid van het staal. Geen csor:Variabele: niet het testorganisme wordt bekeken, maar het staal. In I-ADOPT een iadopt:ContextObject."@nl ;
+    skos:example "Aliivibrio fischeri (vroeger Vibrio fischeri) in de luminescentieremmingstoets ISO 11348; Daphnia magna; Danio rerio."@nl .
+
+csor:heeftContextObject
+    a owl:ObjectProperty ;
+    rdfs:label "heeft contextobject"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:domain csor:Parameter ;
+    rdfs:range iadopt:Entity ;
+    skos:definition "Koppelt een parameter aan een entiteit die de context van de waarneming vormt zonder zelf bekeken te worden, in de eerste plaats het testorganisme van een ecotoxicologische toets (csor:Testorganisme). Nul of meer per parameter. In I-ADOPT iadopt:hasContextObject."@nl ;
+    skos:example "P_1353 'Vibrio fisheri EC50 (30m) in water' wordt: variabele water, aspect EC50 luminescentieremming na 30 min, contextobject Aliivibrio fischeri; de procedure ISO 11348 hoort bij de observatie."@nl .
+
+#################################
+### EXTERNE DECLARATIES
+###
+### Klassen en properties uit andere vocabularia die in de restricties hierboven gebruikt
+### worden, zodat het bestand op zichzelf staat. Er worden geen eigen definities aan
+### toegevoegd.
+#################################
+
+skos:Concept a owl:Class .
+
+prov:value a owl:DatatypeProperty .
+dc:type a owl:DatatypeProperty .
+dc:subject a owl:DatatypeProperty .
+dc:creator a owl:DatatypeProperty .
+# Op het ontwikkel-endpoint (2026-11-16, alle graphs): 13.809 IRI-waarden en 30 literal-waarden.
+dcterms:creator a owl:ObjectProperty .
+dcterms:references a owl:ObjectProperty .
+pubchemrdf:compound a owl:ObjectProperty .
+
+iadopt:Variable a owl:Class .
+iadopt:Property a owl:Class .
+iadopt:Entity a owl:Class .
+iadopt:Constraint a owl:Class .
+iadopt:hasProperty a owl:ObjectProperty .
+
+skos:prefLabel a owl:AnnotationProperty .
+skos:altLabel a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:scopeNote a owl:AnnotationProperty .
+skos:example a owl:AnnotationProperty .
+dcterms:modified a owl:AnnotationProperty .
+

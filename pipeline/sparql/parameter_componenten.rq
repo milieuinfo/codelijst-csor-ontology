@@ -1,0 +1,13 @@
+# parameter_componenten.rq — de variabele, drager en soort(en) waardebepaling van elke parameter.
+# Gebruikt door s06_doorrekenen.py: een parameter staat op de whitelist als al zijn componenten
+# erop staan. Eenvoudige join, geen geneste aggregaten (traag in rdflib).
+SELECT ?element ?rol ?concept WHERE {
+  ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameter> .
+  {
+    ?element csor:heeftVariabele ?concept . BIND("variabele" AS ?rol)
+  } UNION {
+    ?element csor:heeftDrager ?concept . BIND("drager" AS ?rol)
+  } UNION {
+    ?element csor:heeftSoortWaardebepaling ?concept . BIND("soort waardebepaling" AS ?rol)
+  }
+}

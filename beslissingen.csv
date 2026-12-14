@@ -1,0 +1,4 @@
+# beslissingen.csv — manueel beslissingsregister. Een beslissing wint altijd van criteria en modellen.
+# uri: het element; doelklasse: korte klassennaam uit csor.ttl/csor-criteria.ttl (bv. Stof, KwantificeerbaarAspect,
+# Procedure, Verwijderen); datum: JJJJ-MM-DD; door: wie besliste; motivering: waarom (verwijs naar de definitie).
+uri,doelklasse,datum,door,motivering

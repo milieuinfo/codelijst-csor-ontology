@@ -1,0 +1,43 @@
+uri,notatie,label
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_1,ND_1,massaconcentratie
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_2,ND_2,massa per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_3,ND_3,massaverhouding
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_4,ND_4,volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_5,ND_5,massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_6,ND_6,molaire concentratie
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_7,ND_7,dimensieloze verhouding
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_8,ND_8,volume per tijdseenheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_9,ND_9,aantal per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_10,ND_10,lengte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_11,ND_11,temperatuur
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_12,ND_12,radioactiviteit per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_14,ND_14,equivalenten per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_15,ND_15,volumeverhouding
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_16,ND_16,spanning
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_17,ND_17,elektrische geleidbaarheid per lengte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_20,ND_20,lengte per tijdseenheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_23,ND_23,massa equivalenten per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_24,ND_24,aantal
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_26,ND_26,massa equivalenten per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_27,ND_27,massa equivalenten per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_28,ND_28,energie
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_29,ND_29,energie per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_30,ND_30,vermogen
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_31,ND_31,tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_32,ND_32,oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_33,ND_33,druk
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_34,ND_34,mol per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_35,ND_35,mol per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_36,ND_36,equivalenten per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_37,ND_37,equivalenten per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_38,ND_38,massa per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_39,ND_39,massa per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_40,ND_40,volume per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_41,ND_41,vermogen per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_42,ND_42,hoek
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_44,ND_44,energie per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_45,ND_45,oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_46,ND_46,volume per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_47,ND_47,tijd per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_48,ND_48,mol per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_49,ND_49,aantal per massa

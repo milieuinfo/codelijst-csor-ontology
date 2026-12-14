@@ -1,0 +1,11 @@
+# parameteraspect_componenten.rq — de parameter en het aspect van elk parameteraspect.
+# Gebruikt door s06_doorrekenen.py: een parameteraspect staat op de whitelist als zijn parameter
+# en zijn aspect erop staan.
+SELECT ?element ?rol ?concept WHERE {
+  ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/parameteraspect> .
+  {
+    ?element csor:heeftParameter ?concept . BIND("parameter" AS ?rol)
+  } UNION {
+    ?element csor:heeftAspect ?concept . BIND("aspect" AS ?rol)
+  }
+}

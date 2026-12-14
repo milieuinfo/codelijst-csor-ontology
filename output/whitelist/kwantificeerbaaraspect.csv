@@ -1,0 +1,118 @@
+uri,notatie,label
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_1,KWA_1,massaconcentratie
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_2,KWA_2,vracht per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_3,KWA_3,massaverhouding
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_4,KWA_4,debiet
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_5,KWA_5,vracht
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_6,KWA_6,volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_7,KWA_7,percentage
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_8,KWA_8,massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_9,KWA_9,molaire concentratie
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_11,KWA_11,telling per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_12,KWA_12,lengte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_13,KWA_13,temperatuur
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_14,KWA_14,geleidbaarheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_16,KWA_16,redox potentiaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_17,KWA_17,turbiditeit
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_19,KWA_19,radio-activiteit per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_20,KWA_20,equivalent concentratie
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_21,KWA_21,hardheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_24,KWA_24,molvracht
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_25,KWA_25,aantal
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_27,KWA_27,vermogen
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_28,KWA_28,energie
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_29,KWA_29,energie per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_30,KWA_30,oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_31,KWA_31,tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_32,KWA_32,massaconcentratie koolstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_33,KWA_33,massapercentage in biota
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_34,KWA_34,massaconcentratie zuurstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_35,KWA_35,massaconcentratie stikstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_36,KWA_36,vracht stikstof per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_37,KWA_37,vracht stikstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_39,KWA_39,vracht zuurstof per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_40,KWA_40,vracht koolstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_41,KWA_41,vracht koolstof per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_46,KWA_46,massaconcentratie chloor
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_48,KWA_48,massaconcentratie fosfor
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_51,KWA_51,massaconcentratie zwavel
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_52,KWA_52,massaconcentratie CaCO3
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_54,KWA_54,vracht fosfor per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_55,KWA_55,vracht chloor per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_59,KWA_59,equivalent concentratie estradiol
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_60,KWA_60,equivalent concentratie dexamethasone
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_61,KWA_61,equivalent concentratie actinomycin D
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_62,KWA_62,equivalent concentratie benzo(a)pyrene
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_63,KWA_63,equivalent concentratie nicardipine
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_64,KWA_64,massa TEQ per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_65,KWA_65,massa WHO-TEQ per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_66,KWA_66,percentage effect
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_67,KWA_67,percentage mortaliteit
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_68,KWA_68,vracht TEQ per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_71,KWA_71,massaconcentratie tributyltin acetate equivalent
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_72,KWA_72,vracht tin per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_73,KWA_73,massaconcentratie (Nm³)
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_74,KWA_74,massaconcentratie TEQ (Nm³)
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_75,KWA_75,debiet (Nm³)
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_76,KWA_76,thermisch vermogen
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_77,KWA_77,massaconcentratieFluor
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_79,KWA_79,vracht fluor per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_81,KWA_81,massaconcentratie equivalent estradiol
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_82,KWA_82,massaconcentratie equivalent PFOA
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_86,KWA_86,massa per geproduceerde massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_87,KWA_87,equivalenten per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_88,KWA_88,druk
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_89,KWA_89,mol per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_90,KWA_90,mol per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_91,KWA_91,equivalenten per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_92,KWA_92,volume per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_93,KWA_93,vermogen per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_94,KWA_94,hoek
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_96,KWA_96,massa per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_97,KWA_97,massa per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_98,KWA_98,zuurequivalenten per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_99,KWA_99,massa stikstof per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_100,KWA_100,massa fosfor per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_101,KWA_101,massa stikstof per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_102,KWA_102,massa fosfor per oppervlakte
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_104,KWA_104,deeltjes per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_105,KWA_105,parts per million- methaan equivalenten
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_106,KWA_106,massa TEQ per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_107,KWA_107,zuurequivalenten per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_108,KWA_108,massa zwavel per oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_109,KWA_109,massaverhouding per nat gewicht
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_110,KWA_110,massaverhouding per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_111,KWA_111,massaverhouding koolstof per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_112,KWA_112,massaverhouding stikstof per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_113,KWA_113,massaverhouding chloor per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_114,KWA_114,massaverhouding fosfor per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_115,KWA_115,massaverhouding tin per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_116,KWA_116,massa TEQ per massa droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_117,KWA_117,massa WHO-TEQ per massa nat gewicht
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_118,KWA_118,massa equivalent PFOA per massa droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_119,KWA_119,"massa equivalent 2,3,7,8-TCDD per massa droge stof"
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_120,KWA_120,massa droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_122,KWA_122,massaconcentratie P2O5
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_123,KWA_123,massaconcentratie fosfaat
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_125,KWA_125,massaverhouding natriumchloride
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_126,KWA_126,massaverhouding water per droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_127,KWA_127,energie per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_128,KWA_128,massaverhouding zuurstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_129,KWA_129,vrachtAsbest per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_131,KWA_131,massaconcentratie koolstof (Nm³)
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_132,KWA_132,massaconcentratie TEQ
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_133,KWA_133,massaconcentratie asbest (Nm³)
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_134,KWA_134,percentage droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_135,KWA_135,volume per massa droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_136,KWA_136,massaverhouding cokes
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_137,KWA_137,oppervlakte per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_138,KWA_138,tijd per tijd
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_139,KWA_139,Kolonievormende eenheden per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_140,KWA_140,Kolonievormende eenheden per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_141,KWA_141,mol per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_142,KWA_142,biovolume per volume
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_143,KWA_143,mol (postieve ionen) per massa
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_144,KWA_144,massaverhouding stikstof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_145,KWA_145,mol per massa droge stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_147,KWA_147,massa equivalent PFOA per nat gewicht
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_148,KWA_148,snelheid
