@@ -51,6 +51,7 @@ srt:Procedure a srt:Bestemming ;
     rdfs:label "Procedure"@nl ;
     skos:closeMatch sosa:Procedure ;
     skos:definition "Hoe een waarde verkregen wordt: een analysemethode (GC-MS, LC-MS), een toets of bioassay (CALUX, Microtox, luminescentieremming), of een berekening (indexberekening). Hoort bij de observatie (sosa:usedProcedure), niet in de geobserveerde eigenschap."@nl ;
+    skos:scopeNote "Niet: het afkooksel van een procedure dat verandert wat de waarde betekent, zoals de fractie die een voorbehandeling afbakent of de statistiek die een aggregatie oplevert: dat is een soort waardebepaling (csor:FractieOfVorm, csor:Statistiek). Is een benoemde toets tegelijk procedure en afkooksel, omdat ze afbakent welk deel gemeten wordt, dan is ze binnen het CSOR een soort waardebepaling (beslist 2026-12-14: SWB_12 na Zahn Wellens, het deel dat de afbraaktest OECD 302B overleeft); de volledige toets staat daarnaast op de observatie (sosa:usedProcedure)."@nl ;
     skos:example "SWB_75 LC-MS; SWB_76 GC-MS; SWB_83 Nieuwe indexberekening; een CALUX-toets als variabele."@nl .
 
 srt:Staalnametoestel a srt:Bestemming ;
@@ -65,11 +66,6 @@ srt:Project a srt:Bestemming ;
     skos:definition "Het kader of meetprogramma waarin gemeten werd. Hoort in de provenance van de observatie (prov:Activity), niet in de eigenschap."@nl ;
     skos:example "SWB_64 MUC project; SWB_65 MUCd project."@nl .
 
-srt:Statistiek a srt:Bestemming ;
-    rdfs:label "Statistiek"@nl ;
-    skos:definition "Een statistische bewerking van waarden (gemiddelde, maximum, standaarddeviatie, percentiel). In I-ADOPT een statistische modifier bovenop de variabele (iadopt:hasStatisticalModifier), geen fractie of vorm en geen eigen variabele."@nl ;
-    skos:example "SWB_40 standaard deviatie; 'Maximale temperatuur' als variabele."@nl .
-
 srt:Afleiding a srt:Bestemming ;
     rdfs:label "Afleiding"@nl ;
     skos:closeMatch csor:ParameterAfleidingVeelterm, csor:ParameterAfleidingVerhouding, csor:ParameterAfleidingRWZIRendement ;
@@ -78,9 +74,9 @@ srt:Afleiding a srt:Bestemming ;
 
 srt:Opsplitsen a srt:Bestemming ;
     rdfs:label "Opsplitsen"@nl ;
-    skos:definition "Het element voegt in één label twee onderdelen van het observatiemodel samen die in verschillende codelijsten thuishoren, typisch een ding of fenomeen (variabele) met een grootheid (aspect). Het hoort als geheel in geen enkele codelijst: het wordt opgesplitst in bestaande of nieuwe concepten van de juiste codelijsten, en de parameters en parameteraspecten die ernaar verwijzen worden omgehangen."@nl ;
-    skos:scopeNote "Niet: een label dat enkel een grootheid of eigenschap benoemt, ook als die van het medium is (Temperatuur, pH, Geleidbaarheid): dat is een kwantificeerbaar aspect, met de drager als ObjectOfInterest. Niet: wanneer het tweede onderdeel een statistiek, een methode of toets, of een rekenregel is: dan gaan Statistiek, Procedure en Afleiding voor."@nl ;
-    skos:example "V_1709 Windrichting (fenomeen wind + aspect richting); V_1957 Windsnelheid, scalair (fenomeen wind + aspect snelheid)."@nl .
+    skos:definition "Het element voegt in één label twee of meer onderdelen van het observatiemodel samen die in verschillende codelijsten thuishoren, typisch een ding of fenomeen (variabele) met een grootheid (aspect). Het hoort als geheel in geen enkele codelijst: het wordt opgesplitst in bestaande of nieuwe concepten van de juiste codelijsten, en de parameters en parameteraspecten die ernaar verwijzen worden omgehangen."@nl ;
+    skos:scopeNote "Niet: een label dat enkel een grootheid of eigenschap benoemt, ook als die van het medium is (Temperatuur, pH, Geleidbaarheid): dat is een kwantificeerbaar aspect; de variabele wordt het ding waarvan het de eigenschap is (water bij temperatuur van water). Wel: een grootheid met een statistiek of begrenzing in hetzelfde label (V_1946 Maximale Temperatuur = aspect temperatuur + maximaal als waardebepaling of restrictie). Niet: wanneer het element als geheel een methode of toets, of een rekenregel is: dan gaan Procedure en Afleiding voor. Niet: een element dat enkel een statistiek benoemt (SWB_40 standaard deviatie): dat is Statistiek. Niet: een soort waardebepaling die meerdere afkooksels samen benoemt (SWB_11 totaal na Zahn Wellens): die mag samen blijven (beslist 2026-12-14); opsplitsen geldt voor onderdelen die in verschillende codelijsten thuishoren, niet voor een combinatie binnen de soort waardebepaling. Een project in het label (MUC project totaal) blijft wel fout (srt:Project)."@nl ;
+    skos:example "V_1709 Windrichting (fenomeen wind + aspect richting); V_1957 Windsnelheid, scalair (fenomeen wind + aspect snelheid); V_1946 Maximale Temperatuur (aspect temperatuur KWA_13 + maximaal), beslist 2026-12-14; V_1801 Deeltjesaantal 10-20 nm (drie onderdelen: variabele deeltjes + aspect aantal KWA_25 + fractie 10-20 nm), beslist 2026-12-14"@nl .
 
 srt:Verwijderen a srt:Bestemming ;
     rdfs:label "Verwijderen"@nl ;
@@ -89,7 +85,7 @@ srt:Verwijderen a srt:Bestemming ;
 
 srt:GeenBeperking a srt:Bestemming ;
     rdfs:label "Geen beperking"@nl ;
-    skos:definition "De waarde 'standaard' in de soort waardebepaling: ze zegt dat er geen beperking tot een fractie of vorm is. Volgens csor:SoortWaardebepaling vervalt ze (geen beperking = geen waarde). OVERGANG: zolang parameters er nog naar verwijzen, blijft ze in de codelijst soortwaardebepaling toegelaten."@nl .
+    skos:definition "De waarde 'standaard' in de soort waardebepaling: ze zegt dat er geen beperking tot een fractie of vorm is. Ze blijft behouden (beslist 2026-12-14): elke parameter heeft minstens één soort waardebepaling, en 'standaard' als er geen bijzondere is; nooit naast een andere."@nl .
 
 #################################
 ### 2. CODELIJSTEN
@@ -115,7 +111,7 @@ srt:variabele a srt:Codelijst ; srt:schema "variabele" ; srt:taalkundig true ;
 srt:drager a srt:Codelijst ; srt:schema "drager" ; srt:taalkundig true ;
     srt:toegelatenKlasse csor:Drager .
 srt:soortwaardebepaling a srt:Codelijst ; srt:schema "soortwaardebepaling" ; srt:taalkundig true ;
-    srt:toegelatenKlasse csor:FractieOfVorm, srt:GeenBeperking .
+    srt:toegelatenKlasse csor:FractieOfVorm, csor:Statistiek, csor:Referentievoorwaarde, srt:GeenBeperking .
 srt:kwantificeerbaaraspect a srt:Codelijst ; srt:schema "kwantificeerbaaraspect" ; srt:taalkundig true ;
     srt:toegelatenKlasse csor:KwantificeerbaarAspect .
 srt:kwalificeerbaaraspect a srt:Codelijst ; srt:schema "kwalificeerbaaraspect" ; srt:taalkundig true ;
@@ -136,32 +132,32 @@ srt:variabele srt:kandidaatKlasse
         csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
         csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
         csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
-        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+        srt:Procedure, srt:Staalnametoestel, srt:Project, csor:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
 srt:drager srt:kandidaatKlasse
         csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
         csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
         csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
-        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+        srt:Procedure, srt:Staalnametoestel, srt:Project, csor:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
 srt:soortwaardebepaling srt:kandidaatKlasse
         csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
         csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
         csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
-        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+        srt:Procedure, srt:Staalnametoestel, srt:Project, csor:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
 srt:kwantificeerbaaraspect srt:kandidaatKlasse
         csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
         csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
         csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
-        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+        srt:Procedure, srt:Staalnametoestel, srt:Project, csor:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
 srt:kwalificeerbaaraspect srt:kandidaatKlasse
         csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
         csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
         csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
-        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+        srt:Procedure, srt:Staalnametoestel, srt:Project, csor:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
 srt:natuurkundigedimensie srt:kandidaatKlasse
         csor:Stof, csor:Stofgroep, csor:Organisme, csor:Materiaal, csor:Fenomeen, csor:Testorganisme,
         csor:Drager, csor:FractieOfVorm, srt:GeenBeperking,
         csor:KwantificeerbaarAspect, csor:KwalificeerbaarAspect, csor:NatuurkundigeDimensie, csor:Eenheid,
-        srt:Procedure, srt:Staalnametoestel, srt:Project, srt:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
+        srt:Procedure, srt:Staalnametoestel, srt:Project, csor:Statistiek, srt:Afleiding, srt:Opsplitsen, srt:Verwijderen .
 
 #################################
 ### 3. CRITERIA
@@ -263,10 +259,10 @@ srt:swb-staalnametoestel a srt:Criterium ;
     srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "sampler", "i")) }""" .
 
 srt:swb-statistiek a srt:Criterium ;
-    rdfs:label "statistiek is een statistische modifier"@nl ;
-    dcterms:source csor:SoortWaardebepaling, srt:Statistiek ;
-    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse srt:Statistiek ; srt:sterkte srt:Hard ;
-    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "deviatie|gemiddelde|percentiel|maximum|minimum", "i")) }""" .
+    rdfs:label "statistiek is een soort waardebepaling (afkooksel van de aggregatiestap)"@nl ;
+    dcterms:source csor:SoortWaardebepaling, csor:Statistiek ;
+    srt:codelijst srt:soortwaardebepaling ; srt:doelklasse csor:Statistiek ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/soortwaardebepaling> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "deviatie|gemiddelde|mediaan|percentiel|maximum|minimum|maximaal|minimaal", "i")) }""" .
 
 # --- aspecten -------------------------------------------------------------------------------
 
@@ -275,6 +271,13 @@ srt:aspect-benoemt-niets a srt:Criterium ;
     dcterms:source csor:KwantificeerbaarAspect, srt:Verwijderen ;
     srt:codelijst srt:kwantificeerbaaraspect ; srt:doelklasse srt:Verwijderen ; srt:sterkte srt:Hard ;
     srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/kwantificeerbaaraspect> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "^(geen|fout aangemaakt)$", "i")) }""" .
+
+srt:aspect-referentiebasis a srt:Criterium ;
+    rdfs:label "referentiebasis (droge stof, nat gewicht) in een aspect: opsplitsen"@nl ;
+    skos:definition "Een kwantificeerbaar aspect waarvan het label een referentiebasis noemt (per droge stof, per nat gewicht, percentage droge stof) voegt een grootheid en een soort waardebepaling samen: de basis is het afkooksel van de voorbehandeling, op de drager (beslist 2026-12-14)."@nl ;
+    dcterms:source csor:KwantificeerbaarAspect, csor:FractieOfVorm, srt:Opsplitsen ;
+    srt:codelijst srt:kwantificeerbaaraspect ; srt:doelklasse srt:Opsplitsen ; srt:sterkte srt:Hard ;
+    srt:query """SELECT ?element WHERE { ?element skos:inScheme <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/kwantificeerbaaraspect> ; skos:prefLabel ?l . FILTER(REGEX(STR(?l), "droge stof|nat gewicht", "i")) }""" .
 
 # --- codelijsten zonder taalkundige toets ---------------------------------------------------
 # Deze codelijsten worden niet inhoudelijk gesorteerd: hun klasse volgt uit de structuur.

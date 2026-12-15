@@ -35,3 +35,20 @@ kwa:KWA_148
     srt:status "voorstel" ;
     dct:created "2026-12-11"^^xsd:date ;
     skos:changeNote "Aspect voor de snelheid van wind (csor:Fenomeen, ontologie 0.3). Vervangt het foutieve aspect KWA_22 'neerslag' bij Windsnelheid (PAS_4424, PAS_5109); zie voorstellen/correcties.ru en OPEN_VRAGEN.md."@nl .
+
+kwa:KWA_149
+    a skos:Concept, csor:KwantificeerbaarAspect ;
+    skos:notation "KWA_149" ;
+    skos:prefLabel "pH"@nl ;
+    skos:definition "De negatieve tiendelige logaritme van de activiteit van het waterstofion in een oplossing: pH = -lg a(H+). Een logaritmische grootheid: waarden mogen niet rekenkundig gemiddeld worden (mediaan of bereik)."@nl ;
+    csor:symbool "PH" ;
+    csor:heeftNatuurkundigeDimensie nd:ND_18 ;          # Geen (dimensieloos)
+    csor:toepasbareEenheid e:E_74 ;                     # Geen
+    csor:heeftResultaattype rt:RT_1 ;
+    csor:kwantificeerbaarAspectType "INDIVIDUELE_OBSERVATIE" ;
+    owl:deprecated false ;
+    skos:inScheme cs:kwantificeerbaaraspect ;
+    skos:topConceptOf cs:kwantificeerbaaraspect ;
+    srt:status "voorstel" ;
+    dct:created "2026-12-14"^^xsd:date ;
+    skos:changeNote "Aspect pH bij de variabele waterstofion (V_1750, nu 'Zuurtegraad'), beslist 2026-12-14 (keuze a: strikte ontleding). Vervangt V_786 pH als variabele met aspect KWA_15 'geen' (PAS_2117, PAS_2118, PAS_3453, PAS_5265, PAS_5939). Dimensie en eenheid 'Geen' zoals in het register; een eigen eenheid 'pH' is te overwegen. Zie OPEN_VRAGEN.md."@nl .

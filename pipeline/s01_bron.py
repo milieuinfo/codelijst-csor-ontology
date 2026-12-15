@@ -22,6 +22,7 @@ METHODOLOGY
 1b. voorstellen/*.ttl toevoegen. Controle: geen voorgestelde URI of skos:notation bestaat al in
     het register; anders faalt de stap (het nummer is intussen elders gebruikt).
 1c. voorstellen/correcties.ru uitvoeren, blok per blok (een blok begint met '# JJJJ-MM-DD').
+    Per element wordt bijgehouden welk blok het wijzigde (output/tussen/correcties.csv).
     Een blok dat geen triple wijzigt, geeft een waarschuwing.
 2. Elementen = alle subjects met skos:inScheme naar een CSOR-conceptschema. Per element: URI,
    label, conceptschema (= huidige codelijst), rdf:type (zonder skos:Concept) en deprecated.
@@ -37,13 +38,14 @@ OUTPUTS
 -------
 output/tussen/elementen.csv
 output/tussen/bron.csv
+output/tussen/correcties.csv
 """
 import re
 import subprocess
 import sys
 from collections import Counter
 
-from rdflib import Graph, Literal
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import OWL, RDF, SKOS
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
@@ -109,15 +111,23 @@ def correcties_uitvoeren(g):
     delen = re.split(r"(?m)^(?=# \d{4}-\d{2}-\d{2})", tekst)
     proloog = "\n".join(r for r in delen[0].splitlines() if r.strip().upper().startswith("PREFIX"))
     gewijzigd = 0
+    geraakt = {}  # subject -> koppen van de blokken die het raakten
     for blok in delen[1:]:
         kop = blok.splitlines()[0]
         voor = set(g)
         g.update(proloog + "\n" + blok)
         na = set(g)
-        n = len(voor - na) + len(na - voor)
-        gewijzigd += n
-        if n == 0:
+        verschil = (voor - na) | (na - voor)
+        gewijzigd += len(verschil)
+        if not verschil:
             print(f"[s01] WAARSCHUWING: correctie zonder effect: {kop}")
+        for s in {t[0] for t in verschil if isinstance(t[0], URIRef)}:
+            geraakt.setdefault(str(s), []).append(kop.lstrip("# ").strip())
+    # Columns: uri = element dat door voorstellen/correcties.ru gewijzigd werd (als subject);
+    # correctie = kopregel(s) van de blokken die het wijzigden, met ' | ' gescheiden.
+    schrijf_csv(INTERIM / "correcties.csv",
+                [{"uri": u, "correctie": " | ".join(k)} for u, k in sorted(geraakt.items())],
+                ["uri", "correctie"])
     return [{"schema": "correcties", "repo": "codelijst-csor-ontology", "commit": "working tree",
              "pad": str(pad.relative_to(ROOT)), "triples": gewijzigd}]
 

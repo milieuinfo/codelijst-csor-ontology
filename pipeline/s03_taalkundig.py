@@ -49,7 +49,7 @@ output/tussen/llm_oordelen.csv   per element en model
 output/tussen/llm_consensus.csv  per element (gelezen door s05)
 
 Gebruik apart (test op een deel):
-  .venv/bin/python pipeline/s03_taalkundig.py --limiet 10 [--schema variabele] [--model qwen3.8-27b-direct]
+  .venv/bin/python pipeline/s03_taalkundig.py --limiet 10 [--schema variabele] [--model qwen4-35b-a3b-direct]
   .venv/bin/python pipeline/s03_taalkundig.py --element V_785 --element V_1957
 Let op: een deelrun overschrijft llm_oordelen.csv en llm_consensus.csv met enkel dat deel; draai
 daarna de volledige s03 (die haalt alles wat al beoordeeld is uit de cache).
@@ -63,7 +63,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import requests
-from rdflib import Literal, URIRef
+from rdflib import Literal, Namespace, URIRef
 from rdflib.namespace import OWL, RDF, SKOS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -75,6 +75,10 @@ ZEKERHEID = ["laag", "middel", "hoog"]
 # Predicaten die geen informatie over de betekenis geven (beheer en schemastructuur).
 OVERSLAAN = {SKOS.inScheme, SKOS.topConceptOf, SKOS.hasTopConcept, OWL.deprecated}
 MAX_VOORBEELDEN = 5
+CSOR = Namespace("https://data.omgeving.vlaanderen.be/ns/csor#")
+# Onderdelen van een parameteraspect, in de volgorde waarin ze getoond worden.
+ONDERDELEN = [("variabele", CSOR.heeftVariabele), ("drager", CSOR.heeftDrager),
+              ("soort waardebepaling", CSOR.heeftSoortWaardebepaling)]
 MAX_LITERAAL = 300
 
 
@@ -134,7 +138,35 @@ def context(g, uri):
             regels.append(f"- {len(xs)}× via {p}, bv. {vb}")
     else:
         regels.append("Gebruik in het register: geen verwijzingen.")
+    regels += parameteraspecten(g, s)
     return "\n".join(regels)
+
+
+def parameteraspecten(g, s):
+    """De parameteraspecten waarin het element voorkomt, ontleed in hun onderdelen.
+
+    Werkwijze (2026-12-14): vertrek van het parameteraspect, wat er als geheel gemeten wordt, en
+    bepaal van daaruit welk onderdeel het element is. Een element is een onderdeel van een
+    parameteraspect als aspect (heeftAspect) of via zijn parameter (heeftVariabele, heeftDrager,
+    heeftSoortWaardebepaling)."""
+    pas = set(g.subjects(CSOR.heeftAspect, s))
+    for _, p in ONDERDELEN:
+        for par in g.subjects(p, s):
+            pas |= set(g.subjects(CSOR.heeftParameter, par))
+    if not pas:
+        return []
+    xs = sorted(pas, key=lambda x: natkey(kort(x)))
+    regels = [f"Parameteraspecten waarin dit element voorkomt ({len(xs)}), ontleed:"]
+    for x in xs[:MAX_VOORBEELDEN]:
+        delen = []
+        for par in sorted(g.objects(x, CSOR.heeftParameter)):
+            for naam, p in ONDERDELEN:
+                for o in sorted(g.objects(par, p)):
+                    delen.append(f"{naam} {lbl(g, o)}")
+        for o in sorted(g.objects(x, CSOR.heeftAspect)):
+            delen.append(f"aspect {lbl(g, o)}")
+        regels.append(f"- {lbl(g, x)} = " + " + ".join(delen))
+    return regels
 
 
 def gebruikersbericht(g, rij):

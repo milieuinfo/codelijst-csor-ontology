@@ -65,6 +65,9 @@ def doelcodelijsten(ont):
 def lees_beslissingen(ont):
     uit = {}
     for r in lees_csv(ROOT / "beslissingen.csv"):
+        if r["doelklasse"] == "Review":  # bewust open gehouden: geen klasse, wel een beslissing
+            uit[r["uri"]] = r
+            continue
         try:
             ont.uri_van_naam(r["doelklasse"])
         except KeyError:
@@ -81,10 +84,13 @@ def main(ont=None):
     llm = {r["uri"]: r for r in lees_csv(llm_pad)} if llm_pad.exists() else {}
     naar_codelijst = doelcodelijsten(ont)
     # Status van de ijking (s04): geslaagd -> consensus telt; gezakt -> alle modeloordelen naar
-    # review; onvoldoende of geen ijking -> consensus telt, met de bron gemarkeerd als niet geijkt.
+    # review; onvoldoende of geen ijking -> consensus telt, met de bron gemarkeerd als niet geijkt;
+    # verouderd -> consensus van de vorige modelrun telt, gemarkeerd als verouderd.
     ijk_pad = INTERIM / "ijking.json"
     ijking = json.loads(ijk_pad.read_text(encoding="utf-8"))["status"] if ijk_pad.exists() else "geen"
-    bron_llm = "modellen" if ijking == "geslaagd" else "modellen (niet geijkt)"
+    bron_llm = {"geslaagd": "modellen",
+                "verouderd": "modellen (verouderd: definities gewijzigd sinds de modelrun)"}.get(
+        ijking, "modellen (niet geijkt)")
 
     rijen = []
     for c in crit:
@@ -94,7 +100,10 @@ def main(ont=None):
         if c["uri"] in besl:
             b = besl[c["uri"]]
             doel, bron, zekerheid = b["doelklasse"], "beslissing", "hoog"
+            doelconcept = b.get("doelconcept") or doelconcept
             reden = f"{b['motivering']} ({b['door']}, {b['datum']})"
+            if doel == "Review":  # bewust open: wint van criteria en modellen, status review
+                doel, zekerheid = "", ""
         elif c["uitkomst"] == "beslist":
             doel, bron, zekerheid = c["doelklasse"], "criterium:" + c["criteria"], "hoog"
             reden = c["criteria"]

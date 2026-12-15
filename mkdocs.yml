@@ -1,0 +1,63 @@
+site_name: CSOR-ontologie
+site_description: Ontologie voor de codelijsten van het Vlaamse CSO-register
+site_url: https://milieuinfo.github.io/codelijst-csor-ontology/
+repo_url: https://github.com/milieuinfo/codelijst-csor-ontology
+repo_name: milieuinfo/codelijst-csor-ontology
+edit_uri: ""
+docs_dir: docs
+
+# De pagina's onder klassen/, eigenschappen/ en downloads/, en index.md, diagram.md en iadopt.md
+# worden door deze hook uit csor.ttl gegenereerd; de hook vult ook de navigatie in.
+hooks:
+  - scripts/mkdocs_ontologie.py
+
+theme:
+  name: material
+  language: nl
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Donker thema
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Licht thema
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      lang: nl
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

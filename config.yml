@@ -25,7 +25,7 @@ bron:
 # Lokale modellen (llama-swap, OpenAI-compatibel). Ingevuld na installatie (Deel A).
 llm:
   endpoint: http://127.0.0.1:8080/v1
-  modellen: [qwen3.8-27b-direct, muse-glimmer-30b-direct]   # namen in llama-swap; leeg = s03 overgeslagen
+  modellen: [qwen4-35b-a3b-direct, muse-glimmer-30b-direct]   # namen in llama-swap; leeg = s03 overgeslagen
   temperature: 0
   seed: 42
   timeout_s: 600

@@ -11,6 +11,13 @@ hoe het element gebruikt wordt. Kies uit de klassen hieronder de klasse waarvan 
 past. Lees ook wat er volgens de toelichting NIET onder valt. Past het element in de huidige codelijst,
 kies dan de klasse van die codelijst; past het er niet in, kies dan de klasse waar het wel thuishoort.
 
+Werkwijze: vertrek van het parameteraspect, wat er als geheel gemeten wordt (bv. 'vet in biota,
+massaverhouding'). Ontleed het in een ding of fenomeen (variabele), een medium (drager), het afkooksel
+van de procedure dat de betekenis verandert (soort waardebepaling: fractie, vorm, statistiek) en een
+grootheid (aspect). Bepaal dan welk onderdeel dit element is. Bevat het element meer dan één onderdeel
+(Vetgehalte = vet + massaverhouding; Deeltjesaantal 10-20 nm = deeltjes + aantal + fractie), kies dan
+Opsplitsen. De ontlede parameteraspecten bij het element tonen hoe het nu gebruikt wordt.
+
 Regels:
 - Oordeel op de betekenis van het label, niet op de codelijst waarin het element nu staat.
 - Benoemt het label enkel een grootheid of eigenschap (temperatuur, pH, concentratie), ook als die

@@ -1,0 +1,51 @@
+# Voorgestelde nieuwe soorten waardebepaling, nog niet in het register. Vorm: zoals in
+# codelijst-csor-soort-waardebepaling, aangevuld met srt:status "voorstel", dct:created en een
+# skos:changeNote. Zie kwantificeerbaaraspect.ttl.
+
+@prefix csor: <https://data.omgeving.vlaanderen.be/ns/csor#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix srt:  <https://data.omgeving.vlaanderen.be/ns/csor-sortering#> .
+@prefix swb:  <https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/> .
+@prefix cs:   <https://data.omgeving.vlaanderen.be/id/conceptscheme/csor/> .
+
+swb:SWB_92
+    a skos:Concept, csor:SoortWaardebepaling ;
+    skos:notation "SWB_92" ;
+    skos:prefLabel "herleid naar 25°C"@nl ;
+    skos:definition "De waarde is herleid (temperatuurgecompenseerd) naar een referentietemperatuur van 25°C."@nl ;
+    csor:symbool "25C" ;
+    owl:deprecated false ;
+    skos:inScheme cs:soortwaardebepaling ;
+    skos:topConceptOf cs:soortwaardebepaling ;
+    srt:status "voorstel" ;
+    dct:created "2026-12-14"^^xsd:date ;
+    skos:changeNote "Referentievoorwaarde (csor:Referentievoorwaarde, ontologie 0.8), beslist 2026-12-14: de '25°C' uit V_860 Geleidbaarheid (25°C) is een afkooksel van de procedure, geen variabele en geen eigen grootheid. Op P_1317, P_1318, P_2646 (in plaats van SWB_1 standaard) en P_2025 (naast SWB_12 na Zahn Wellens)."@nl .
+
+swb:SWB_93
+    a skos:Concept, csor:SoortWaardebepaling ;
+    skos:notation "SWB_93" ;
+    skos:prefLabel "nat"@nl ;
+    skos:definition "Enkel de natte depositie: wat met de neerslag neerkomt, opgevangen met een collector die alleen opengaat bij neerslag (wet-only)."@nl ;
+    csor:symbool "NAT" ;
+    owl:deprecated false ;
+    skos:inScheme cs:soortwaardebepaling ;
+    skos:topConceptOf cs:soortwaardebepaling ;
+    srt:status "voorstel" ;
+    dct:created "2026-12-15"^^xsd:date ;
+    skos:changeNote "FractieOfVorm, beslist 2026-12-15: het afkooksel van de wet-only-collector. Vervangt de drager DR_13 wet-only depositie (prec), samen met DR_15 atmosferische depositie."@nl .
+
+swb:SWB_94
+    a skos:Concept, csor:SoortWaardebepaling ;
+    skos:notation "SWB_94" ;
+    skos:prefLabel "nat + droog"@nl ;
+    skos:definition "Natte en droge depositie samen, opgevangen met een collector die altijd open staat (bulk)."@nl ;
+    csor:symbool "NAT+DROOG" ;
+    owl:deprecated false ;
+    skos:inScheme cs:soortwaardebepaling ;
+    skos:topConceptOf cs:soortwaardebepaling ;
+    srt:status "voorstel" ;
+    dct:created "2026-12-15"^^xsd:date ;
+    skos:changeNote "FractieOfVorm, beslist 2026-12-15: het afkooksel van de bulk-collector. Vervangt de drager DR_10 bulk depositie (precip), samen met DR_15 atmosferische depositie."@nl .

@@ -8,111 +8,115 @@
 # Enkel gecontroleerde regels tellen voor de drempel (s04). Laat echte twijfelgevallen weg: de
 # ijkset meet of de modellen de afgesproken indeling volgen, niet wie gelijk heeft.
 uri,notatie,label,schema,verwacht,soort,herkomst,gecontroleerd,door,datum,motivering
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_403,V_403,pp'Dichloordifenyltrichloorethaan,variabele,Stof,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Stof
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1256,V_1256,Norfloxacine,variabele,Stof,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Stof
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1476,V_1476,Trifluormethaansulfonzuur,variabele,Stof,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Stof
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_341,V_341,Lood,variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,element met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_357,V_357,Benzeen,variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,verbinding met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_408,V_408,Atrazine,variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,pesticide met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_781,V_781,Glyfosaat,variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,pesticide met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_19,V_19,"2,3,3',4,4'-Pentachloorbifenyl (PCB105)",variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,PCB-congeneer met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_247,V_247,Nitraat,variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,ion met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1686,V_1686,Koolstofdioxide,variabele,Stof,duidelijk,criterium,nee,claude,2026-12-11,verbinding met InChIKey
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_914,V_914,Koolstoftetrachloride,variabele,Stof,lastig,ontologie,nee,claude,2026-12-11,stof zonder CAS-nummer in het register (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_47,V_47,Koolstof,variabele,Stof,lastig,ontologie,nee,claude,2026-12-11,element zonder CAS-nummer in het register
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_319,V_319,Chlorofyl a,variabele,Stof,lastig,voorstel,nee,claude,2026-12-11,één pigmentmolecuul
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2,V_2,alfa+beta+gamma+delta Hexachloorcyclohexaan,variabele,Stofgroep,lastig,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Stofgroep (som van 4 isomeren); het InChIKey-criterium beslist nu Stof
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1436,V_1436,Totaal perfluorhexaansulfonzuur (lineair+vertakt),variabele,Stofgroep,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Stofgroep
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1367,V_1367,Totaal perfluoroctaansulfonzuur (lineair+vertakt),variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,"lineair+vertakt: som, zelfde patroon als V_1436"
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_71,V_71,Polyaromatische koolwaterstoffen (PAK's),variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,groep door chemisch criterium
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_3,V_3,Chlooranilines,variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,groep door chemisch criterium
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_132,V_132,Nitraat+nitriet+ammonium,variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,som van drie stoffen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_230,V_230,Nitraat+nitriet,variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,som van twee stoffen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_239,V_239,"Hexachloorcyclohexaan, alle isomeren",variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,alle isomeren samen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1432,V_1432,alfa+beta Hexachloorcyclohexaan,variabele,Stofgroep,duidelijk,voorstel,nee,claude,2026-12-11,som van twee isomeren
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_16,V_16,PAK benzo(b+k)fluorantheen (b),variabele,Stofgroep,lastig,voorstel,nee,claude,2026-12-11,som van twee PAK
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1126,V_1126,Minerale olie C10-C40,variabele,Stofgroep,lastig,voorstel,nee,claude,2026-12-11,"chemisch criterium (koolstofbereik), zoals 'Alkanen C10-C12'"
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_250,V_250,Som anionen,variabele,Stofgroep,lastig,voorstel,nee,claude,2026-12-11,som van alle anionen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_261,V_261,Escherichia Coli,variabele,Organisme,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Organisme
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_215,V_215,Clostridium Perfringens,variabele,Organisme,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Organisme
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_459,V_459,Dinophysis acuminata,variabele,Organisme,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Organisme
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_265,V_265,Salmonella,variabele,Organisme,duidelijk,voorstel,nee,claude,2026-12-11,"bacteriegeslacht, geteld of aangetoond"
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_64,V_64,Dinophysis sp,variabele,Organisme,duidelijk,voorstel,nee,claude,2026-12-11,geslacht van algen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_262,V_262,Fecale coliformen,variabele,Organisme,lastig,voorstel,nee,claude,2026-12-11,omschreven groep van organismen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1901,V_1901,PM10,variabele,Materiaal,lastig,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Materiaal (zwevende deeltjes met beperking PM10)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_316,V_316,Zwevende stoffen,variabele,Materiaal,lastig,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Materiaal
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_403,V_403,pp'Dichloordifenyltrichloorethaan,variabele,Stof,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1256,V_1256,Norfloxacine,variabele,Stof,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1476,V_1476,Trifluormethaansulfonzuur,variabele,Stof,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Stof
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_341,V_341,Lood,variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,element met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_357,V_357,Benzeen,variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,verbinding met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_408,V_408,Atrazine,variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,pesticide met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_781,V_781,Glyfosaat,variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,pesticide met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_19,V_19,"2,3,3',4,4'-Pentachloorbifenyl (PCB105)",variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,PCB-congeneer met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_247,V_247,Nitraat,variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,ion met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1686,V_1686,Koolstofdioxide,variabele,Stof,duidelijk,criterium,ja,Geert,2026-12-15,verbinding met InChIKey
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_914,V_914,Koolstoftetrachloride,variabele,Stof,lastig,ontologie,ja,Geert,2026-12-15,stof zonder CAS-nummer in het register (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_47,V_47,Koolstof,variabele,Stof,lastig,ontologie,ja,Geert,2026-12-15,element zonder CAS-nummer in het register
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_319,V_319,Chlorofyl a,variabele,Stof,lastig,voorstel,ja,Geert,2026-12-15,één pigmentmolecuul
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2,V_2,alfa+beta+gamma+delta Hexachloorcyclohexaan,variabele,Stof,lastig,beslist 2026-12-14,ja,Geert,2026-12-14,InChIKey zonder stereolaag (UHFFFAOYSA): één verbinding met open stereochemie; de isomeren (V_387 e.a.) zijn specifiekere stoffen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1436,V_1436,Totaal perfluorhexaansulfonzuur (lineair+vertakt),variabele,Stofgroep,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Stofgroep
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1367,V_1367,Totaal perfluoroctaansulfonzuur (lineair+vertakt),variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,"lineair+vertakt: som, zelfde patroon als V_1436"
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_71,V_71,Polyaromatische koolwaterstoffen (PAK's),variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,groep door chemisch criterium
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_3,V_3,Chlooranilines,variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,groep door chemisch criterium
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_132,V_132,Nitraat+nitriet+ammonium,variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,som van drie stoffen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_230,V_230,Nitraat+nitriet,variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,som van twee stoffen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_239,V_239,"Hexachloorcyclohexaan, alle isomeren",variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,alle isomeren samen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1432,V_1432,alfa+beta Hexachloorcyclohexaan,variabele,Stofgroep,duidelijk,voorstel,ja,Geert,2026-12-15,som van twee isomeren
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_16,V_16,PAK benzo(b+k)fluorantheen (b),variabele,Stofgroep,lastig,voorstel,ja,Geert,2026-12-15,som van twee PAK; bevestigd door csor:eea 32-23-5 = EEA_32-23-5 'Total Benzo(b)fluoranthene + Benzo(k)fluoranthene'
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1126,V_1126,Minerale olie C10-C40,variabele,Stofgroep,lastig,voorstel,ja,Geert,2026-12-15,"chemisch criterium (koolstofbereik), zoals 'Alkanen C10-C12'"
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_250,V_250,Som anionen,variabele,Stofgroep,lastig,voorstel,ja,Geert,2026-12-15,som van alle anionen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_261,V_261,Escherichia Coli,variabele,Organisme,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Organisme
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_215,V_215,Clostridium Perfringens,variabele,Organisme,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Organisme
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_459,V_459,Dinophysis acuminata,variabele,Organisme,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Organisme
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_265,V_265,Salmonella,variabele,Organisme,duidelijk,voorstel,ja,Geert,2026-12-15,"bacteriegeslacht, geteld of aangetoond"
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_64,V_64,Dinophysis sp,variabele,Organisme,duidelijk,voorstel,ja,Geert,2026-12-15,geslacht van algen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_262,V_262,Fecale coliformen,variabele,Organisme,lastig,voorstel,ja,Geert,2026-12-15,omschreven groep van organismen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1901,V_1901,PM10,variabele,Materiaal,lastig,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Materiaal (zwevende deeltjes met beperking PM10)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_316,V_316,Zwevende stoffen,variabele,Materiaal,lastig,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Materiaal
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1660,V_1660,Zwarte koolstof,variabele,Materiaal,lastig,ontologie,nee,claude,2026-12-11,zwarte koolstof in de definitie van csor:Materiaal
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_308,V_308,Neerslag,variabele,Fenomeen,lastig,beslist 2026-12-11,nee,claude,2026-12-11,voorbeeld bij csor:Fenomeen
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_785,V_785,Temperatuur,variabele,KwantificeerbaarAspect,duidelijk,ontologie,nee,claude,2026-12-11,eigenschap als variabele (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_786,V_786,pH,variabele,KwantificeerbaarAspect,duidelijk,ontologie,nee,claude,2026-12-11,eigenschap als variabele (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_684,V_684,Debiet,variabele,KwantificeerbaarAspect,duidelijk,ontologie,nee,claude,2026-12-11,eigenschap als variabele (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_703,V_703,Volume,variabele,KwantificeerbaarAspect,duidelijk,ontologie,nee,claude,2026-12-11,eigenschap als variabele (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2116,V_2116,Geleidbaarheid,variabele,KwantificeerbaarAspect,duidelijk,ontologie,nee,claude,2026-12-11,eigenschap als variabele (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_313,V_313,Turbiditeit,variabele,KwantificeerbaarAspect,lastig,voorstel,nee,claude,2026-12-11,label gelijk aan KWA_17
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_311,V_311,Redox potentiaal,variabele,KwantificeerbaarAspect,lastig,voorstel,nee,claude,2026-12-11,label gelijk aan KWA_16
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1709,V_1709,Windrichting,variabele,Opsplitsen,lastig,beslist 2026-12-11,nee,claude,2026-12-11,wind + richting (srt:Opsplitsen)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1957,V_1957,"Windsnelheid, scalair",variabele,Opsplitsen,lastig,beslist 2026-12-11,nee,claude,2026-12-11,wind + snelheid (srt:Opsplitsen)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1739,V_1739,"Windsnelheid, vectorieel",variabele,Opsplitsen,lastig,beslist 2026-12-11,nee,claude,2026-12-11,wind + snelheid (srt:Opsplitsen)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1946,V_1946,Maximale Temperatuur,variabele,Statistiek,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij srt:Statistiek
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_308,V_308,Neerslag,variabele,Fenomeen,lastig,beslist 2026-12-11,ja,Geert,2026-12-11,voorbeeld bij csor:Fenomeen
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_785,V_785,Temperatuur,variabele,KwantificeerbaarAspect,duidelijk,ontologie,ja,Geert,2026-12-15,eigenschap als variabele (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_786,V_786,pH,variabele,KwantificeerbaarAspect,duidelijk,beslist 2026-12-14,ja,Geert,2026-12-14,pH is het aspect (KWA_149) van het waterstofion; eigenschap als variabele (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_684,V_684,Debiet,variabele,KwantificeerbaarAspect,duidelijk,ontologie,ja,Geert,2026-12-15,eigenschap als variabele (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_703,V_703,Volume,variabele,KwantificeerbaarAspect,duidelijk,ontologie,ja,Geert,2026-12-15,eigenschap als variabele (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2116,V_2116,Geleidbaarheid,variabele,KwantificeerbaarAspect,duidelijk,ontologie,ja,Geert,2026-12-15,eigenschap als variabele (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_313,V_313,Turbiditeit,variabele,KwantificeerbaarAspect,lastig,voorstel,ja,Geert,2026-12-15,label gelijk aan KWA_17
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_311,V_311,Redox potentiaal,variabele,KwantificeerbaarAspect,lastig,voorstel,ja,Geert,2026-12-15,label gelijk aan KWA_16
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1709,V_1709,Windrichting,variabele,Opsplitsen,lastig,beslist 2026-12-11,ja,Geert,2026-12-11,wind + richting (srt:Opsplitsen)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1957,V_1957,"Windsnelheid, scalair",variabele,Opsplitsen,lastig,beslist 2026-12-11,ja,Geert,2026-12-11,wind + snelheid (srt:Opsplitsen)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1739,V_1739,"Windsnelheid, vectorieel",variabele,Opsplitsen,lastig,beslist 2026-12-11,ja,Geert,2026-12-11,wind + snelheid (srt:Opsplitsen)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1946,V_1946,Maximale Temperatuur,variabele,Opsplitsen,lastig,beslist 2026-12-14,ja,Geert,2026-12-14,aspect temperatuur (KWA_13) + maximaal als waardebepaling of restrictie
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1357,V_1357,= PFOStotaal - PFOS,variabele,Afleiding,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij srt:Afleiding
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1171,V_1171,BZV/N-verhouding,variabele,Afleiding,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij srt:Afleiding
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1139,V_1139,Rendement CZV tov influentbelasting,variabele,Afleiding,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij srt:Afleiding
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1170,V_1170,CZV/BZV-verhoudingen,variabele,Afleiding,duidelijk,voorstel,nee,claude,2026-12-11,"verhouding, zoals V_1171"
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_875,V_875,Vibrio fisheri,variabele,Testorganisme,lastig,ontologie,nee,claude,2026-12-11,testorganisme in een ecotoxicologische toets
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_281,V_281,Daphnia magna,variabele,Testorganisme,duidelijk,ontologie,nee,claude,2026-12-11,Daphnia magna in scopeNote Variabele
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_280,V_280,Brachydanio rerio,variabele,Testorganisme,lastig,ontologie,nee,claude,2026-12-11,Danio rerio in scopeNote Variabele
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_929,V_929,Calux,variabele,Procedure,duidelijk,ontologie,nee,claude,2026-12-11,CALUX: een toets (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1411,V_1411,ER calux,variabele,Procedure,duidelijk,ontologie,nee,claude,2026-12-11,CALUX-toets
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_927,V_927,Microtox Solid Phase,variabele,Procedure,lastig,ontologie,nee,claude,2026-12-11,Microtox: een toets (scopeNote Variabele)
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2243,V_2243,testvariabele ZS,variabele,Verwijderen,duidelijk,ontologie,nee,claude,2026-12-11,testconcept
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2241,V_2241,Een foutieve variabele,variabele,Verwijderen,duidelijk,ontologie,nee,claude,2026-12-11,testconcept
-https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2242,V_2242,Een juiste variabele,variabele,Verwijderen,lastig,ontologie,nee,claude,2026-12-11,testconcept
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_875,V_875,Vibrio fisheri,variabele,Testorganisme,lastig,ontologie,ja,Geert,2026-12-15,testorganisme in een ecotoxicologische toets
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_281,V_281,Daphnia magna,variabele,Testorganisme,duidelijk,ontologie,ja,Geert,2026-12-15,Daphnia magna in scopeNote Variabele
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_280,V_280,Brachydanio rerio,variabele,Testorganisme,lastig,ontologie,ja,Geert,2026-12-15,Danio rerio in scopeNote Variabele
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_929,V_929,Calux,variabele,Procedure,duidelijk,ontologie,ja,Geert,2026-12-15,CALUX: een toets (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1411,V_1411,ER calux,variabele,Procedure,duidelijk,ontologie,ja,Geert,2026-12-15,CALUX-toets
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_927,V_927,Microtox Solid Phase,variabele,Procedure,lastig,ontologie,ja,Geert,2026-12-15,Microtox: een toets (scopeNote Variabele)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2243,V_2243,testvariabele ZS,variabele,Verwijderen,duidelijk,ontologie,ja,Geert,2026-12-15,testconcept
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2241,V_2241,Een foutieve variabele,variabele,Verwijderen,duidelijk,ontologie,ja,Geert,2026-12-15,testconcept
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2242,V_2242,Een juiste variabele,variabele,Verwijderen,lastig,ontologie,ja,Geert,2026-12-15,testconcept
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1132,V_1132,PCB individueel,variabele,Verwijderen,duidelijk,criterium,nee,claude,2026-12-11,verzamelnaam 'individueel'
 https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1441,V_1441,PFAS individueel,variabele,Verwijderen,duidelijk,criterium,nee,claude,2026-12-11,verzamelnaam 'individueel'
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_1,DR_1,water,drager,Drager,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_2,DR_2,vaste deel van de aarde,drager,Drager,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij csor:Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_3,DR_3,biota,drager,Drager,duidelijk,ontologie,nee,claude,2026-12-11,biota in de definitie van csor:Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_8,DR_8,lucht,drager,Drager,duidelijk,ontologie,nee,claude,2026-12-11,lucht in de definitie van csor:Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_11,DR_11,regen,drager,Drager,duidelijk,ontologie,nee,claude,2026-12-11,regen in de definitie van csor:Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_4,DR_4,passiveSamplingFilter,drager,Staalnametoestel,duidelijk,ontologie,nee,claude,2026-12-11,scopeNote Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_9,DR_9,PM10,drager,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,definitie Drager: PM10 is een beperking
-https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_12,DR_12,PM2.5,drager,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,definitie Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_1,DR_1,water,drager,Drager,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_2,DR_2,vaste deel van de aarde,drager,Drager,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_3,DR_3,biota,drager,Drager,duidelijk,ontologie,ja,Geert,2026-12-15,biota in de definitie van csor:Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_8,DR_8,lucht,drager,Drager,duidelijk,ontologie,ja,Geert,2026-12-15,lucht in de definitie van csor:Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_11,DR_11,regen,drager,Drager,duidelijk,ontologie,ja,Geert,2026-12-15,regen in de definitie van csor:Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_4,DR_4,passiveSamplingFilter,drager,Staalnametoestel,duidelijk,ontologie,ja,Geert,2026-12-15,scopeNote Drager
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_9,DR_9,PM10,drager,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,definitie Drager: PM10 is een beperking
+https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_12,DR_12,PM2.5,drager,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,definitie Drager
 https://data.omgeving.vlaanderen.be/id/concept/csor/drager/DR_7,DR_7,TSP,drager,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,definitie Drager
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_1,SWB_1,standaard,soortwaardebepaling,GeenBeperking,duidelijk,ontologie,nee,claude,2026-12-11,srt:GeenBeperking
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_2,SWB_2,opgelost,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,vorm in de definitie van csor:FractieOfVorm
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_3,SWB_3,totaal,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,vorm
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_5,SWB_5,gefilterd,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,vorm
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_16,SWB_16,vrij,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,vorm
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_25,SWB_25,organisch,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,vorm
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_48,SWB_48,adsorbeerbaar,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,nee,claude,2026-12-11,vorm
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_51,SWB_51,vluchtig,soortwaardebepaling,FractieOfVorm,lastig,voorstel,nee,claude,2026-12-11,vorm (vluchtige fractie)
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_1,SWB_1,standaard,soortwaardebepaling,GeenBeperking,duidelijk,ontologie,ja,Geert,2026-12-15,srt:GeenBeperking
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_2,SWB_2,opgelost,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,vorm in de definitie van csor:FractieOfVorm
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_3,SWB_3,totaal,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,vorm
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_5,SWB_5,gefilterd,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,vorm
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_16,SWB_16,vrij,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,vorm
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_25,SWB_25,organisch,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,vorm
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_48,SWB_48,adsorbeerbaar,soortwaardebepaling,FractieOfVorm,duidelijk,ontologie,ja,Geert,2026-12-15,vorm
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_51,SWB_51,vluchtig,soortwaardebepaling,FractieOfVorm,lastig,voorstel,ja,Geert,2026-12-15,vorm (vluchtige fractie)
 https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_29,SWB_29,EC50 (24h),soortwaardebepaling,KwantificeerbaarAspect,lastig,criterium,nee,claude,2026-12-11,ecotoxicologisch eindpunt
 https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_34,SWB_34,LC50 (24h),soortwaardebepaling,KwantificeerbaarAspect,lastig,criterium,nee,claude,2026-12-11,ecotoxicologisch eindpunt
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_75,SWB_75,LC-MS,soortwaardebepaling,Procedure,duidelijk,criterium,nee,claude,2026-12-11,analysemethode
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_76,SWB_76,GC-MS,soortwaardebepaling,Procedure,duidelijk,criterium,nee,claude,2026-12-11,analysemethode
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_83,SWB_83,Nieuwe indexberekening,soortwaardebepaling,Procedure,lastig,criterium,nee,claude,2026-12-11,berekening
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_40,SWB_40,standaard deviatie,soortwaardebepaling,Statistiek,duidelijk,ontologie,nee,claude,2026-12-11,voorbeeld bij srt:Statistiek
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_41,SWB_41,pesticiden sampler,soortwaardebepaling,Staalnametoestel,duidelijk,criterium,nee,claude,2026-12-11,sampler
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_64,SWB_64,MUC project,soortwaardebepaling,Project,duidelijk,criterium,nee,claude,2026-12-11,project
-https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_65,SWB_65,MUCd project,soortwaardebepaling,Project,duidelijk,criterium,nee,claude,2026-12-11,project
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_1,KWA_1,massaconcentratie,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_4,KWA_4,debiet,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_5,KWA_5,vracht,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_12,KWA_12,lengte,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_13,KWA_13,temperatuur,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_17,KWA_17,turbiditeit,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_94,KWA_94,hoek,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_148,KWA_148,snelheid,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,beslist 2026-12-11,nee,claude,2026-12-11,voorgesteld aspect snelheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_15,KWA_15,geen,kwantificeerbaaraspect,Verwijderen,duidelijk,criterium,nee,claude,2026-12-11,benoemt niets
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_146,KWA_146,Fout aangemaakt,kwantificeerbaaraspect,Verwijderen,duidelijk,criterium,nee,claude,2026-12-11,fout aangemaakt
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_22,KWA_22,neerslag,kwantificeerbaaraspect,Fenomeen,lastig,beslist 2026-12-11,nee,claude,2026-12-11,"neerslag benoemt het fenomeen, niet de grootheid"
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_18,KWA_18,bezinkbare stoffen,kwantificeerbaaraspect,Materiaal,lastig,voorstel,nee,claude,2026-12-11,"bezinkbare stoffen: een ding, geen grootheid"
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwalificeerbaaraspect/KWL_1,KWL_1,Aantoonbaarheid,kwalificeerbaaraspect,KwalificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,classificatie
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwalificeerbaaraspect/KWL_2,KWL_2,Aanwezigheid,kwalificeerbaaraspect,KwalificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,classificatie
-https://data.omgeving.vlaanderen.be/id/concept/csor/kwalificeerbaaraspect/KWL_3,KWL_3,Sterkte van aanwezigheid,kwalificeerbaaraspect,KwalificeerbaarAspect,duidelijk,voorstel,nee,claude,2026-12-11,classificatie
-https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_1,ND_1,massaconcentratie,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,nee,claude,2026-12-11,soort grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_2,ND_2,massa per tijd,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,nee,claude,2026-12-11,soort grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_3,ND_3,massaverhouding,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,nee,claude,2026-12-11,soort grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_9,ND_9,aantal per volume,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,nee,claude,2026-12-11,soort grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_10,ND_10,lengte,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,nee,claude,2026-12-11,soort grootheid
-https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_11,ND_11,temperatuur,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,nee,claude,2026-12-11,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_75,SWB_75,LC-MS,soortwaardebepaling,Procedure,duidelijk,criterium,ja,Geert,2026-12-15,analysemethode
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_76,SWB_76,GC-MS,soortwaardebepaling,Procedure,duidelijk,criterium,ja,Geert,2026-12-15,analysemethode
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_83,SWB_83,Nieuwe indexberekening,soortwaardebepaling,Procedure,lastig,criterium,ja,Geert,2026-12-15,berekening
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_40,SWB_40,standaard deviatie,soortwaardebepaling,Statistiek,duidelijk,ontologie,ja,Geert,2026-12-15,voorbeeld bij csor:Statistiek
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_41,SWB_41,pesticiden sampler,soortwaardebepaling,Staalnametoestel,duidelijk,criterium,ja,Geert,2026-12-15,sampler
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_64,SWB_64,MUC project,soortwaardebepaling,Project,duidelijk,criterium,ja,Geert,2026-12-15,project
+https://data.omgeving.vlaanderen.be/id/concept/csor/soortwaardebepaling/SWB_65,SWB_65,MUCd project,soortwaardebepaling,Project,duidelijk,criterium,ja,Geert,2026-12-15,project
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_1,KWA_1,massaconcentratie,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_4,KWA_4,debiet,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_5,KWA_5,vracht,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_12,KWA_12,lengte,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_13,KWA_13,temperatuur,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_17,KWA_17,turbiditeit,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_94,KWA_94,hoek,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_148,KWA_148,snelheid,kwantificeerbaaraspect,KwantificeerbaarAspect,duidelijk,beslist 2026-12-11,ja,Geert,2026-12-11,voorgesteld aspect snelheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_15,KWA_15,geen,kwantificeerbaaraspect,Verwijderen,duidelijk,criterium,ja,Geert,2026-12-15,benoemt niets
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_146,KWA_146,Fout aangemaakt,kwantificeerbaaraspect,Verwijderen,duidelijk,criterium,ja,Geert,2026-12-15,fout aangemaakt
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_22,KWA_22,neerslag,kwantificeerbaaraspect,Fenomeen,lastig,beslist 2026-12-11,ja,Geert,2026-12-11,"neerslag benoemt het fenomeen, niet de grootheid"
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwantificeerbaaraspect/KWA_18,KWA_18,bezinkbare stoffen,kwantificeerbaaraspect,Materiaal,lastig,voorstel,ja,Geert,2026-12-15,"bezinkbare stoffen: een ding, geen grootheid"
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwalificeerbaaraspect/KWL_1,KWL_1,Aantoonbaarheid,kwalificeerbaaraspect,KwalificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,classificatie
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwalificeerbaaraspect/KWL_2,KWL_2,Aanwezigheid,kwalificeerbaaraspect,KwalificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,classificatie
+https://data.omgeving.vlaanderen.be/id/concept/csor/kwalificeerbaaraspect/KWL_3,KWL_3,Sterkte van aanwezigheid,kwalificeerbaaraspect,KwalificeerbaarAspect,duidelijk,voorstel,ja,Geert,2026-12-15,classificatie
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_1,ND_1,massaconcentratie,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,ja,Geert,2026-12-15,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_2,ND_2,massa per tijd,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,ja,Geert,2026-12-15,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_3,ND_3,massaverhouding,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,ja,Geert,2026-12-15,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_9,ND_9,aantal per volume,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,ja,Geert,2026-12-15,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_10,ND_10,lengte,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,ja,Geert,2026-12-15,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/natuurkundigedimensie/ND_11,ND_11,temperatuur,natuurkundigedimensie,NatuurkundigeDimensie,duidelijk,voorstel,ja,Geert,2026-12-15,soort grootheid
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1801,V_1801,Deeltjesaantal 10-20 nm,variabele,Opsplitsen,lastig,beslist 2026-12-14,ja,Geert,2026-12-14,variabele deeltjes + aspect aantal (KWA_25) + fractie 10-20 nm
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2115,V_2115,Droge stof,variabele,Materiaal,lastig,beslist 2026-12-14,ja,Geert,2026-12-14,variabele bij gehalte droge stof in de bodem; 'per droge stof' is daarentegen een referentiebasis (soort waardebepaling)
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_2216,V_2216,Vochtgehalte,variabele,Opsplitsen,lastig,beslist 2026-12-14,ja,Geert,2026-12-14,water (H2O als variabele) + massaverhouding
+https://data.omgeving.vlaanderen.be/id/concept/csor/variabele/V_1750,V_1750,Zuurtegraad,variabele,Stof,lastig,beslist 2026-12-14,ja,Geert,2026-12-14,waterstofion (H+); label wordt Waterstofion

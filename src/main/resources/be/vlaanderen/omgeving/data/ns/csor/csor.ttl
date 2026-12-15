@@ -9,6 +9,7 @@
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix pubchemrdf: <https://pubchem.ncbi.nlm.nih.gov/rest/rdf/> .
 @prefix iadopt:  <https://w3id.org/iadopt/ont/> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
 
 #################################################################
 # csor.ttl — de CSOR-ontologie (codelijst-csor-ontology)
@@ -39,7 +40,7 @@ csor:
     a owl:Ontology ;
     rdfs:label "CSOR-ontologie"@nl ;
     rdfs:comment "Ontologie voor de codelijsten van het Vlaamse CSO-register (chemische stoffen en omgevingsparameters): variabelen, dragers, soorten waardebepaling, aspecten, natuurkundige dimensies, eenheden, parameters, parameteraspecten en afleidingen. De definities zijn normatief: de sorteerpipeline toetst elk element eraan."@nl ;
-    owl:versionInfo "0.4" ;
+    owl:versionInfo "0.9" ;
     dcterms:modified "2026-12-11"^^xsd:date .
 
 #################################
@@ -290,7 +291,7 @@ csor:cas
 csor:eea
     a owl:DatatypeProperty, rdf:Property ;
     rdfs:label "EEA-code"@nl ;
-    rdfs:comment "EEA-code gekoppeld aan de variabele — empirisch vaak het EC/EINECS-nummer van de stof (zie scripts/check_variabele_identity.py::eea_ec_crosscheck)."@nl ;
+    rdfs:comment "Identificatie bij het Europees Milieuagentschap, zonder prefix bewaard. In het register (2026-12-14) staat ze op 166 variabelen en 10 parameters, en mengt ze twee codesystemen: 120 waarden hebben het patroon van een EC/EINECS-nummer (NNN-NNN-N), 41 zijn een code uit de EEA WISE-lijst ObservedProperty (http://dd.eionet.europa.eu/vocabulary/wise/ObservedProperty/EEA_<code>), 5 komen in geen van beide voor. Zonder prefix is een waarde dubbelzinnig: 32-23-5 bij V_16 is EEA_32-23-5 'Total Benzo(b)fluoranthene + Benzo(k)fluoranthene', maar CAS_32-23-5 in dezelfde lijst is 2,4-DEP. Een EEA-code benoemt een waargenomen grootheid (stofgroep, methodegedefinieerde grootheid, eigenschap, vorm of fractie, index) en ligt daardoor vaak op een ander niveau dan een CSOR-variabele (V_47 Koolstof ↔ DOC). Zie OPEN_VRAGEN.md en csor-testing/scripts/check_variabele_identity.py."@nl ;
     rdfs:isDefinedBy csor: ;
     rdfs:range xsd:string .
 
@@ -489,6 +490,7 @@ csor:OrganisatieSpecifiekeReferentie rdfs:subClassOf
 csor:Parameter rdfs:subClassOf
     [ a owl:Restriction ; owl:onProperty csor:heeftDrager ; owl:cardinality 1 ],
     [ a owl:Restriction ; owl:onProperty csor:heeftVariabele ; owl:cardinality 1 ],
+    [ a owl:Restriction ; owl:onProperty csor:heeftSoortWaardebepaling ; owl:minCardinality 1 ],
     [ a owl:Restriction ; owl:onProperty csor:heeftParameterAspect ; owl:minCardinality 1 ],
     [ a owl:Restriction ; owl:onProperty csor:saroadCode ; owl:maxCardinality 1 ],
     [ a owl:Restriction ; owl:onProperty csor:cas ; owl:maxCardinality 1 ],
@@ -578,7 +580,7 @@ csor:Variabele rdfs:subClassOf
 ###                   = sosa:observedProperty = iadopt:Variable
 ###
 ### Een begrip hoort in precies één dimensie. Een kenmerk zoals temperatuur of debiet is dus
-### een grootheid en geen variabele; het ObjectOfInterest is dan de drager zelf. Of
+### een grootheid en geen variabele; de variabele is dan het ding zelf (water bij temperatuur van water). Of
 ### iets variabele of drager is, hangt af van zijn rol: water is drager bij 'DDT in
 ### water' en kan bestanddeel zijn van de bodem.
 ###
@@ -591,22 +593,22 @@ csor:Variabele rdfs:subClassOf
 
 csor:Variabele
     skos:definition "Het ding waarvan een eigenschap geobserveerd wordt: een bestanddeel van de drager, namelijk een chemische stof, een omschreven groep van chemische stoffen, een organisme of omschreven groep van organismen, fysisch omschreven materiaal (zwevende deeltjes, minerale korrels, microplastics), of een natuurlijk fenomeen (wind, neerslag). De variabele benoemt enkel wát geobserveerd wordt: niet waarin (drager), niet welk deel, welke fractie of vorm (beperking: soort waardebepaling) en niet welke grootheid (aspect). In I-ADOPT het ObjectOfInterest (iadopt:hasObjectOfInterest)."@nl ;
-    skos:scopeNote "De grootheid hoort in het aspect, niet in de variabele. Niet op zijn plaats: (1) eigenschappen als variabele (Temperatuur, pH, Debiet, Volume, Geleidbaarheid): de eigenschap staat dan tweemaal in het parameteraspect, en het ObjectOfInterest is eigenlijk de drager; een eigenschap van een fenomeen in het label (Windrichting, Windsnelheid) hoort ook in het aspect: de variabele is dan het fenomeen (wind); (2) meetcondities, methoden of statistieken in het label (Geleidbaarheid (20°C), Microplastics (FTIR), Zwarte koolstof - 370 nm, Maximale Temperatuur); (3) toetsen (CALUX, Microtox: een procedure) en testorganismen (Daphnia magna, Danio rerio: de context van een ecotoxicologische toets, niet het onderwerp); (4) rekenregels (= PFOStotaal - PFOS) en verhoudingen of rendementen (BZV/N-verhouding, Rendement CZV tov influentbelasting): afleidingen; (5) verzamelnamen (PCB individueel, PFAS individueel). Grensgevallen: methodegedefinieerde grootheden (BZV, CZV, Kjeldahlstikstof, Droge stof, Vochtgehalte) en operationeel afgebakende fracties (Zwevende stoffen, PM10, korrelgrootte). Of iets variabele of drager is, hangt af van zijn rol in de observatie; binnen één parameter zijn variabele en drager verschillend. Een stof wordt geïdentificeerd met csor:cas, csor:inchikey of een PubChem-compound; een organisme heeft nu geen taxonverwijzing. Let op de naam: de CSOR-variabele is het I-ADOPT-ObjectOfInterest, terwijl een iadopt:Variable overeenkomt met een csor:ParameterAspect."@nl ;
+    skos:scopeNote "De grootheid hoort in het aspect, niet in de variabele. Niet op zijn plaats: (1) eigenschappen als variabele (Temperatuur, pH, Debiet, Volume, Geleidbaarheid): de eigenschap staat dan tweemaal in het parameteraspect; de variabele is het ding waarvan het de eigenschap is (water bij temperatuur van water, beslist 2026-12-14); een eigenschap van een fenomeen in het label (Windrichting, Windsnelheid) hoort ook in het aspect: de variabele is dan het fenomeen (wind); (2) meetcondities, methoden of statistieken in het label (Geleidbaarheid (20°C), Microplastics (FTIR), Zwarte koolstof - 370 nm, Maximale Temperatuur); (3) toetsen (CALUX, Microtox: een procedure) en testorganismen (Daphnia magna, Danio rerio: de context van een ecotoxicologische toets, niet het onderwerp); (4) rekenregels (= PFOStotaal - PFOS) en verhoudingen of rendementen (BZV/N-verhouding, Rendement CZV tov influentbelasting): afleidingen; (5) verzamelnamen (PCB individueel, PFAS individueel). Grensgevallen: methodegedefinieerde grootheden (BZV, CZV, Kjeldahlstikstof, Droge stof, Vochtgehalte) en operationeel afgebakende fracties (Zwevende stoffen, PM10, korrelgrootte). Of iets variabele of drager is, hangt af van zijn rol in de observatie; binnen één parameter zijn variabele en drager verschillend. Een stof wordt geïdentificeerd met csor:cas, csor:inchikey of een PubChem-compound; een organisme heeft nu geen taxonverwijzing. Let op de naam: de CSOR-variabele is het I-ADOPT-ObjectOfInterest, terwijl een iadopt:Variable overeenkomt met een csor:ParameterAspect."@nl ;
     skos:example "V_403 pp'-Dichloordifenyltrichloorethaan (stof, CAS 50-29-3); V_1256 Norfloxacine (stof); V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt) (stofgroep, zonder CAS); V_261 Escherichia Coli (organisme, geteld per volume water)."@nl .
 
 # --- WAARIN: drager -------------------------------------------------------------------------
 
 csor:Drager
     skos:definition "Het medium (de matrix) waarin de variabele zich bevindt en waarin ze bemonsterd en geanalyseerd wordt: water, lucht, regen, het vaste deel van de aarde, biota. Een deeltjesfractie (PM10, PM2.5, TSP) is geen drager maar een beperking op de drager lucht. De drager bepaalt de context, niet wat geobserveerd wordt (variabele) en niet welke fractie of vorm (soort waardebepaling). In I-ADOPT de matrix (iadopt:hasMatrix)."@nl ;
-    skos:scopeNote "Een drager is een medium, geen staalnametoestel, staalnamewijze of proces. Niet op zijn plaats: passiveSamplingFilter (DR_4, een staalnametoestel: sosa:Sampler). Grensgevallen: bulk depositie (DR_10) en wet-only depositie (DR_13) noemen naast de matrix (neerslag) ook de staalnamewijze; materiaal (DR_14) is geen afgebakend medium. De drager is niet de sosa:FeatureOfInterest: die is het concrete waterlichaam, de lozing of het staal. Ook de specifieke matrix van een staal (afvalwater, oppervlaktewater) is een kenmerk van het staal en hoort niet in de drager. Is de geobserveerde eigenschap een eigenschap van het medium zelf (Temperatuur, pH), dan is de drager het ObjectOfInterest (iadopt:hasObjectOfInterest)."@nl ;
+    skos:scopeNote "Een drager is een medium, geen staalnametoestel, staalnamewijze of proces. De drager water is het medium (oppervlaktewater, grondwater, afvalwater met alles wat erin zit), niet de stof H2O. Als variabele bestaan er twee: zuiver water, de stof H2O (csor:Stof), bv. bij vochtgehalte, en water als medium (csor:Materiaal), bv. bij temperatuur of geleidbaarheid van water: wanneer een eigenschap van het medium zelf gemeten wordt, is het medium de variabele (beslist 2026-12-14). Niet op zijn plaats: passiveSamplingFilter (DR_4, een staalnametoestel: sosa:Sampler). Niet in de drager: de opvangwijze bij depositie. Wet-only depositie (DR_13) en bulk depositie (DR_10) worden de drager atmosferische depositie (DR_15) met de soort waardebepaling nat (SWB_93) of nat + droog (SWB_94); de collector is de procedure, het opgevangen deel het afkooksel (beslist 2026-12-15). Ook regen (DR_11) is natte atmosferische depositie: de soort neerslag (regen, sneeuw, hagel) is een kenmerk van het staal, zoals oppervlaktewater bij water (beslist 2026-12-15). Open: materiaal (DR_14), welk medium erachter zit, is nog niet beslist. De drager is niet de sosa:FeatureOfInterest: die is het concrete waterlichaam, de lozing of het staal. Ook de specifieke matrix van een staal (afvalwater, oppervlaktewater) is een kenmerk van het staal en hoort niet in de drager. Is de geobserveerde eigenschap een eigenschap van het medium zelf (temperatuur van water), dan is datzelfde ding ook de variabele (water) en is de drager redundant; ze blijft nodig omdat variabele en drager kunnen verschillen (temperatuur van water in het vaste deel van de aarde). Beslist 2026-12-14: een parameter heeft altijd precies één variabele."@nl ;
     skos:example "DR_1 water; DR_2 vaste deel van de aarde; lucht bij 'lood in PM10', met PM10 als beperking op de drager."@nl .
 
 # --- HOE: soort waardebepaling --------------------------------------------------------------
 
 csor:SoortWaardebepaling
-    skos:definition "Een beperking die zegt welk deel, welke fractie of vorm van de variabele of van de drager bedoeld is, bv. opgelost, totaal, gefilterd, organisch, vrij, adsorbeerbaar, PM10 (aerodynamische diameter < 10 µm), korreldiameter 2-63 µm. Een parameter heeft nul of meer beperkingen; geen beperking is geen waarde ('standaard' vervalt). Criterium: een beperking verandert wat de waarde betekent, niet enkel hoe ze verkregen werd. In I-ADOPT een iadopt:Constraint; csor:heeftBeperkingOpVariabele en csor:heeftBeperkingOpDrager zeggen wat ze afbakent (iadopt:constrains). Voorgestelde naam: Beperking; 'soort waardebepaling' klinkt als een methode."@nl ;
-    skos:scopeNote "Hoe, waarmee en in welk kader gemeten wordt, hoort niet in de soort waardebepaling maar in de observatie. Niet op zijn plaats: analysemethoden (GC-MS, LC-MS: sosa:usedProcedure), staalnametoestellen (pesticiden sampler, SWB_41: sosa:Sampler), projecten (MUC, MUCd: provenance), statistieken (standaard deviatie, SWB_40: iadopt:StatisticalModifier), berekeningen (Nieuwe indexberekening, SWB_83: procedure) en ecotoxicologische eindpunten of blootstellingsduren (EC50 (48h), 72h: een eigen grootheid met een beperking). Grensgeval: voorbehandelingen (Eluaat LS10, na Zahn Wellens, extraheerbaar) bepalen welke fractie gemeten wordt, maar de test zelf is een procedure. Twee parameters die enkel verschillen in methode, toestel of project beschrijven dezelfde eigenschap."@nl ;
-    skos:example "opgelost en totaal (fractie, op de variabele); PM10 (op de drager lucht bij 'arseen in PM10', op de variabele zwevende deeltjes bij V_1901 PM10); korreldiameter 2-63 µm (op de variabele minerale korrels, V_488); Eluaat LS10 (voorbehandeling, grensgeval)."@nl .
+    skos:definition "Het benoemde afkooksel van een procedure: dat deel van hoe een waarde bepaald wordt dat verandert wat de waarde betekent, los van de concrete methode, het toestel of het kader. Procedures die tot waarden met dezelfde betekenis leiden, delen dezelfde soort waardebepaling, zodat hun resultaten vergelijkbaar blijven. Drie soorten: een beperking die een deel, fractie of vorm van de variabele of de drager afbakent (csor:FractieOfVorm: opgelost, totaal, PM10, korreldiameter 2-63 µm), een statistische bewerking van waarden (csor:Statistiek: maximum, gemiddelde, standaarddeviatie) en een referentievoorwaarde (csor:Referentievoorwaarde: herleid naar 25°C). Een parameter heeft één of meer soorten waardebepaling; zonder bijzondere waardebepaling is dat 'standaard' (SWB_1), dat behouden blijft en niet met een andere gecombineerd wordt (beslist 2026-12-14). Criterium: verandert het wat de waarde betekent (afkooksel, een soort waardebepaling), of enkel hoe ze verkregen werd (procedure, bij de observatie)? In I-ADOPT een iadopt:Constraint of een iadopt:StatisticalModifier, beide onderdeel van de iadopt:Variable; de volledige procedure is in SOSA de sosa:usedProcedure van de observatie."@nl ;
+    skos:scopeNote "De volledige procedure (analysemethode, toestel, protocol, toetsduur) en het kader van de meting horen niet in de soort waardebepaling maar bij de observatie. Niet op zijn plaats: analysemethoden (GC-MS, LC-MS: sosa:usedProcedure), staalnametoestellen (pesticiden sampler, SWB_41: sosa:Sampler), projecten (MUC, MUCd: provenance), berekeningen (Nieuwe indexberekening, SWB_83: procedure) en ecotoxicologische eindpunten of blootstellingsduren (EC50 (48h), 72h: een eigen grootheid met een beperking). Grensgeval: voorbehandelingen (Eluaat LS10, na Zahn Wellens, extraheerbaar) noemen de procedure zelf; het afkooksel is de fractie die ze afbakent. Twee parameters die enkel verschillen in methode, toestel of project beschrijven dezelfde eigenschap."@nl ;
+    skos:example "opgelost en totaal (fractie, op de variabele); PM10 (op de drager lucht bij 'arseen in PM10', op de variabele zwevende deeltjes bij V_1901 PM10); korreldiameter 2-63 µm (op de variabele minerale korrels, V_488); droge stof en nat gewicht (referentiebasis, op de drager: 'mg/kg droge stof' = massaverhouding + droge stof); standaard deviatie (SWB_40, statistiek); maximaal (statistiek, na opsplitsing van V_1946 Maximale Temperatuur); Eluaat LS10 (voorbehandeling, grensgeval)."@nl .
 
 # --- PARAMETER ------------------------------------------------------------------------------
 
@@ -619,7 +621,7 @@ csor:Parameter
 
 csor:KwantificeerbaarAspect
     skos:definition "Een grootheid: wat de numerieke waarde van een observatie voorstelt (massaconcentratie, vracht, debiet, temperatuur, geleidbaarheid), met precies één natuurkundige dimensie en de eenheden die daarvoor toepasbaar zijn. Een aspect is onafhankelijk van de variabele: hetzelfde aspect geldt voor veel stoffen. In I-ADOPT een iadopt:Property."@nl ;
-    skos:scopeNote "Een aspect is een grootheid, geen ding, fenomeen of toestel. Niet op zijn plaats: 'bezinkbare stoffen' (KWA_18, een ding), 'neerslag' (KWA_22, een fenomeen), 'geen' (KWA_15, benoemt geen grootheid), 'massa per filter' (KWA_103, noemt het staalnametoestel). Label, dimensie en eenheden moeten dezelfde grootheid noemen: 'debiet (vracht)' (KWA_10) heeft de dimensie volume; het is een volume over een periode, geen debiet. Grensgeval: componenten die I-ADOPT als beperking beschrijft, zitten in CSOR in het aspect: uitgedrukt als element of verbinding (dan is csor:uitgedruktIn verplicht), de basis van de matrix (per droge stof, per nat gewicht), referentiecondities (Nm³) en toxische equivalenten (TEQ). Daardoor kunnen twee aspecten met dezelfde dimensie onvergelijkbare waarden geven: KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof hebben allebei ND_3."@nl ;
+    skos:scopeNote "Een aspect is een grootheid, geen ding, fenomeen of toestel. Niet op zijn plaats: 'bezinkbare stoffen' (KWA_18, een ding), 'neerslag' (KWA_22, een fenomeen), 'geen' (KWA_15, benoemt geen grootheid), 'massa per filter' (KWA_103, noemt het staalnametoestel), een referentiebasis in het label (KWA_110 'massaverhouding per droge stof', KWA_109 'per nat gewicht': de basis is een soort waardebepaling op de drager, het aspect is massaverhouding; opsplitsen). Label, dimensie en eenheden moeten dezelfde grootheid noemen: 'debiet (vracht)' (KWA_10) heeft de dimensie volume; het is een volume over een periode, geen debiet. Grensgeval: componenten die I-ADOPT als beperking beschrijft, zitten in CSOR in het aspect: uitgedrukt als element of verbinding (dan is csor:uitgedruktIn verplicht), de basis van de matrix (per droge stof, per nat gewicht), referentiecondities (Nm³) en toxische equivalenten (TEQ). Daardoor kunnen twee aspecten met dezelfde dimensie onvergelijkbare waarden geven: KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof hebben allebei ND_3."@nl ;
     skos:example "KWA_1 massaconcentratie (ND_1) voor Norfloxacine en Cefazoline in water; KWA_2 vracht per tijd (ND_2) voor pp'-DDT; KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof (beide ND_3) in de vaste aarde."@nl .
 
 csor:KwalificeerbaarAspect
@@ -642,8 +644,8 @@ csor:Resultaattype
     skos:example "RT_1 Meting, het resultaattype van KWA_1, KWA_2, KWA_3 en KWA_110."@nl .
 
 csor:ParameterAspect
-    skos:definition "Een observeerbare eigenschap: precies één grootheid (kwantificeerbaar of kwalificeerbaar aspect) van precies één parameter, bv. 'P t (totaal in water): massaconcentratie fosfor'. Elke combinatie komt hoogstens één keer voor. Het parameteraspect is wat een observatie observeert (sosa:observedProperty) en het enige CSOR-niveau dat aan de definitie van iadopt:Variable voldoet. Resultaten van hetzelfde parameteraspect zijn onderling vergelijkbaar, eventueel na omrekening tussen toepasbare eenheden."@nl ;
-    skos:scopeNote "Eenheid, analysemethode, staalnametoestel, project en statistiek horen niet in het parameteraspect: de eenheid staat op het resultaat (qudt:hasUnit), methode en toestel op de observatie (sosa:usedProcedure, sosa:madeBySensor), het project in de provenance, een statistiek in een afgeleide variabele (iadopt:StatisticalModifier). Het aspect moet passen bij de variabele. Niet op zijn plaats: een grootheid met een andere dimensie dan de eigenschap in de variabele, bv. 'T (standaard in water): massaconcentratie' (PAS_7189), 'Vol (standaard in water): massa' (PAS_1890, een staalhoeveelheid in gram), 'FColi (standaard in water): turbiditeit' (PAS_560). Het label is af te leiden uit de koppelingen."@nl ;
+    skos:definition "Een observeerbare eigenschap: precies één grootheid (kwantificeerbaar of kwalificeerbaar aspect) van precies één parameter, bv. 'P t (totaal in water): massaconcentratie fosfor'. Elke combinatie komt hoogstens één keer voor. Het parameteraspect is wat een observatie observeert (sosa:observedProperty) en het enige CSOR-niveau dat aan de definitie van iadopt:Variable voldoet. Resultaten van hetzelfde parameteraspect zijn onderling vergelijkbaar, eventueel na omrekening tussen toepasbare eenheden. In SOSA de geobserveerde eigenschap: de sosa:ObservableProperty waarnaar sosa:observedProperty van een observatie verwijst (beslist 2026-12-14). Wat bij de procedure hoort (sosa:usedProcedure), zit er enkel in als afkooksel, via de soort waardebepaling."@nl ;
+    skos:scopeNote "Werkwijze bij het indelen (2026-12-14): vertrek van het parameteraspect, wat er als geheel gemeten wordt, en ontleed het in variabele (ding of fenomeen), drager (medium), soort waardebepaling (afkooksel van de procedure: fractie, vorm, statistiek) en aspect (grootheid). Van daaruit is duidelijk welk onderdeel een element is, en of een label meer dan één onderdeel samenvoegt (Vetgehalte = vet + massaverhouding: opsplitsen). Eenheid, analysemethode, staalnametoestel en project horen niet in het parameteraspect: de eenheid staat op het resultaat (qudt:hasUnit), methode en toestel op de observatie (sosa:usedProcedure, sosa:madeBySensor), het project in de provenance. Een statistiek wel, als soort waardebepaling van de parameter (csor:Statistiek, sinds 0.6). Het aspect moet passen bij de variabele. Niet op zijn plaats: een grootheid met een andere dimensie dan de eigenschap in de variabele, bv. 'T (standaard in water): massaconcentratie' (PAS_7189), 'Vol (standaard in water): massa' (PAS_1890, een staalhoeveelheid in gram), 'FColi (standaard in water): turbiditeit' (PAS_560). Het label is af te leiden uit de koppelingen. Onmogelijk (2026-12-14): een parameteraspect met twee grootheden, de ene als variabele en de andere als aspect, zoals PAS_7181 'pH (standaard in water): massaconcentratie' of PAS_7189 'T (standaard in water): massaconcentratie'. Een grootheid heeft geen massaconcentratie; na herschikken kan zo'n element niet bestaan (s06: verwijderen)."@nl ;
     skos:example "PAS_6259 = P_580 x KWA_2 vracht per tijd; PAS_3145 = P_1804 Norfloxacine in water x KWA_1 massaconcentratie; PAS_1838 'Q (standaard in water): debiet' als sosa:observedProperty in de SSN/SOSA-voorbeelden (afvalwater_debieten)."@nl .
 
 # --- AFLEIDINGEN ----------------------------------------------------------------------------
@@ -686,9 +688,9 @@ csor:OrganisatieSpecifiekeReferentie
 csor:heeftVariabele
     skos:definition "Koppelt een parameter aan het ding waarvan een eigenschap geobserveerd wordt: een stof, stofgroep of organisme(groep). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasObjectOfInterest, behalve wanneer de variabele een eigenschap is (zie csor:Variabele)."@nl .
 csor:heeftDrager
-    skos:definition "Koppelt een parameter aan het medium waarin de variabele zich bevindt (water, lucht, vaste deel van de aarde, biota). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasMatrix; is de geobserveerde eigenschap een eigenschap van het medium zelf, dan met iadopt:hasObjectOfInterest."@nl .
+    skos:definition "Koppelt een parameter aan het medium waarin de variabele zich bevindt (water, lucht, vaste deel van de aarde, biota). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasMatrix. Is de geobserveerde eigenschap een eigenschap van het medium zelf, dan is de variabele hetzelfde ding (temperatuur van water: variabele water, drager water) en is de drager redundant."@nl .
 csor:heeftSoortWaardebepaling
-    skos:definition "Koppelt een parameter aan een beperking tot een deel, fractie of vorm (opgelost, totaal, PM10, korreldiameter 2-63 µm). Nul of meer per parameter; gebruik bij voorkeur de deelproperties csor:heeftBeperkingOpVariabele of csor:heeftBeperkingOpDrager, die zeggen wat de beperking afbakent. Komt in I-ADOPT overeen met iadopt:hasConstraint, enkel voor waarden die een fractie of vorm zijn (csor:FractieOfVorm)."@nl .
+    skos:definition "Koppelt een parameter aan een soort waardebepaling: een afkooksel van de procedure dat verandert wat de waarde betekent, namelijk een deel, fractie of vorm (opgelost, totaal, PM10, korreldiameter 2-63 µm), een statistiek (maximum) of een referentievoorwaarde (herleid naar 25°C). Eén of meer per parameter: meerdere afkooksels samen zijn geen fout (beslist 2026-12-14), bv. geleidbaarheid na Zahn Wellens én herleid naar 25°C (P_2025). Ook een samengestelde soort waardebepaling die meerdere afkooksels in één concept benoemt, mag (SWB_11 totaal na Zahn Wellens, beslist 2026-12-14). Zonder bijzondere waardebepaling: 'standaard' (SWB_1), dat behouden blijft en niet naast een andere staat (beslist 2026-12-14). Voor een fractie of vorm: gebruik bij voorkeur de deelproperties csor:heeftBeperkingOpVariabele of csor:heeftBeperkingOpDrager, die zeggen wat de beperking afbakent. Komt in I-ADOPT overeen met iadopt:hasConstraint, enkel voor waarden die een fractie of vorm zijn (csor:FractieOfVorm)."@nl .
 csor:heeftParameter
     skos:definition "Koppelt een parameteraspect aan de parameter (ding, medium, fractie of vorm) waarvan het één grootheid beschrijft. Precies één per parameteraspect."@nl .
 csor:heeftAspect
@@ -815,7 +817,7 @@ csor:classificatielijst
 ### De I-ADOPT-ontologie zelf wordt niet geladen; de axioma's leggen geen restricties op de data.
 #################################
 
-csor:ParameterAspect rdfs:subClassOf iadopt:Variable .
+csor:ParameterAspect rdfs:subClassOf iadopt:Variable, sosa:ObservableProperty .
 csor:KwantificeerbaarAspect rdfs:subClassOf iadopt:Property .
 csor:KwalificeerbaarAspect rdfs:subClassOf iadopt:Property .
 csor:heeftAspect rdfs:subPropertyOf iadopt:hasProperty .
@@ -826,7 +828,8 @@ csor:Stof
     rdfs:isDefinedBy csor: ;
     rdfs:subClassOf csor:Variabele, iadopt:Entity ;
     skos:definition "Een variabele die één chemische stof is (een element of verbinding), herkenbaar aan een CAS-nummer of InChIKey, of een element zonder CAS-nummer. In I-ADOPT een ObjectOfInterest."@nl ;
-    skos:example "V_403 pp'-DDT; V_1256 Norfloxacine; V_1476 Trifluormethaansulfonzuur."@nl .
+    skos:scopeNote "Ook een stof: een verbinding waarvan de stereochemie open gelaten is. Een InChI kan meer of minder specifiek zijn: zonder stereolaag (InChIKey met middenblok UHFFFAOYSA) dekt ze alle stereo-isomeren van één constitutie, met stereolaag één bepaald stereo-isomeer. Beide zijn een stof; de specifiekere hangt met skos:broader onder de algemenere (zelfde eerste blok van de InChIKey). Niet: verbindingen met een verschillende constitutie samen, zoals constitutie-isomeren (Xylenen m+p) of lineaire en vertakte ketens (dan csor:Stofgroep)."@nl ;
+    skos:example "V_403 pp'-DDT; V_1256 Norfloxacine; V_1476 Trifluormethaansulfonzuur; V_2 Hexachloorcyclohexaan, stereochemie open (InChIKey JLYXXMFPNIAWKQ-UHFFFAOYSA-N, PubChem CID 727), met V_387 alfa-Hexachloorcyclohexaan als specifiekere stof (JLYXXMFPNIAWKQ-SHFUYGGZSA-N); zuiver water is de stof H2O (V_2244, InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N, CAS 7732-18-5), bv. bij vochtgehalte (V_2216 = water + massaverhouding); het waterstofion H+ (V_1750) bij pH: pH van water = waterstofion + drager water + aspect pH (beslist 2026-12-14)"@nl .
 
 csor:Stofgroep
     a owl:Class ;
@@ -834,7 +837,8 @@ csor:Stofgroep
     rdfs:isDefinedBy csor: ;
     rdfs:subClassOf csor:Variabele, iadopt:Entity ;
     skos:definition "Een variabele die een omschreven groep of som van chemische stoffen is, omschreven door haar leden (bv. Som van de 43 PFAS, Xylenen (m+p)) of door een chemisch criterium (bv. Alkanen C10-C12). In I-ADOPT een ObjectOfInterest; een iadopt:SymmetricSystem wanneer de delen gekend zijn (veelterm-afleiding)."@nl ;
-    skos:example "V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt); V_2 alfa+beta+gamma+delta Hexachloorcyclohexaan."@nl .
+    skos:scopeNote "Niet: de stereo-isomeren van één verbinding samen. Die vallen onder één InChIKey zonder stereolaag en zijn dus één csor:Stof (V_2 Hexachloorcyclohexaan)."@nl ;
+    skos:example "V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt)."@nl .
 
 csor:Organisme
     a owl:Class ;
@@ -850,7 +854,7 @@ csor:Materiaal
     rdfs:isDefinedBy csor: ;
     rdfs:subClassOf csor:Variabele, iadopt:Entity ;
     skos:definition "Een variabele die fysisch omschreven materiaal is: een bestanddeel van de drager dat niet door zijn chemische samenstelling maar door zijn vorm of toestand afgebakend wordt (zwevende deeltjes in lucht, zwevende stof in water, minerale korrels in de bodem, microplastics, zwarte koolstof). Een grootte- of andere afbakening is geen deel van het materiaal maar een beperking (csor:FractieOfVorm). In I-ADOPT een ObjectOfInterest."@nl ;
-    skos:example "zwevende deeltjes met beperking PM10 (V_1901); minerale korrels met beperking korreldiameter 2-63 µm (V_488); zwevende stof (V_316)."@nl .
+    skos:example "zwevende deeltjes met beperking PM10 (V_1901); minerale korrels met beperking korreldiameter 2-63 µm (V_488); zwevende stof (V_316); water als medium (V_2247, voorstel) bij temperatuur en geleidbaarheid van water, niet de stof H2O (zuiver water, V_2244); vaste deel van de aarde (V_2245, voorstel) bij temperatuur van de bodem en geleidbaarheid van de bodem, regen (V_2248, voorstel) bij geleidbaarheid van regen, lucht (V_2246, voorstel) bij temperatuur van de lucht: het medium als variabele wanneer de eigenschap van het medium zelf gemeten wordt (beslist 2026-12-14); droge stof (V_2115) bij gehalte droge stof in de bodem. Hetzelfde woord als referentiebasis ('per droge stof') is geen variabele maar een soort waardebepaling op de drager"@nl .
 
 csor:Fenomeen
     a owl:Class ;
@@ -858,7 +862,7 @@ csor:Fenomeen
     rdfs:isDefinedBy csor: ;
     rdfs:subClassOf csor:Variabele, iadopt:Entity ;
     skos:definition "Een variabele die een natuurlijk fenomeen is: een proces of verschijnsel in de omgeving (wind, neerslag) waarvan een eigenschap geobserveerd wordt. Een fenomeen is geen bestanddeel van de drager dat door zijn samenstelling (stof, stofgroep), soort (organisme) of vorm (materiaal) afgebakend wordt, maar een gebeurtenis of beweging die in de drager plaatsvindt. Het label benoemt enkel het fenomeen; de grootheid (richting, snelheid, hoeveelheid) hoort in het aspect. In I-ADOPT een ObjectOfInterest."@nl ;
-    skos:scopeNote "Niet: een eigenschap van het medium zelf (temperatuur of druk van lucht, pH van water): daar is de drager het ObjectOfInterest en is er geen fenomeen. Niet: de drager regen, het medium waarin stoffen gemeten worden (lood in regen); het fenomeen neerslag is wat er gemeten wordt als de hoeveelheid gevallen neerslag de grootheid is. Niet op zijn plaats: een fenomeen met de grootheid in het label (Windrichting V_1709, Windsnelheid V_1957 en V_1739): de variabele wordt 'wind', richting of snelheid gaat naar het aspect (bestemming srt:Opsplitsen)."@nl ;
+    skos:scopeNote "Niet: een eigenschap van het medium zelf (temperatuur of druk van lucht, pH van water): daar is het medium ook de variabele (lucht, water) en is er geen fenomeen. Niet: de drager regen, het medium waarin stoffen gemeten worden (lood in regen); het fenomeen neerslag is wat er gemeten wordt als de hoeveelheid gevallen neerslag de grootheid is. Niet op zijn plaats: een fenomeen met de grootheid in het label (Windrichting V_1709, Windsnelheid V_1957 en V_1739): de variabele wordt 'wind', richting of snelheid gaat naar het aspect (bestemming srt:Opsplitsen)."@nl ;
     skos:example "wind met aspect hoek (nu V_1709 Windrichting, P_2631 in lucht) of snelheid (nu V_1957 en V_1739 Windsnelheid); neerslag met als aspect de gevallen hoeveelheid (V_308)."@nl .
 
 [] a owl:AllDisjointClasses ;
@@ -869,7 +873,29 @@ csor:FractieOfVorm
     rdfs:label "FractieOfVorm"@nl ;
     rdfs:isDefinedBy csor: ;
     rdfs:subClassOf csor:SoortWaardebepaling, iadopt:Constraint ;
-    skos:definition "Een beperking die een deel, fractie of vorm van de variabele of de drager afbakent: een vorm (opgelost, totaal, gefilterd, organisch, vrij, adsorbeerbaar) of een groottefractie (PM10, PM2,5, korreldiameter 2-63 µm, deeltjesdiameter 10-100 nm). Een groottefractie heeft haar grenzen als gegevens: csor:grensGrootheid (korreldiameter, aerodynamische diameter), csor:ondergrens, csor:bovengrens en csor:grensEenheid. In I-ADOPT een iadopt:Constraint. 'standaard' (SWB_1) is geen beperking en dus geen FractieOfVorm."@nl .
+    skos:definition "Een beperking die een deel, fractie of vorm van de variabele of de drager afbakent: een vorm (opgelost, totaal, gefilterd, organisch, vrij, adsorbeerbaar) of een groottefractie (PM10, PM2,5, korreldiameter 2-63 µm, deeltjesdiameter 10-100 nm). Ook een toestand van de drager die als referentiebasis dient (droge stof, nat gewicht): het afkooksel van de voorbehandeling (drogen bij 105 °C), dat bepaalt waartegen de waarde uitgedrukt wordt (beslist 2026-12-14). Een groottefractie heeft haar grenzen als gegevens: csor:grensGrootheid (korreldiameter, aerodynamische diameter), csor:ondergrens, csor:bovengrens en csor:grensEenheid. In I-ADOPT een iadopt:Constraint. 'standaard' (SWB_1) is geen beperking en dus geen FractieOfVorm."@nl ;
+    skos:example "opgelost; totaal; PM10; korreldiameter 2-63 µm; na Zahn Wellens (SWB_12): het deel dat de afbraaktest OECD 302B overleeft, afkooksel van een toets die ook een procedure is (beslist 2026-12-14); nat (SWB_93) en nat + droog (SWB_94): het deel van de atmosferische depositie dat een wet-only- of een bulk-collector opvangt (beslist 2026-12-15)."@nl .
+
+csor:Statistiek
+    a owl:Class ;
+    rdfs:label "Statistiek"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:SoortWaardebepaling, iadopt:StatisticalModifier ;
+    skos:definition "Een soort waardebepaling die een statistische bewerking van waarden benoemt (maximum, minimum, gemiddelde, mediaan, percentiel, standaarddeviatie): het afkooksel van de aggregatiestap van een procedure. Een dagmaximum betekent iets anders dan een momentane meting, ook als de onderliggende metingen dezelfde zijn. In I-ADOPT een iadopt:StatisticalModifier."@nl ;
+    skos:scopeNote "Niet: een variabele of aspect waarvan het label een statistiek met een grootheid samenvoegt (V_1946 Maximale Temperatuur): opsplitsen (srt:Opsplitsen). Niet: een rekenregel over verschillende parameters (verhouding, rendement, som van stoffen): srt:Afleiding. Niet: de concrete rekenprocedure of norm (bv. een rekenvoorschrift met tijdvenster en minimaal aantal metingen): die hoort bij de observatie."@nl ;
+    skos:example "SWB_40 standaard deviatie; maximaal en minimaal na opsplitsing van V_1946 Maximale Temperatuur en V_1947 Minimale Temperatuur."@nl .
+
+csor:Referentievoorwaarde
+    a owl:Class ;
+    rdfs:label "Referentievoorwaarde"@nl ;
+    rdfs:isDefinedBy csor: ;
+    rdfs:subClassOf csor:SoortWaardebepaling ;
+    skos:definition "Een soort waardebepaling die zegt naar welke vaste voorwaarde een waarde herleid is, zodat waarden onder verschillende omstandigheden vergelijkbaar worden: een referentietemperatuur (geleidbaarheid herleid naar 25°C), normaalcondities (gasvolume bij 273 K en 101,3 kPa), een referentiegehalte zuurstof in rookgas. Het afkooksel van de herleidingsstap van een procedure; de grootheid zelf verandert niet."@nl ;
+    skos:scopeNote "Niet: de temperatuur of druk die bij de meting heerste (dat is een eigen observatie). Niet: een referentiebasis die een deel van de drager afbakent (per droge stof, per nat gewicht): dat is csor:FractieOfVorm. QUDT kent geen grootheden met een referentietemperatuur (quantitykind:ElectrolyticConductivity is de geleidbaarheid zonder herleiding): ook daarom geen eigen aspect 'geleidbaarheid bij 25°C'."@nl ;
+    skos:example "herleid naar 25°C (voorstel SWB_92), uit V_860 Geleidbaarheid (25°C), beslist 2026-12-14."@nl .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( csor:FractieOfVorm csor:Statistiek csor:Referentievoorwaarde ) .
 
 csor:heeftBeperkingOpVariabele
     a owl:ObjectProperty ;

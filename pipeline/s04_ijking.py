@@ -29,6 +29,9 @@ METHODOLOGY
      niet geijkt);
    - precisie >= min_overeenstemming_consensus -> 'geslaagd' (consensus telt);
    - anders 'gezakt' (s05 stuurt alle modeloordelen naar review).
+   - zonder modellen en zonder één oordeel in de cache met de huidige prompt -> 'verouderd': de
+     definities zijn gewijzigd sinds de laatste modelrun. s05 gebruikt de consensus van die run,
+     gemarkeerd als 'modellen (verouderd)', tot s03 opnieuw draait.
    De cijfers over de volledige ijkset (ook niet-gecontroleerd) worden ter informatie getoond.
 
 INTERPRETATION
@@ -167,6 +170,10 @@ def main(g=None, ont=None, alleen_cache=False, modellen=None):
     p = gecontroleerd["consensus"]["precisie"]
     if gecontroleerd["n"] < minimum:
         status = "onvoldoende"
+    elif p is None and alleen_cache:
+        # geen enkel oordeel in de cache met de huidige prompt: de definities zijn gewijzigd sinds de
+        # laatste modelrun; niet gezakt, maar niet te toetsen tot de modellen opnieuw draaien
+        status = "verouderd"
     elif p is not None and p >= drempel:
         status = "geslaagd"
     else:
