@@ -1,3 +1,191 @@
-/* brede tabellen en diagrammen niet afknippen */
-.md-typeset table:not([class]) { font-size: .72rem; }
+/* Opmaak naar het voorbeeld van de W3C-specificaties (TR-stijl):
+   witte kop, blauwe titels, onderstreepte links, gekleurde notities en voorbeelden,
+   genummerde secties en definitietabellen per term. */
+
+:root {
+  --w3c-blauw: #005a9c;
+  --w3c-link: #034575;
+  --w3c-tekst: #222;
+  --w3c-grijs: #f7f8f9;
+  --md-primary-fg-color: var(--w3c-blauw);
+  --md-primary-fg-color--light: #3c7fb9;
+  --md-primary-fg-color--dark: #00406e;
+  --md-primary-bg-color: #fff;
+  --md-accent-fg-color: var(--w3c-link);
+  --md-typeset-a-color: var(--w3c-link);
+  --md-default-fg-color: var(--w3c-tekst);
+  --md-text-font-family: "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --md-code-font-family: Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --md-mermaid-font-family: var(--md-text-font-family);
+}
+
+body { font-family: var(--md-text-font-family); }
+.md-typeset { font-size: .8rem; line-height: 1.55; color: var(--w3c-tekst); }
+
+/* --- kop en zijbalken ---------------------------------------------------------------- */
+.md-header {
+  background: #fff;
+  color: var(--w3c-blauw);
+  box-shadow: none;
+  border-bottom: 1px solid #d8dee3;
+}
+.md-header__title { font-weight: 600; }
+.md-header__button.md-logo { color: var(--w3c-blauw); }
+.md-search__form { background: var(--w3c-grijs); border: 1px solid #d8dee3; }
+.md-search__input { color: var(--w3c-tekst); }
+.md-search__input::placeholder, .md-search__icon { color: #666; }
+.md-source { color: var(--w3c-blauw); }
+
+.md-sidebar--primary .md-sidebar__scrollwrap { background: var(--w3c-grijs); border-right: 1px solid #e3e7ea; }
+.md-nav { font-size: .68rem; }
+.md-nav__title { color: var(--w3c-blauw); text-transform: uppercase; font-size: .62rem; letter-spacing: .04em; }
+.md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--w3c-blauw); font-weight: 600; }
+
+/* --- titels --------------------------------------------------------------------------- */
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 {
+  color: var(--w3c-blauw);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.md-typeset h1 { font-size: 1.7em; margin-bottom: .8em; }
+.md-typeset h2 { font-size: 1.4em; margin-top: 1.6em; }
+.md-typeset h3 { font-size: 1.2em; }
+
+/* sectienummers, zoals in een W3C-specificatie */
+.md-content__inner { counter-reset: h2; }
+.md-typeset h2 { counter-increment: h2; counter-reset: h3; }
+.md-typeset h3 { counter-increment: h3; }
+.md-typeset h2:not(.no-num)::before { content: counter(h2) ". "; }
+.md-typeset h3:not(.no-num)::before { content: counter(h2) "." counter(h3) " "; }
+.md-typeset h2.no-num { counter-increment: none; }
+
+/* --- links ---------------------------------------------------------------------------- */
+.md-typeset a:not(.headerlink):not(.md-button) {
+  color: var(--w3c-link);
+  text-decoration: none;
+  border-bottom: 1px solid #707070;
+}
+.md-typeset a:not(.headerlink):not(.md-button):hover,
+.md-typeset a:not(.headerlink):not(.md-button):focus {
+  border-bottom-width: 2px;
+  background: #f2f5f8;
+}
+
+/* --- code ----------------------------------------------------------------------------- */
+.md-typeset code {
+  color: #c83500;
+  background: transparent;
+  padding: 0;
+  font-size: .9em;
+}
+.md-typeset a code { color: inherit; }
+.md-typeset pre > code {
+  background: var(--w3c-grijs);
+  border-left: .3em solid #d8dee3;
+  color: var(--w3c-tekst);
+  padding: .6em 1em;
+}
+
+/* --- tabellen ------------------------------------------------------------------------- */
+.md-typeset table:not([class]) {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: .75rem;
+  border-collapse: collapse;
+}
+.md-typeset table:not([class]) th {
+  background: #fff;
+  color: var(--w3c-tekst);
+  font-weight: 600;
+  border-bottom: 2px solid var(--w3c-blauw);
+  padding: .4em .7em;
+}
+.md-typeset table:not([class]) td {
+  border-top: none;
+  border-bottom: 1px solid #dde3e8;
+  padding: .4em .7em;
+  vertical-align: top;
+}
+.md-typeset table:not([class]) tbody tr:hover { background: #f5f8fa; box-shadow: none; }
+
+/* definitietabel per term (Klasse: …, Eigenschap: …) */
+.md-typeset .term-def .md-typeset__scrollwrap { margin: 0 0 1em; }
+.md-typeset .term-def .md-typeset__table { display: block; width: 100%; padding: 0; }
+.md-typeset .term-def table:not([class]) {
+  display: table;
+  width: 100%;
+  border-left: .5em solid #8ccbf2;
+  background: #eef6fc;
+  font-size: .78rem;
+}
+.md-typeset .term-def thead { display: none; }
+.md-typeset .term-def td { border-bottom: 1px solid #d3e6f4; }
+.md-typeset .term-def td:first-child {
+  width: 9.5em;
+  font-weight: 600;
+  color: var(--w3c-blauw);
+  white-space: nowrap;
+}
+.md-typeset .term-def tbody tr:hover { background: transparent; }
+
+/* --- notities, voorbeelden, waarschuwingen -------------------------------------------- */
+.md-typeset .admonition, .md-typeset details {
+  border: none;
+  border-left: .5em solid;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: inherit;
+  padding: .3em 1em .5em;
+}
+.md-typeset .admonition-title, .md-typeset summary {
+  background: none !important;
+  padding-left: 0 !important;
+  margin: 0 0 .2em !important;
+  font-size: .8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.md-typeset .admonition-title::before, .md-typeset summary::before { display: none; }
+.md-typeset .admonition > p:last-child { margin-bottom: 0; }
+
+.md-typeset .note, .md-typeset .info, .md-typeset .tip { border-color: #52e052; background: #e9fbe9; }
+.md-typeset .note > .admonition-title, .md-typeset .info > .admonition-title,
+.md-typeset .tip > .admonition-title { color: #178217; }
+
+.md-typeset .example { border-color: #e0cb52; background: #fcfaee; }
+.md-typeset .example > .admonition-title { color: #827017; }
+
+.md-typeset .abstract { border-color: #8ccbf2; background: #eef6fc; }
+.md-typeset .abstract > .admonition-title { color: var(--w3c-blauw); }
+
+.md-typeset .warning, .md-typeset .danger { border-color: #e05252; background: #fbe9e9; }
+.md-typeset .warning > .admonition-title, .md-typeset .danger > .admonition-title { color: #ae1e1e; }
+
+/* --- kop van de startpagina (zoals de kop van een W3C-specificatie) -------------------- */
+.spec-head h1 { font-size: 2.1em; margin-bottom: .1em; }
+.spec-head .spec-status { color: var(--w3c-blauw); font-size: 1.25em; margin-top: 0; }
+.spec-head dl { margin-top: 1.2em; }
+.spec-head dt { font-weight: 600; margin-top: .5em; }
+.spec-head dd { margin: 0 0 0 2em; }
+.md-typeset ol.toc { list-style: none; padding-left: 0; counter-reset: toc; }
+.md-typeset ol.toc li { counter-increment: toc; margin-left: 0; }
+.md-typeset ol.toc li::before { content: counter(toc) ". "; color: var(--w3c-blauw); }
+.md-typeset hr { border-bottom: 1px solid #ccc; }
+
+/* --- diagrammen ----------------------------------------------------------------------- */
+:root {
+  --md-mermaid-node-bg-color: #eef6fc;
+  --md-mermaid-node-fg-color: var(--w3c-blauw);
+  --md-mermaid-edge-color: #555;
+  --md-mermaid-label-bg-color: #fff;
+  --md-mermaid-label-fg-color: var(--w3c-tekst);
+}
 .md-typeset .mermaid { overflow-x: auto; }
+
+/* --- voettekst: licht, zonder zwarte balk ----------------------------------------------- */
+.md-footer, .md-footer-meta { background: var(--w3c-grijs); color: #555; }
+.md-footer-meta { border-top: 1px solid #d8dee3; }
+.md-footer-meta .md-copyright, .md-footer-meta a { color: #555; }
+
