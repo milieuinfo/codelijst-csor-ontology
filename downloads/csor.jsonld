@@ -1,0 +1,2680 @@
+{
+  "@context": {
+    "csor": "https://data.omgeving.vlaanderen.be/ns/csor#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "iadopt": "https://w3id.org/iadopt/ont/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "pubchemrdf": "https://pubchem.ncbi.nlm.nih.gov/rest/rdf/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "iadopt:Constraint",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "csor:verkorteNotatie",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Samengestelde omschrijving op basis van de variabele- en soortwaardebepaling-omschrijving (zonder de drageromschrijving)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Verkorte notatie"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "skos:altLabel"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een naam van een parameter zonder de drager: het label van de variabele, gevolgd door het label van de soort waardebepaling als die niet 'standaard' is."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "P_580: 'pp'Dichloordifenyltrichloorethaan'; een parameter met Eluaat LS10: '1,1,1-Trichloorethaan Eluaat LS10'."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Deze regel geldt zonder uitzondering voor alle 4593 parameters in het register (3691 met soort waardebepaling 'standaard', 902 met een andere). De waarde is dus volledig afleidbaar."
+      }
+    },
+    {
+      "@id": "csor:heeftDoelEenheid",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De doel-eenheid van de omzetting."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Eenheid naar"
+      },
+      "rdfs:range": {
+        "@id": "csor:Eenheid"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameteraspect-omzetting aan de eenheid waarin het resultaat staat; een toepasbare eenheid van het aspect van het doel-parameteraspect."
+      }
+    },
+    {
+      "@id": "skos:altLabel",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "iadopt:Entity",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "csor:Referentievoorwaarde",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Referentievoorwaarde"
+      },
+      "rdfs:subClassOf": {
+        "@id": "csor:SoortWaardebepaling"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een soort waardebepaling die zegt naar welke vaste voorwaarde een waarde herleid is, zodat waarden onder verschillende omstandigheden vergelijkbaar worden: een referentietemperatuur (geleidbaarheid herleid naar 25°C), normaalcondities (gasvolume bij 273 K en 101,3 kPa), een referentiegehalte zuurstof in rookgas. Het afkooksel van de herleidingsstap van een procedure; de grootheid zelf verandert niet."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "herleid naar 25°C (voorstel SWB_92), uit V_860 Geleidbaarheid (25°C), beslist 2026-12-14."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Niet: de temperatuur of druk die bij de meting heerste (dat is een eigen observatie). Niet: een referentiebasis die een deel van de drager afbakent (per droge stof, per nat gewicht): dat is csor:FractieOfVorm. QUDT kent geen grootheden met een referentietemperatuur (quantitykind:ElectrolyticConductivity is de geleidbaarheid zonder herleiding): ook daarom geen eigen aspect 'geleidbaarheid bij 25°C'."
+      }
+    },
+    {
+      "@id": "iadopt:Variable",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "dcterms:creator",
+      "@type": "owl:ObjectProperty"
+    },
+    {
+      "@id": "csor:Statistiek",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Statistiek"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:SoortWaardebepaling"
+        },
+        {
+          "@id": "iadopt:StatisticalModifier"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een soort waardebepaling die een statistische bewerking van waarden benoemt (maximum, minimum, gemiddelde, mediaan, percentiel, standaarddeviatie): het afkooksel van de aggregatiestap van een procedure. Een dagmaximum betekent iets anders dan een momentane meting, ook als de onderliggende metingen dezelfde zijn. In I-ADOPT een iadopt:StatisticalModifier."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "SWB_40 standaard deviatie; maximaal en minimaal na opsplitsing van V_1946 Maximale Temperatuur en V_1947 Minimale Temperatuur."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Niet: een variabele of aspect waarvan het label een statistiek met een grootheid samenvoegt (V_1946 Maximale Temperatuur): opsplitsen (srt:Opsplitsen). Niet: een rekenregel over verschillende parameters (verhouding, rendement, som van stoffen): srt:Afleiding. Niet: de concrete rekenprocedure of norm (bv. een rekenvoorschrift met tijdvenster en minimaal aantal metingen): die hoort bij de observatie."
+      }
+    },
+    {
+      "@id": "csor:ParameterAspectOmzetting",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Definieert de omzetting tussen twee parameteraspecten, elk met hun eigen eenheid, en de conversiefactor tussen beide."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ParameterAspectOmzetting"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b42"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b43"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b44"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b45"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b46"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b47"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b48"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een omrekenregel tussen twee parameteraspecten van dezelfde parameter: een waarde van het bron-parameteraspect in de broneenheid, vermenigvuldigd met de conversiefactor, geeft de waarde van het doel-parameteraspect in de doeleenheid. Verschilt van een afleiding doordat wat, waarin en hoe bepaald (de parameter) niet verandert, alleen de uitdrukking. Verschilt van een eenheidsconversie (csor:conversiefactor op csor:Eenheid) doordat de twee aspecten verschillen, in referentiestof (vracht naar vracht zuurstof), referentiebasis of grootheid (hardheid naar massaconcentratie)."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "Ca o (opgelost in water): hardheid in Franse hardheidsgraden x 4 = massaconcentratie in milligram per liter; TOC in vaste deel van de aarde: gram koolstof per kilogram droge stof x 0,1 = procent."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "In alle 20 instanties hebben bron- en doel-parameteraspect dezelfde parameter, en liggen bron- en doeleenheid binnen de toepasbare eenheden van hun aspect."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b42",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftBronParameterAspect"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b43",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDoelParameterAspect"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b44",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftBronEenheid"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b45",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDoelEenheid"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b46",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDoelParameter"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b47",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:omkeerbaar"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b48",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:conversiefactor"
+      }
+    },
+    {
+      "@id": "csor:heeftBronParameter",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een parameter die als invoer gebruikt wordt in een afleiding, term of berekening (de source/input-parameter). Wordt gebruikt op csor:VeeltermParameterTerm en rechtstreeks op csor:ParameterAfleidingRWZIRendement."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft bronparameter"
+      },
+      "rdfs:range": {
+        "@id": "csor:Parameter"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een term (of een rendementsafleiding) aan de parameter waarvan de waarde als invoer dient."
+      }
+    },
+    {
+      "@id": "dc:creator",
+      "@type": "owl:DatatypeProperty"
+    },
+    {
+      "@id": "csor:ParameterTerm",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een term binnen een verhoudingsafleiding van een parameter (teller of noemer, zie csor:heeftTeller/csor:heeftNoemer). Blanke-knoop-klasse."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ParameterTerm"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Eén operand van een verhouding-afleiding, teller of noemer: precies één bronparameter en een vermenigvuldigingsfactor. Verschilt van een csor:VeeltermParameterTerm doordat een operand altijd aanwezig moet zijn; er is dus geen aanduiding 'verplicht'."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "8 instanties in het register (teller en noemer van 4 verhoudingen), allemaal met factor 1."
+      }
+    },
+    {
+      "@id": "csor:KwalificeerbaarAspect",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een kwalificeerbaar aspect drukt uit dat de waarde die aan een observatie kan worden toegekend, beperkt is tot classificaties opgenomen in een elders gepubliceerde lijst."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "KwalificeerbaarAspect"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b11"
+        },
+        {
+          "@id": "iadopt:Property"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een kwalitatieve eigenschap: de waarde van een observatie is een klasse uit een vooraf vastgelegde lijst, geen getal (bv. Aanwezigheid, Aantoonbaarheid). Verschilt van een kwantificeerbaar aspect doordat er geen natuurkundige dimensie of eenheid is. In I-ADOPT een iadopt:Property."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Niet in het voorbeeldnetwerk; getoetst aan de 3 instanties in het register (Aanwezigheid, Sterkte van aanwezigheid, Aantoonbaarheid). De waardenlijst staat nu in de skos:definition van de instanties, niet in een eigen codelijst (csor:classificatielijst heeft geen instanties)."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b11",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftResultaattype"
+      }
+    },
+    {
+      "@id": "csor:heeftContextObject",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "csor:Parameter"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft contextobject"
+      },
+      "rdfs:range": {
+        "@id": "iadopt:Entity"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan een entiteit die de context van de waarneming vormt zonder zelf bekeken te worden, in de eerste plaats het testorganisme van een ecotoxicologische toets (csor:Testorganisme). Nul of meer per parameter. In I-ADOPT iadopt:hasContextObject."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "P_1353 'Vibrio fisheri EC50 (30m) in water' wordt: variabele water, aspect EC50 luminescentieremming na 30 min, contextobject Aliivibrio fischeri; de procedure ISO 11348 hoort bij de observatie."
+      }
+    },
+    {
+      "@id": "skos:Concept",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "dcterms:references",
+      "@type": "owl:ObjectProperty"
+    },
+    {
+      "@id": "csor:Resultaattype",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Het type resultaat dat voor een parameter of observatie gebruikt wordt. Erratum: eerdere schemaversies declareerden deze klasse als `ResultaatType` (hoofdletter T); die spelling heeft nul instanties in de echte data en is hier niet aangehouden."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Resultaattype"
+      },
+      "rdfs:subClassOf": {
+        "@id": "skos:Concept"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De vorm waarin het resultaat van een observatie voorgesteld wordt, vastgelegd per aspect. De waardenlijst telt 4 instanties: Meting, Classificatie, Aantal en Temporele Observatie."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "RT_1 Meting, het resultaattype van KWA_1, KWA_2, KWA_3 en KWA_110."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Geen van de 4 instanties heeft een skos:definition in de data; het onderscheid tussen bv. Meting en Aantal is dus nog niet vastgelegd."
+      }
+    },
+    {
+      "@id": "iadopt:hasProperty",
+      "@type": "owl:ObjectProperty"
+    },
+    {
+      "@id": "csor:heeftBeperkingOpDrager",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "csor:Parameter"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft beperking op drager"
+      },
+      "rdfs:range": {
+        "@id": "csor:FractieOfVorm"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "csor:heeftSoortWaardebepaling"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan een beperking die de drager afbakent: arseen in de PM10-fractie van lucht. In I-ADOPT: iadopt:hasConstraint met iadopt:constrains naar de matrix."
+      }
+    },
+    {
+      "@id": "csor:heeftDoelParameter",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De parameter waarvoor een omzetting, afleiding of mapping gedefinieerd wordt (de target/output-parameter). Wordt gebruikt op csor:ParameterAfleidingVeelterm, csor:ParameterAfleidingVerhouding, csor:ParameterAfleidingRWZIRendement en csor:ParameterAspectOmzetting."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft doelparameter"
+      },
+      "rdfs:range": {
+        "@id": "csor:Parameter"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een afleiding of omzetting aan de parameter waarvan ze de waarde bepaalt. Precies één."
+      }
+    },
+    {
+      "@id": "csor:heeftAfleiding",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De afleiding die voor deze parameter gedefinieerd is."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft afleiding"
+      },
+      "rdfs:range": {
+        "@id": "_:na7dca635c7b74be0b35bbcb323584f28b1"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een doelparameter aan een rekenregel die zijn waarde uit andere parameters bepaalt. Inverse richting van csor:heeftDoelParameter."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b1",
+      "owl:unionOf": {
+        "@list": [
+          {
+            "@id": "csor:ParameterAfleidingVeelterm"
+          },
+          {
+            "@id": "csor:ParameterAfleidingVerhouding"
+          },
+          {
+            "@id": "csor:ParameterAfleidingRWZIRendement"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "csor:Drager",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een drager beschrijft het medium waarin het kenmerk geobserveerd wordt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Drager"
+      },
+      "rdfs:subClassOf": {
+        "@id": "skos:Concept"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Het medium (de matrix) waarin de variabele zich bevindt en waarin ze bemonsterd en geanalyseerd wordt: water, lucht, regen, het vaste deel van de aarde, biota. Een deeltjesfractie (PM10, PM2.5, TSP) is geen drager maar een beperking op de drager lucht. De drager bepaalt de context, niet wat geobserveerd wordt (variabele) en niet welke fractie of vorm (soort waardebepaling). In I-ADOPT de matrix (iadopt:hasMatrix)."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "DR_1 water; DR_2 vaste deel van de aarde; lucht bij 'lood in PM10', met PM10 als beperking op de drager."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Een drager is een medium, geen staalnametoestel, staalnamewijze of proces. De drager water is het medium (oppervlaktewater, grondwater, afvalwater met alles wat erin zit), niet de stof H2O. Als variabele bestaan er twee: zuiver water, de stof H2O (csor:Stof), bv. bij vochtgehalte, en water als medium (csor:Materiaal), bv. bij temperatuur of geleidbaarheid van water: wanneer een eigenschap van het medium zelf gemeten wordt, is het medium de variabele (beslist 2026-12-14). Niet op zijn plaats: passiveSamplingFilter (DR_4, een staalnametoestel: sosa:Sampler). Niet in de drager: de opvangwijze bij depositie. Wet-only depositie (DR_13) en bulk depositie (DR_10) worden de drager atmosferische depositie (DR_15) met de soort waardebepaling nat (SWB_93) of nat + droog (SWB_94); de collector is de procedure, het opgevangen deel het afkooksel (beslist 2026-12-15). Ook regen (DR_11) is natte atmosferische depositie: de soort neerslag (regen, sneeuw, hagel) is een kenmerk van het staal, zoals oppervlaktewater bij water (beslist 2026-12-15). Open: materiaal (DR_14), welk medium erachter zit, is nog niet beslist. De drager is niet de sosa:FeatureOfInterest: die is het concrete waterlichaam, de lozing of het staal. Ook de specifieke matrix van een staal (afvalwater, oppervlaktewater) is een kenmerk van het staal en hoort niet in de drager. Is de geobserveerde eigenschap een eigenschap van het medium zelf (temperatuur van water), dan is datzelfde ding ook de variabele (water) en is de drager redundant; ze blijft nodig omdat variabele en drager kunnen verschillen (temperatuur van water in het vaste deel van de aarde). Beslist 2026-12-14: een parameter heeft altijd precies één variabele."
+      }
+    },
+    {
+      "@id": "csor:grensEenheid",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "csor:FractieOfVorm"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "eenheid van de grens"
+      },
+      "rdfs:range": {
+        "@id": "csor:Eenheid"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De eenheid van csor:ondergrens en csor:bovengrens, bv. micrometer, nanometer."
+      }
+    },
+    {
+      "@id": "csor:heeftNatuurkundigeDimensie",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De link met de natuurkundige dimensie. Wordt zowel op csor:Eenheid als csor:KwantificeerbaarAspect gebruikt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Natuurkundige dimensie"
+      },
+      "rdfs:range": {
+        "@id": "csor:NatuurkundigeDimensie"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een kwantificeerbaar aspect of een eenheid aan zijn soort grootheid (quantity kind). Precies één. Een aspect en al zijn toepasbare eenheden hebben dezelfde dimensie (getoetst: 397 van 397)."
+      }
+    },
+    {
+      "@id": "csor:toepasbareEenheid",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "owl:inverseOf": {
+        "@id": "csor:heeftKwantificeerbaarAspect"
+      },
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Eenheid die toepasbaar is voor een specifiek kwantificeerbaar aspect."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Toepasbare eenheid"
+      },
+      "rdfs:range": {
+        "@id": "csor:Eenheid"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een kwantificeerbaar aspect aan een eenheid waarin resultaten voor dat aspect uitgedrukt mogen worden. Die eenheid hoort bij dezelfde natuurkundige dimensie als het aspect."
+      }
+    },
+    {
+      "@id": "csor:grensGrootheid",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "csor:FractieOfVorm"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "grootheid van de grens"
+      },
+      "rdfs:range": {
+        "@id": "csor:KwantificeerbaarAspect"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De grootheid waarop een groottefractie afgebakend wordt, bv. korreldiameter, aerodynamische diameter, deeltjesdiameter."
+      }
+    },
+    {
+      "@id": "csor:ParameterAfleidingVerhouding",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een afleiding van een doelparameter als verhouding (teller/noemer) tussen twee termen."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ParameterAfleidingVerhouding"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b37"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b38"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b39"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een rekenregel die de waarde van één doelparameter bepaalt als het quotiënt van twee operanden: een teller en een noemer, elk een csor:ParameterTerm met precies één bronparameter en een factor. Verschilt van een veelterm-afleiding (som van een willekeurig aantal termen) en van een rendementsafleiding (één bronparameter, verwijderd aandeel)."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "AFL_99 CZV/BZV-verhoudingen: teller Chemisch zuurstofverbruik in water, noemer Biochemisch zuurstofverbruik na 5d. in water, beide factor 1; AFL_96 BZV/P-verhouding: teller BZV5, noemer Fosfor totaal in water."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "De afleiding legt niet vast in welk aspect teller en noemer genomen worden; voor een dimensieloos verhoudingsgetal moeten ze in dezelfde dimensie staan. 4 instanties in het register."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b37",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDoelParameter"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b38",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftTeller"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b39",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftNoemer"
+      }
+    },
+    {
+      "@id": "csor:heeftVariabele",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De variabele waarover de parameter een uitspraak doet."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Variabele"
+      },
+      "rdfs:range": {
+        "@id": "csor:Variabele"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan het ding waarvan een eigenschap geobserveerd wordt: een stof, stofgroep of organisme(groep). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasObjectOfInterest, behalve wanneer de variabele een eigenschap is (zie csor:Variabele)."
+      }
+    },
+    {
+      "@id": "csor:eea",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Identificatie bij het Europees Milieuagentschap, zonder prefix bewaard. In het register (2026-12-14) staat ze op 166 variabelen en 10 parameters, en mengt ze twee codesystemen: 120 waarden hebben het patroon van een EC/EINECS-nummer (NNN-NNN-N), 41 zijn een code uit de EEA WISE-lijst ObservedProperty (http://dd.eionet.europa.eu/vocabulary/wise/ObservedProperty/EEA_<code>), 5 komen in geen van beide voor. Zonder prefix is een waarde dubbelzinnig: 32-23-5 bij V_16 is EEA_32-23-5 'Total Benzo(b)fluoranthene + Benzo(k)fluoranthene', maar CAS_32-23-5 in dezelfde lijst is 2,4-DEP. Een EEA-code benoemt een waargenomen grootheid (stofgroep, methodegedefinieerde grootheid, eigenschap, vorm of fractie, index) en ligt daardoor vaak op een ander niveau dan een CSOR-variabele (V_47 Koolstof ↔ DOC). Zie OPEN_VRAGEN.md en csor-testing/scripts/check_variabele_identity.py."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "EEA-code"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Het EC-nummer (EINECS-, ELINCS- of NLP-nummer) van de chemische stof die een variabele is: drie cijfers, drie cijfers en een controlecijfer, gescheiden door koppeltekens."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_1256 Norfloxacine: 274-614-4."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "In het register bevat deze property twee soorten codes: 120 van de 176 waarden zijn EC-nummers, de andere zijn EEA-codes (WISE-determinanden) die per stofvorm of fractie verschillen en op 10 parameters staan. Deze definitie houdt enkel de eerste betekenis over; de naam 'eea' past daar niet bij."
+      }
+    },
+    {
+      "@id": "csor:geldigTot",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De datum tot wanneer dit concept geldig is/was; leeg voor concepten zonder gekende einddatum."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Is geldig tot"
+      },
+      "rdfs:range": {
+        "@id": "xsd:date"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "dcterms:valid"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De datum tot wanneer een concept gebruikt mag worden. Na die datum is het concept vervallen en draagt het owl:deprecated true."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Gebruikt op 29 parameters, 16 parameteraspecten en 10 variabelen. Alle 55 datums liggen in het verleden (peildatum 2026-11-16), en alle betrokken concepten zijn deprecated: data en definitie zijn consistent. Of de datum zelf nog geldig is (tot en met), is niet vastgelegd."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b54",
+      "@type": "owl:AllDisjointClasses",
+      "owl:members": {
+        "@list": [
+          {
+            "@id": "csor:Drager"
+          },
+          {
+            "@id": "csor:Eenheid"
+          },
+          {
+            "@id": "csor:KwalificeerbaarAspect"
+          },
+          {
+            "@id": "csor:KwantificeerbaarAspect"
+          },
+          {
+            "@id": "csor:NatuurkundigeDimensie"
+          },
+          {
+            "@id": "csor:OrganisatieSpecifiekeReferentie"
+          },
+          {
+            "@id": "csor:Parameter"
+          },
+          {
+            "@id": "csor:ParameterAfleidingRWZIRendement"
+          },
+          {
+            "@id": "csor:ParameterAfleidingVeelterm"
+          },
+          {
+            "@id": "csor:ParameterAfleidingVerhouding"
+          },
+          {
+            "@id": "csor:ParameterAspect"
+          },
+          {
+            "@id": "csor:ParameterAspectOmzetting"
+          },
+          {
+            "@id": "csor:ParameterTerm"
+          },
+          {
+            "@id": "csor:Resultaattype"
+          },
+          {
+            "@id": "csor:SoortWaardebepaling"
+          },
+          {
+            "@id": "csor:Variabele"
+          },
+          {
+            "@id": "csor:VeeltermParameterTerm"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "csor:heeftNoemer",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De term die de noemer vormt in een parameterafleiding als verhouding."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "noemer"
+      },
+      "rdfs:range": {
+        "@id": "csor:ParameterTerm"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een verhouding-afleiding aan de operand in de noemer. Precies één."
+      }
+    },
+    {
+      "@id": "csor:heeftDoelParameterAspect",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Het doel-parameteraspect van de omzetting."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Parameteraspect naar"
+      },
+      "rdfs:range": {
+        "@id": "csor:ParameterAspect"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameteraspect-omzetting aan het parameteraspect waarnaar omgerekend wordt. Precies één, met dezelfde parameter als het bron-parameteraspect."
+      }
+    },
+    {
+      "@id": "csor:heeftSoortWaardebepaling",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De wijze waarop de observatie of waardebepaling gebeurt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Soort waardebepaling"
+      },
+      "rdfs:range": {
+        "@id": "csor:SoortWaardebepaling"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan een soort waardebepaling: een afkooksel van de procedure dat verandert wat de waarde betekent, namelijk een deel, fractie of vorm (opgelost, totaal, PM10, korreldiameter 2-63 µm), een statistiek (maximum) of een referentievoorwaarde (herleid naar 25°C). Eén of meer per parameter: meerdere afkooksels samen zijn geen fout (beslist 2026-12-14), bv. geleidbaarheid na Zahn Wellens én herleid naar 25°C (P_2025). Ook een samengestelde soort waardebepaling die meerdere afkooksels in één concept benoemt, mag (SWB_11 totaal na Zahn Wellens, beslist 2026-12-14). Zonder bijzondere waardebepaling: 'standaard' (SWB_1), dat behouden blijft en niet naast een andere staat (beslist 2026-12-14). Voor een fractie of vorm: gebruik bij voorkeur de deelproperties csor:heeftBeperkingOpVariabele of csor:heeftBeperkingOpDrager, die zeggen wat de beperking afbakent. Komt in I-ADOPT overeen met iadopt:hasConstraint, enkel voor waarden die een fractie of vorm zijn (csor:FractieOfVorm)."
+      }
+    },
+    {
+      "@id": "csor:Stof",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Stof"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:Variabele"
+        },
+        {
+          "@id": "iadopt:Entity"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een variabele die één chemische stof is (een element of verbinding), herkenbaar aan een CAS-nummer of InChIKey, of een element zonder CAS-nummer. In I-ADOPT een ObjectOfInterest."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_403 pp'-DDT; V_1256 Norfloxacine; V_1476 Trifluormethaansulfonzuur; V_2 Hexachloorcyclohexaan, stereochemie open (InChIKey JLYXXMFPNIAWKQ-UHFFFAOYSA-N, PubChem CID 727), met V_387 alfa-Hexachloorcyclohexaan als specifiekere stof (JLYXXMFPNIAWKQ-SHFUYGGZSA-N); zuiver water is de stof H2O (V_2244, InChIKey XLYOFNOQVPJJNP-UHFFFAOYSA-N, CAS 7732-18-5), bv. bij vochtgehalte (V_2216 = water + massaverhouding); het waterstofion H+ (V_1750) bij pH: pH van water = waterstofion + drager water + aspect pH (beslist 2026-12-14)"
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Ook een stof: een verbinding waarvan de stereochemie open gelaten is. Een InChI kan meer of minder specifiek zijn: zonder stereolaag (InChIKey met middenblok UHFFFAOYSA) dekt ze alle stereo-isomeren van één constitutie, met stereolaag één bepaald stereo-isomeer. Beide zijn een stof; de specifiekere hangt met skos:broader onder de algemenere (zelfde eerste blok van de InChIKey). Niet: verbindingen met een verschillende constitutie samen, zoals constitutie-isomeren (Xylenen m+p) of lineaire en vertakte ketens (dan csor:Stofgroep)."
+      }
+    },
+    {
+      "@id": "csor:verplicht",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Duidt aan of deze term verplicht is in een veelterm-afleiding (niet elke term hoeft aanwezig te zijn om de optelling te mogen maken)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "verplicht"
+      },
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Waar als een waarde voor de bronparameter van deze term aanwezig moet zijn om de som te mogen berekenen; onwaar als de term mag ontbreken."
+      }
+    },
+    {
+      "@id": "dc:type",
+      "@type": "owl:DatatypeProperty"
+    },
+    {
+      "@id": "skos:definition",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "csor:symbool",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Symbool dat gebruikt wordt om het concept weer te geven."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Symbool"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een korte code die een concept binnen zijn klasse aanduidt, zoals vakmensen ze gebruiken (bv. 44DDT, STD, m.l(-3), VRACHT_PER_TIJD, K). Verschilt van skos:notation, de technische identificator (V_403, P_580, KWA_2), en van skos:prefLabel, de voluit geschreven naam. Uniek binnen de klasse."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Uniek in het register voor Variabele, Eenheid, KwantificeerbaarAspect, KwalificeerbaarAspect, NatuurkundigeDimensie en SoortWaardebepaling; niet voor Parameter. Drager en Resultaattype hebben geen symbool."
+      }
+    },
+    {
+      "@id": "csor:uitgedruktIn",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De variabele waarin het resultaat van een kwantificeerbaar aspect uitgedrukt wordt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Uitgedrukt in"
+      },
+      "rdfs:range": {
+        "@id": "csor:Variabele"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een kwantificeerbaar aspect aan het element of de verbinding waarin de hoeveelheid van de variabele uitgedrukt wordt, los van de stof die geobserveerd wordt, bv. nitraat uitgedrukt als stikstof (aspect 'massaconcentratie stikstof'). Verwijst naar een variabele, niet naar een eenheid. Verplicht wanneer het label van het aspect een element of verbinding noemt. In I-ADOPT een beperking (iadopt:Constraint) op de grootheid."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "'massaconcentratie stikstof' en 'vracht stikstof' zijn uitgedrukt in Stikstof."
+      }
+    },
+    {
+      "@id": "skos:example",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "csor:heeftResultaattype",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De link met het resultaattype. Wordt gebruikt op csor:KwantificeerbaarAspect en csor:KwalificeerbaarAspect."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Resultaattype"
+      },
+      "rdfs:range": {
+        "@id": "csor:Resultaattype"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een aspect aan het soort resultaat dat een observatie van dat aspect oplevert (bv. Meting). Precies één per aspect."
+      }
+    },
+    {
+      "@id": "csor:Fenomeen",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Fenomeen"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:Variabele"
+        },
+        {
+          "@id": "iadopt:Entity"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een variabele die een natuurlijk fenomeen is: een proces of verschijnsel in de omgeving (wind, neerslag) waarvan een eigenschap geobserveerd wordt. Een fenomeen is geen bestanddeel van de drager dat door zijn samenstelling (stof, stofgroep), soort (organisme) of vorm (materiaal) afgebakend wordt, maar een gebeurtenis of beweging die in de drager plaatsvindt. Het label benoemt enkel het fenomeen; de grootheid (richting, snelheid, hoeveelheid) hoort in het aspect. In I-ADOPT een ObjectOfInterest."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "wind met aspect hoek (nu V_1709 Windrichting, P_2631 in lucht) of snelheid (nu V_1957 en V_1739 Windsnelheid); neerslag met als aspect de gevallen hoeveelheid (V_308)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Niet: een eigenschap van het medium zelf (temperatuur of druk van lucht, pH van water): daar is het medium ook de variabele (lucht, water) en is er geen fenomeen. Niet: de drager regen, het medium waarin stoffen gemeten worden (lood in regen); het fenomeen neerslag is wat er gemeten wordt als de hoeveelheid gevallen neerslag de grootheid is. Niet op zijn plaats: een fenomeen met de grootheid in het label (Windrichting V_1709, Windsnelheid V_1957 en V_1739): de variabele wordt 'wind', richting of snelheid gaat naar het aspect (bestemming srt:Opsplitsen)."
+      }
+    },
+    {
+      "@id": "csor:NatuurkundigeDimensie",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een natuurkundige dimensie duidt aan welke grootheid gebruikt wordt om de observatie te doen."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "NatuurkundigeDimensie"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b17"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De soort grootheid (quantity kind) waartoe een kwantificeerbaar aspect en een eenheid behoren, bv. massaconcentratie, massa per tijd, lengte, temperatuur, los van de stof, het medium en de referentiebasis. Eenheden met dezelfde dimensie zijn in elkaar om te rekenen; de dimensie heeft precies één referentie-eenheid met conversiefactor 1. Komt overeen met qudt:QuantityKind."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "ND_1 massaconcentratie m.l(-3), referentie E_1 milligram per liter; ND_2 massa per tijd m.t(-1), referentie E_10 gram per dag; ND_3 massaverhouding m.m(-1), referentie E_26."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Een dimensie is geen eenheid en geen rekeneenheid. Niet op zijn plaats: 'mol' (ND_22, een eenheid; de dimensie is hoeveelheid stof), 'inwonersequivalent' (ND_21), 'Effect eenheden' (ND_25) en 'arbitraire eenheid per volume' (ND_43). 'Geen' (ND_18) staat voor dimensieloos. De dimensie zegt niet hoe een waarde geïnterpreteerd wordt: massaverhouding en massaverhouding per droge stof hebben dezelfde dimensie (ND_3)."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b17",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:referentieEenheid"
+      }
+    },
+    {
+      "@id": "csor:heeftBronEenheid",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De bron-eenheid van de omzetting."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Eenheid van"
+      },
+      "rdfs:range": {
+        "@id": "csor:Eenheid"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameteraspect-omzetting aan de eenheid waarin de bronwaarde staat; een toepasbare eenheid van het aspect van het bron-parameteraspect."
+      }
+    },
+    {
+      "@id": "skos:scopeNote",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "csor:heeftParameterAspect",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "owl:inverseOf": {
+        "@id": "csor:heeftParameter"
+      },
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een parameteraspect gekoppeld aan de parameter. Inverse van csor:heeftParameter — bevestigd doordat het totaal aantal koppelingen in beide richtingen overeenkomt (8547)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft parameteraspect"
+      },
+      "rdfs:range": {
+        "@id": "csor:ParameterAspect"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan een parameteraspect waarin hij uitgedrukt wordt. Inverse van csor:heeftParameter; elke parameter heeft er minstens één."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "61 van de 4593 parameters hebben geen parameteraspect, in geen van beide richtingen."
+      }
+    },
+    {
+      "@id": "csor:cas",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "CAS Registry Number (Chemical Abstracts Service) van de stof waarover de variabele gaat."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "CAS-code"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Het CAS Registry Number van de chemische stof die een variabele is: twee tot zeven cijfers, twee cijfers en een controlecijfer, gescheiden door koppeltekens. Enkel voor een variabele die één stof is; een stofgroep heeft er geen."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_403 pp'-DDT: 50-29-3; V_1256 Norfloxacine: 70458-96-7."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Alle 1262 waarden in het register hebben het juiste formaat. 4 staan op een parameter in plaats van op de variabele."
+      }
+    },
+    {
+      "@id": "csor:Stofgroep",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Stofgroep"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:Variabele"
+        },
+        {
+          "@id": "iadopt:Entity"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een variabele die een omschreven groep of som van chemische stoffen is, omschreven door haar leden (bv. Som van de 43 PFAS, Xylenen (m+p)) of door een chemisch criterium (bv. Alkanen C10-C12). In I-ADOPT een ObjectOfInterest; een iadopt:SymmetricSystem wanneer de delen gekend zijn (veelterm-afleiding)."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Niet: de stereo-isomeren van één verbinding samen. Die vallen onder één InChIKey zonder stereolaag en zijn dus één csor:Stof (V_2 Hexachloorcyclohexaan)."
+      }
+    },
+    {
+      "@id": "csor:ondergrens",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "csor:FractieOfVorm"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ondergrens"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De ondergrens van een groottefractie, in csor:grensEenheid; afwezig = geen ondergrens."
+      }
+    },
+    {
+      "@id": "csor:referentieEenheid",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De referentie-eenheid van de natuurkundige dimensie."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Referentie-eenheid"
+      },
+      "rdfs:range": {
+        "@id": "csor:Eenheid"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een natuurkundige dimensie aan de eenheid met conversiefactor 1, waartegen de conversiefactoren van de andere eenheden van die dimensie gelden."
+      }
+    },
+    {
+      "@id": "prov:value",
+      "@type": "owl:DatatypeProperty"
+    },
+    {
+      "@id": "skos:prefLabel",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "csor:ParameterAfleidingRWZIRendement",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een afleiding van een parameter op basis van RWZI-rendement (het rendement van een rioolwaterzuiveringsinstallatie): koppelt een bron- en een doelparameter."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ParameterAfleidingRWZIRendement"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b33"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b34"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een rekenregel die de waarde van één doelparameter bepaalt als het zuiveringsrendement van een rioolwaterzuiveringsinstallatie (RWZI) voor precies één bronparameter: het aandeel van de influentbelasting van die parameter dat in de installatie verwijderd wordt. Verschilt van een veelterm- en een verhouding-afleiding doordat er één bronparameter is en de rekenregel (influent tegenover effluent) in de klasse besloten ligt in plaats van in termen."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "AFL_101: doelparameter 'Rendement P t tov influentbelasing in water' (sic) uit bronparameter 'Fosfor totaal in water'; AFL_100 idem voor BZV5."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Influent en effluent zijn in de data niet als aparte parameters of dragers gemodelleerd: de bronparameter is de gewone parameter (bv. Fosfor totaal in water). 5 instanties in het register."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b33",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftBronParameter"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b34",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDoelParameter"
+      }
+    },
+    {
+      "@id": "csor:Parameter",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een parameter specificeert een soort uitspraak over een variabele door deze te koppelen aan de context waarin de observatie gebeurt (drager) en de wijze waarop de observatie gebeurt (soort waardebepaling)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Parameter"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b25"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b26"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b27"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b28"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b29"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b30"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b31"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b32"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Wat gemeten wordt, zonder de grootheid: de combinatie van precies één variabele (het ding), één drager (het medium) en één soort waardebepaling (de fractie of vorm), bv. 'fosfor, totaal, in water'. Elke combinatie komt hoogstens één keer voor. Pas het parameteraspect voegt de grootheid toe."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "P_580 = V_403 pp'-DDT x DR_1 water x SWB_1 standaard; P_2237 = V_1436 PFHxS totaal x DR_2 vaste deel van de aarde x SWB_1 standaard."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Een parameter is geen observeerbare eigenschap: ze mist de grootheid. Ze is daarom geen sosa:Property en geen iadopt:Variable; hoogstens een groepering van variabelen (iadopt:VariableSet). Twee parameters met dezelfde variabele verschillen in drager of in soort waardebepaling; twee parameters die enkel verschillen in analysemethode, staalnametoestel of project beschrijven hetzelfde. Een samengestelde parameter (som of verschil) wordt met een parameterafleiding gedefinieerd, niet met een label."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b25",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDrager"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b26",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftVariabele"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b27",
+      "@type": "owl:Restriction",
+      "owl:minCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftSoortWaardebepaling"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b28",
+      "@type": "owl:Restriction",
+      "owl:minCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftParameterAspect"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b29",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:saroadCode"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b30",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:cas"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b31",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:eea"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b32",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:geldigTot"
+      }
+    },
+    {
+      "@id": "csor:bovengrens",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "csor:FractieOfVorm"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "bovengrens"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De bovengrens van een groottefractie, in csor:grensEenheid; afwezig = geen bovengrens. Bij PM10 de aerodynamische diameter met 50 % afscheiding (EN 12341)."
+      }
+    },
+    {
+      "@id": "csor:heeftBronParameterAspect",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Het bron-parameteraspect van de omzetting."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Parameteraspect van"
+      },
+      "rdfs:range": {
+        "@id": "csor:ParameterAspect"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameteraspect-omzetting aan het parameteraspect waarvan omgerekend wordt. Precies één."
+      }
+    },
+    {
+      "@id": "csor:FractieOfVorm",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "FractieOfVorm"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:SoortWaardebepaling"
+        },
+        {
+          "@id": "iadopt:Constraint"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een beperking die een deel, fractie of vorm van de variabele of de drager afbakent: een vorm (opgelost, totaal, gefilterd, organisch, vrij, adsorbeerbaar) of een groottefractie (PM10, PM2,5, korreldiameter 2-63 µm, deeltjesdiameter 10-100 nm). Ook een toestand van de drager die als referentiebasis dient (droge stof, nat gewicht): het afkooksel van de voorbehandeling (drogen bij 105 °C), dat bepaalt waartegen de waarde uitgedrukt wordt (beslist 2026-12-14). Een groottefractie heeft haar grenzen als gegevens: csor:grensGrootheid (korreldiameter, aerodynamische diameter), csor:ondergrens, csor:bovengrens en csor:grensEenheid. In I-ADOPT een iadopt:Constraint. 'standaard' (SWB_1) is geen beperking en dus geen FractieOfVorm."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "opgelost; totaal; PM10; korreldiameter 2-63 µm; na Zahn Wellens (SWB_12): het deel dat de afbraaktest OECD 302B overleeft, afkooksel van een toets die ook een procedure is (beslist 2026-12-14); nat (SWB_93) en nat + droog (SWB_94): het deel van de atmosferische depositie dat een wet-only- of een bulk-collector opvangt (beslist 2026-12-15)."
+      }
+    },
+    {
+      "@id": "csor:heeftTerm",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een term die deel uitmaakt van een veelterm-afleiding."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Term"
+      },
+      "rdfs:range": {
+        "@id": "csor:VeeltermParameterTerm"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een veelterm-afleiding aan een van haar termen."
+      }
+    },
+    {
+      "@id": "csor:",
+      "@type": "owl:Ontology",
+      "dcterms:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-11"
+      },
+      "owl:versionInfo": "0.9",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Ontologie voor de codelijsten van het Vlaamse CSO-register (chemische stoffen en omgevingsparameters): variabelen, dragers, soorten waardebepaling, aspecten, natuurkundige dimensies, eenheden, parameters, parameteraspecten en afleidingen. De definities zijn normatief: de sorteerpipeline toetst elk element eraan."
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "CSOR-ontologie"
+      }
+    },
+    {
+      "@id": "csor:KwantificeerbaarAspect",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een kwantificeerbaar aspect duidt aan wat de interpretatie is van de numerieke waarde van een meting binnen een natuurkundige dimensie."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "KwantificeerbaarAspect"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b12"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b13"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b14"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b15"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b16"
+        },
+        {
+          "@id": "iadopt:Property"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een grootheid: wat de numerieke waarde van een observatie voorstelt (massaconcentratie, vracht, debiet, temperatuur, geleidbaarheid), met precies één natuurkundige dimensie en de eenheden die daarvoor toepasbaar zijn. Een aspect is onafhankelijk van de variabele: hetzelfde aspect geldt voor veel stoffen. In I-ADOPT een iadopt:Property."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "KWA_1 massaconcentratie (ND_1) voor Norfloxacine en Cefazoline in water; KWA_2 vracht per tijd (ND_2) voor pp'-DDT; KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof (beide ND_3) in de vaste aarde."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Een aspect is een grootheid, geen ding, fenomeen of toestel. Niet op zijn plaats: 'bezinkbare stoffen' (KWA_18, een ding), 'neerslag' (KWA_22, een fenomeen), 'geen' (KWA_15, benoemt geen grootheid), 'massa per filter' (KWA_103, noemt het staalnametoestel), een referentiebasis in het label (KWA_110 'massaverhouding per droge stof', KWA_109 'per nat gewicht': de basis is een soort waardebepaling op de drager, het aspect is massaverhouding; opsplitsen). Label, dimensie en eenheden moeten dezelfde grootheid noemen: 'debiet (vracht)' (KWA_10) heeft de dimensie volume; het is een volume over een periode, geen debiet. Grensgeval: componenten die I-ADOPT als beperking beschrijft, zitten in CSOR in het aspect: uitgedrukt als element of verbinding (dan is csor:uitgedruktIn verplicht), de basis van de matrix (per droge stof, per nat gewicht), referentiecondities (Nm³) en toxische equivalenten (TEQ). Daardoor kunnen twee aspecten met dezelfde dimensie onvergelijkbare waarden geven: KWA_3 massaverhouding en KWA_110 massaverhouding per droge stof hebben allebei ND_3."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b12",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftNatuurkundigeDimensie"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b13",
+      "@type": "owl:Restriction",
+      "owl:minCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:toepasbareEenheid"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b14",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftResultaattype"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b15",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:kwantificeerbaarAspectType"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b16",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:uitgedruktIn"
+      }
+    },
+    {
+      "@id": "csor:classificatielijst",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De referentie naar een codelijst met geldige classificatiewaarden voor dit kwalificeerbaar aspect. Gedeclareerd maar nul instanties in de huidige data — zie ontwerpprincipe hierboven."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Referentie naar classificatielijst"
+      },
+      "rdfs:range": {
+        "@id": "rdfs:Resource"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een kwalificeerbaar aspect aan de codelijst (een skos:ConceptScheme) die de toegelaten klassen voor het resultaat bevat."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Nul instanties in het register: de toegelaten klassen van de 3 kwalificeerbare aspecten staan nu in de tekst van hun skos:definition."
+      }
+    },
+    {
+      "@id": "csor:SoortWaardebepaling",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De wijze waarop de observatie of waardebepaling gebeurt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "SoortWaardebepaling"
+      },
+      "rdfs:subClassOf": {
+        "@id": "skos:Concept"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Het benoemde afkooksel van een procedure: dat deel van hoe een waarde bepaald wordt dat verandert wat de waarde betekent, los van de concrete methode, het toestel of het kader. Procedures die tot waarden met dezelfde betekenis leiden, delen dezelfde soort waardebepaling, zodat hun resultaten vergelijkbaar blijven. Drie soorten: een beperking die een deel, fractie of vorm van de variabele of de drager afbakent (csor:FractieOfVorm: opgelost, totaal, PM10, korreldiameter 2-63 µm), een statistische bewerking van waarden (csor:Statistiek: maximum, gemiddelde, standaarddeviatie) en een referentievoorwaarde (csor:Referentievoorwaarde: herleid naar 25°C). Een parameter heeft één of meer soorten waardebepaling; zonder bijzondere waardebepaling is dat 'standaard' (SWB_1), dat behouden blijft en niet met een andere gecombineerd wordt (beslist 2026-12-14). Criterium: verandert het wat de waarde betekent (afkooksel, een soort waardebepaling), of enkel hoe ze verkregen werd (procedure, bij de observatie)? In I-ADOPT een iadopt:Constraint of een iadopt:StatisticalModifier, beide onderdeel van de iadopt:Variable; de volledige procedure is in SOSA de sosa:usedProcedure van de observatie."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "opgelost en totaal (fractie, op de variabele); PM10 (op de drager lucht bij 'arseen in PM10', op de variabele zwevende deeltjes bij V_1901 PM10); korreldiameter 2-63 µm (op de variabele minerale korrels, V_488); droge stof en nat gewicht (referentiebasis, op de drager: 'mg/kg droge stof' = massaverhouding + droge stof); standaard deviatie (SWB_40, statistiek); maximaal (statistiek, na opsplitsing van V_1946 Maximale Temperatuur); Eluaat LS10 (voorbehandeling, grensgeval)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "De volledige procedure (analysemethode, toestel, protocol, toetsduur) en het kader van de meting horen niet in de soort waardebepaling maar bij de observatie. Niet op zijn plaats: analysemethoden (GC-MS, LC-MS: sosa:usedProcedure), staalnametoestellen (pesticiden sampler, SWB_41: sosa:Sampler), projecten (MUC, MUCd: provenance), berekeningen (Nieuwe indexberekening, SWB_83: procedure) en ecotoxicologische eindpunten of blootstellingsduren (EC50 (48h), 72h: een eigen grootheid met een beperking). Grensgeval: voorbehandelingen (Eluaat LS10, na Zahn Wellens, extraheerbaar) noemen de procedure zelf; het afkooksel is de fractie die ze afbakent. Twee parameters die enkel verschillen in methode, toestel of project beschrijven dezelfde eigenschap."
+      }
+    },
+    {
+      "@id": "iadopt:Property",
+      "@type": "owl:Class"
+    },
+    {
+      "@id": "csor:heeftKwantificeerbaarAspect",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Geeft op een eenheid de kwantificeerbare aspecten waarvoor deze eenheid toepasbaar is. Inverse van csor:toepasbareEenheid — bevestigd doordat beide richtingen exact hetzelfde aantal koppelingen (383) tellen in de echte data."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft kwantificeerbaar aspect"
+      },
+      "rdfs:range": {
+        "@id": "csor:KwantificeerbaarAspect"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een eenheid aan een kwantificeerbaar aspect waarvoor ze toepasbaar is. Inverse van csor:toepasbareEenheid; elke eenheid is voor minstens één aspect toepasbaar."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "15 van de 360 eenheden zijn voor geen enkel aspect toepasbaar."
+      }
+    },
+    {
+      "@id": "csor:ParameterAfleidingVeelterm",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een afleiding van een doelparameter als optelling van meerdere termen (zie csor:VeeltermParameterTerm) — een veelterm."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ParameterAfleidingVeelterm"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b35"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b36"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een rekenregel die de waarde van één doelparameter bepaalt als de som van de waarden van bronparameters, elk vermenigvuldigd met een factor. Elke bijdrage is een csor:VeeltermParameterTerm. Verschilt van een verhouding-afleiding (quotiënt van teller en noemer) en van een parameteraspect-omzetting (zelfde parameter, ander aspect)."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "AFL_29 DDT, totaal: P_290 = 1 x 24DDT + 1 x 44DDT; AFL_34 EFSA-PFAS: P_2268 = som van 4 PFAS."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "De afleiding geldt op parameterniveau: ze legt niet vast in welk aspect of welke eenheid de termen opgeteld worden. Ze is geen concept in een codelijst."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b35",
+      "@type": "owl:Restriction",
+      "owl:minCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftTerm"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b36",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftDoelParameter"
+      }
+    },
+    {
+      "@id": "csor:heeftTeller",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De term die de teller vormt in een parameterafleiding als verhouding."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "teller"
+      },
+      "rdfs:range": {
+        "@id": "csor:ParameterTerm"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een verhouding-afleiding aan de operand in de teller. Precies één."
+      }
+    },
+    {
+      "@id": "csor:iupacNaam",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Gestandaardiseerde, unieke naam voor een chemische stof, opgesteld volgens de nomenclatuur van de International Union of Pure and Applied Chemistry (IUPAC)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "IUPAC-naam"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De systematische naam van de chemische stof die een variabele is, volgens de nomenclatuurregels van de IUPAC (International Union of Pure and Applied Chemistry), in het Engels. Verschilt van skos:prefLabel, de Nederlandse gebruiksnaam."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_403 pp'-DDT: 1-chloro-4-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]benzene."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b72",
+      "@type": "owl:AllDisjointClasses",
+      "owl:members": {
+        "@list": [
+          {
+            "@id": "csor:Stof"
+          },
+          {
+            "@id": "csor:Stofgroep"
+          },
+          {
+            "@id": "csor:Organisme"
+          },
+          {
+            "@id": "csor:Materiaal"
+          },
+          {
+            "@id": "csor:Fenomeen"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "csor:Materiaal",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Materiaal"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:Variabele"
+        },
+        {
+          "@id": "iadopt:Entity"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een variabele die fysisch omschreven materiaal is: een bestanddeel van de drager dat niet door zijn chemische samenstelling maar door zijn vorm of toestand afgebakend wordt (zwevende deeltjes in lucht, zwevende stof in water, minerale korrels in de bodem, microplastics, zwarte koolstof). Een grootte- of andere afbakening is geen deel van het materiaal maar een beperking (csor:FractieOfVorm). In I-ADOPT een ObjectOfInterest."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "zwevende deeltjes met beperking PM10 (V_1901); minerale korrels met beperking korreldiameter 2-63 µm (V_488); zwevende stof (V_316); water als medium (V_2247, voorstel) bij temperatuur en geleidbaarheid van water, niet de stof H2O (zuiver water, V_2244); vaste deel van de aarde (V_2245, voorstel) bij temperatuur van de bodem en geleidbaarheid van de bodem, regen (V_2248, voorstel) bij geleidbaarheid van regen, lucht (V_2246, voorstel) bij temperatuur van de lucht: het medium als variabele wanneer de eigenschap van het medium zelf gemeten wordt (beslist 2026-12-14); droge stof (V_2115) bij gehalte droge stof in de bodem. Hetzelfde woord als referentiebasis ('per droge stof') is geen variabele maar een soort waardebepaling op de drager"
+      }
+    },
+    {
+      "@id": "csor:Organisme",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Organisme"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "csor:Variabele"
+        },
+        {
+          "@id": "iadopt:Entity"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een variabele die een organisme of omschreven groep van organismen is die zelf bestudeerd wordt (geteld, aangetoond) als bestanddeel van de drager. Niet: een testorganisme in een ecotoxicologische toets. In I-ADOPT een ObjectOfInterest."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_261 Escherichia Coli; Clostridium Perfringens; Dinophysis acuminata."
+      }
+    },
+    {
+      "@id": "csor:Variabele",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een variabele beschrijft waarover een observatie of uitspraak gebeurt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Variabele"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b49"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b50"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b51"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b52"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b53"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Het ding waarvan een eigenschap geobserveerd wordt: een bestanddeel van de drager, namelijk een chemische stof, een omschreven groep van chemische stoffen, een organisme of omschreven groep van organismen, fysisch omschreven materiaal (zwevende deeltjes, minerale korrels, microplastics), of een natuurlijk fenomeen (wind, neerslag). De variabele benoemt enkel wát geobserveerd wordt: niet waarin (drager), niet welk deel, welke fractie of vorm (beperking: soort waardebepaling) en niet welke grootheid (aspect). In I-ADOPT het ObjectOfInterest (iadopt:hasObjectOfInterest)."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_403 pp'-Dichloordifenyltrichloorethaan (stof, CAS 50-29-3); V_1256 Norfloxacine (stof); V_1436 Totaal perfluorhexaansulfonzuur (lineair+vertakt) (stofgroep, zonder CAS); V_261 Escherichia Coli (organisme, geteld per volume water)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "De grootheid hoort in het aspect, niet in de variabele. Niet op zijn plaats: (1) eigenschappen als variabele (Temperatuur, pH, Debiet, Volume, Geleidbaarheid): de eigenschap staat dan tweemaal in het parameteraspect; de variabele is het ding waarvan het de eigenschap is (water bij temperatuur van water, beslist 2026-12-14); een eigenschap van een fenomeen in het label (Windrichting, Windsnelheid) hoort ook in het aspect: de variabele is dan het fenomeen (wind); (2) meetcondities, methoden of statistieken in het label (Geleidbaarheid (20°C), Microplastics (FTIR), Zwarte koolstof - 370 nm, Maximale Temperatuur); (3) toetsen (CALUX, Microtox: een procedure) en testorganismen (Daphnia magna, Danio rerio: de context van een ecotoxicologische toets, niet het onderwerp); (4) rekenregels (= PFOStotaal - PFOS) en verhoudingen of rendementen (BZV/N-verhouding, Rendement CZV tov influentbelasting): afleidingen; (5) verzamelnamen (PCB individueel, PFAS individueel). Grensgevallen: methodegedefinieerde grootheden (BZV, CZV, Kjeldahlstikstof, Droge stof, Vochtgehalte) en operationeel afgebakende fracties (Zwevende stoffen, PM10, korrelgrootte). Of iets variabele of drager is, hangt af van zijn rol in de observatie; binnen één parameter zijn variabele en drager verschillend. Een stof wordt geïdentificeerd met csor:cas, csor:inchikey of een PubChem-compound; een organisme heeft nu geen taxonverwijzing. Let op de naam: de CSOR-variabele is het I-ADOPT-ObjectOfInterest, terwijl een iadopt:Variable overeenkomt met een csor:ParameterAspect."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b49",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:cas"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b50",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:inchikey"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b51",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:iupacNaam"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b52",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:eea"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b53",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "pubchemrdf:compound"
+      }
+    },
+    {
+      "@id": "csor:factor",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Multiplicatieve constante die de grootte of schaal van een term bepaalt binnen een veelterm-afleiding."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Factor"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Het getal waarmee de waarde van de bronparameter van een term vermenigvuldigd wordt voor ze opgeteld wordt."
+      }
+    },
+    {
+      "@id": "csor:heeftBeperkingOpVariabele",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "csor:Parameter"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "heeft beperking op variabele"
+      },
+      "rdfs:range": {
+        "@id": "csor:FractieOfVorm"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "csor:heeftSoortWaardebepaling"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan een beperking die de variabele afbakent: opgelost fosfor, zwevende deeltjes kleiner dan 10 µm (PM10), minerale korrels van 2 tot 63 µm. In I-ADOPT: iadopt:hasConstraint met iadopt:constrains naar het ObjectOfInterest."
+      }
+    },
+    {
+      "@id": "csor:heeftAspect",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Het aspect dat gekoppeld is aan dit parameteraspect."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Heeft aspect"
+      },
+      "rdfs:range": {
+        "@id": "_:na7dca635c7b74be0b35bbcb323584f28b5"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "iadopt:hasProperty"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameteraspect aan zijn grootheid: precies één kwantificeerbaar of kwalificeerbaar aspect. De dimensie van de grootheid moet passen bij de variabele van de parameter. Sub-property van iadopt:hasProperty (zie I-ADOPT-ALIGNERING)."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b5",
+      "owl:unionOf": {
+        "@list": [
+          {
+            "@id": "csor:KwantificeerbaarAspect"
+          },
+          {
+            "@id": "csor:KwalificeerbaarAspect"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b78",
+      "@type": "owl:AllDisjointClasses",
+      "owl:members": {
+        "@list": [
+          {
+            "@id": "csor:FractieOfVorm"
+          },
+          {
+            "@id": "csor:Statistiek"
+          },
+          {
+            "@id": "csor:Referentievoorwaarde"
+          }
+        ]
+      }
+    },
+    {
+      "@id": "csor:VeeltermParameterTerm",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een term binnen een veelterm-afleiding van een parameter (zie csor:heeftTerm) — niet elke term is verplicht om de optelling te mogen maken (zie csor:verplicht). Blanke-knoop-klasse."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "VeeltermParameterTerm"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Eén bijdrage aan een veelterm-afleiding: precies één bronparameter, een vermenigvuldigingsfactor, en de aanduiding of een waarde voor die bronparameter aanwezig moet zijn om de som te mogen berekenen. Verschilt van een csor:ParameterTerm (operand van een verhouding) door die aanduiding: in een som mag een term ontbreken, in een verhouding niet."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "In AFL_11 (som van 43 PFAS) zijn 6 van de 43 termen verplicht, waaronder PFHxS totaal; in de andere afleidingen van het voorbeeldnetwerk is geen enkele term verplicht."
+      }
+    },
+    {
+      "@id": "csor:OrganisatieSpecifiekeReferentie",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een referentie naar een concept die specifiek is voor een bepaalde organisatie (bv. een legacy-identifier). Modelleert de referentie zelf als een apart object; de eigenlijke gegevens (waarde, auteur, type) worden uitgedrukt met externe properties (prov:, dc:, dcterms:), zie CLASS RESTRICTIONS."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "OrganisatieSpecifiekeReferentie"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b18"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b19"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b20"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b21"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b22"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b23"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b24"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De code waarmee één organisatie een CSOR-parameter in haar eigen informatiesysteem aanduidt: een waarde (prov:value) van een bepaald soort (dc:subject: ID, SYMBOOL of OMSCHRIJVING), toegekend door die organisatie (dcterms:creator), voor precies één parameter (dcterms:references). Verschilt van alle andere klassen doordat ze niets zegt over de observatie zelf: ze vertaalt enkel tussen een externe code en een bestaande parameter."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "OSR_14: VMM-legacy-ID 1388 voor P_14 (OVO000092); OSR_3220: DOV-symbool 'Ala' voor P_1161 (OVO027735)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "In het register verwijzen alle 8461 instanties naar een csor:Parameter; er zijn geen referenties naar variabelen, aspecten of parameteraspecten."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b18",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "prov:value"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b19",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "dc:type"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b20",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "dc:subject"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b21",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "dc:creator"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b22",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "dcterms:creator"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b23",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "dcterms:references"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b24",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "skos:prefLabel"
+      }
+    },
+    {
+      "@id": "pubchemrdf:compound",
+      "@type": "owl:ObjectProperty"
+    },
+    {
+      "@id": "csor:inchikey",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De InChIKey: een gehashte, vaste-lengte (25 tekens) afgeleide van de volledige InChI-structuurcode (International Chemical Identifier), bedoeld om snel en ondubbelzinnig naar een chemische stof te kunnen zoeken in databanken. Niet te verwarren met de volledige InChI-string zelf (csor definieert daar momenteel geen apart veld voor)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "InChIKey"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De InChIKey van de chemische stof die een variabele is: een uit de structuur berekende sleutel van 27 tekens in drie blokken (14 letters, 10 letters, 1 letter), gescheiden door koppeltekens. Enkel voor een variabele die één stof met een bekende structuur is."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "V_403 pp'-DDT: YVGGHNCTFXOJCH-UHFFFAOYSA-N."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Alle 1234 waarden in het register hebben het juiste formaat."
+      }
+    },
+    {
+      "@id": "csor:conversiefactor",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Factor waarmee gerekend kan worden om van een bron- naar een doel-eenheid of -parameteraspect te gaan. Wordt gebruikt op csor:Eenheid (eenheidsconversie) en csor:ParameterAspectOmzetting (parameteraspect-omzetting)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Conversiefactor"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Op een eenheid: het getal waarmee een waarde in die eenheid vermenigvuldigd wordt om ze in de referentie-eenheid van de dimensie uit te drukken. Op een parameteraspect-omzetting: het getal waarmee een waarde van het bron-parameteraspect in de broneenheid vermenigvuldigd wordt om de waarde van het doel-parameteraspect in de doeleenheid te krijgen. Twee verschillende betekenissen onder één property."
+      }
+    },
+    {
+      "@id": "csor:ParameterAspect",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een parameteraspect geeft de manier aan waarop de waarde van een parameter is uitgedrukt. Elk parameteraspect koppelt een parameter aan een kwantificeerbaar of kwalificeerbaar aspect."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "ParameterAspect"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b40"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b41"
+        },
+        {
+          "@id": "iadopt:Variable"
+        },
+        {
+          "@id": "sosa:ObservableProperty"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een observeerbare eigenschap: precies één grootheid (kwantificeerbaar of kwalificeerbaar aspect) van precies één parameter, bv. 'P t (totaal in water): massaconcentratie fosfor'. Elke combinatie komt hoogstens één keer voor. Het parameteraspect is wat een observatie observeert (sosa:observedProperty) en het enige CSOR-niveau dat aan de definitie van iadopt:Variable voldoet. Resultaten van hetzelfde parameteraspect zijn onderling vergelijkbaar, eventueel na omrekening tussen toepasbare eenheden. In SOSA de geobserveerde eigenschap: de sosa:ObservableProperty waarnaar sosa:observedProperty van een observatie verwijst (beslist 2026-12-14). Wat bij de procedure hoort (sosa:usedProcedure), zit er enkel in als afkooksel, via de soort waardebepaling."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "PAS_6259 = P_580 x KWA_2 vracht per tijd; PAS_3145 = P_1804 Norfloxacine in water x KWA_1 massaconcentratie; PAS_1838 'Q (standaard in water): debiet' als sosa:observedProperty in de SSN/SOSA-voorbeelden (afvalwater_debieten)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Werkwijze bij het indelen (2026-12-14): vertrek van het parameteraspect, wat er als geheel gemeten wordt, en ontleed het in variabele (ding of fenomeen), drager (medium), soort waardebepaling (afkooksel van de procedure: fractie, vorm, statistiek) en aspect (grootheid). Van daaruit is duidelijk welk onderdeel een element is, en of een label meer dan één onderdeel samenvoegt (Vetgehalte = vet + massaverhouding: opsplitsen). Eenheid, analysemethode, staalnametoestel en project horen niet in het parameteraspect: de eenheid staat op het resultaat (qudt:hasUnit), methode en toestel op de observatie (sosa:usedProcedure, sosa:madeBySensor), het project in de provenance. Een statistiek wel, als soort waardebepaling van de parameter (csor:Statistiek, sinds 0.6). Het aspect moet passen bij de variabele. Niet op zijn plaats: een grootheid met een andere dimensie dan de eigenschap in de variabele, bv. 'T (standaard in water): massaconcentratie' (PAS_7189), 'Vol (standaard in water): massa' (PAS_1890, een staalhoeveelheid in gram), 'FColi (standaard in water): turbiditeit' (PAS_560). Het label is af te leiden uit de koppelingen. Onmogelijk (2026-12-14): een parameteraspect met twee grootheden, de ene als variabele en de andere als aspect, zoals PAS_7181 'pH (standaard in water): massaconcentratie' of PAS_7189 'T (standaard in water): massaconcentratie'. Een grootheid heeft geen massaconcentratie; na herschikken kan zo'n element niet bestaan (s06: verwijderen)."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b40",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftAspect"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b41",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftParameter"
+      }
+    },
+    {
+      "@id": "csor:heeftParameter",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De parameter die gekoppeld is aan dit parameteraspect."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Heeft parameter"
+      },
+      "rdfs:range": {
+        "@id": "csor:Parameter"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameteraspect aan de parameter (ding, medium, fractie of vorm) waarvan het één grootheid beschrijft. Precies één per parameteraspect."
+      }
+    },
+    {
+      "@id": "csor:saroadCode",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Saroad-code gekoppeld aan de parameter."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Saroad-code"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De code van een parameter in SAROAD (Storage and Retrieval of Aerometric Data), het codestelsel voor luchtkwaliteitsgegevens: vijf cijfers. Enkel voor parameters met een luchtgerelateerde drager."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Alle 793 waarden in het register hebben vijf cijfers en staan op parameters met drager lucht, bulk depositie, TSP, regen, PM10, PM2.5 of wet-only depositie. De code staat op de parameter en niet op de variabele, omdat ze per drager verschilt."
+      }
+    },
+    {
+      "@id": "csor:Eenheid",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Een maat waarin een natuurkundige dimensie of een kwantificeerbaar aspect numeriek kan worden uitgedrukt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Eenheid"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "skos:Concept"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b8"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b9"
+        },
+        {
+          "@id": "_:na7dca635c7b74be0b35bbcb323584f28b10"
+        }
+      ],
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een meeteenheid: de maat waarin de waarde van een grootheid numeriek uitgedrukt wordt, binnen precies één natuurkundige dimensie, met een conversiefactor ten opzichte van de referentie-eenheid van die dimensie. Welke eenheden voor een bepaald kwantificeerbaar aspect gebruikt mogen worden, legt het aspect vast (csor:toepasbareEenheid), niet de eenheid."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "E_10 gram per dag (referentie-eenheid van ND_2, factor 1); E_11 kilogram per dag (factor 1000 t.o.v. E_10); E_1 milligram per liter (referentie van ND_1); E_2 nanogram per liter (factor 0,000001)."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "In een observatie staat de eenheid op het resultaat (qudt:hasUnit), niet in de geobserveerde eigenschap; ook I-ADOPT sluit eenheden uit de variabele uit. Een eenheid die een element, een matrixbasis of referentiecondities noemt (kilogram stikstof per dag, mg/kg droge stof, mg/Nm³), herhaalt informatie van het aspect; CSOR koppelt zo'n eenheid met skos:broader aan haar basiseenheid (189 eenheden, bv. 'kilogram stikstof per dag' onder 'kilogram per dag')."
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b8",
+      "@type": "owl:Restriction",
+      "owl:cardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftNatuurkundigeDimensie"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b9",
+      "@type": "owl:Restriction",
+      "owl:minCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:heeftKwantificeerbaarAspect"
+      }
+    },
+    {
+      "@id": "_:na7dca635c7b74be0b35bbcb323584f28b10",
+      "@type": "owl:Restriction",
+      "owl:maxCardinality": 1,
+      "owl:onProperty": {
+        "@id": "csor:conversiefactor"
+      }
+    },
+    {
+      "@id": "csor:kwantificeerbaarAspectType",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Mogelijke waarden, bijvoorbeeld INDIVIDUELE_OBSERVATIE of VRACHT."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Kwantificeerbaar aspect type"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een indeling van kwantificeerbare aspecten in twee waarden: VRACHT voor grootheden die een getransporteerde of geloosde hoeveelheid uitdrukken, en INDIVIDUELE_OBSERVATIE voor alle andere."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "VRACHT staat op 22 aspecten: vracht, vracht per tijd, vracht van een referentiestof (stikstof, fosfor, ...), molvracht, debiet (vracht), inwonersequivalent en massa per geproduceerde massa. INDIVIDUELE_OBSERVATIE op de andere 117."
+      }
+    },
+    {
+      "@id": "csor:Testorganisme",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Testorganisme"
+      },
+      "rdfs:subClassOf": {
+        "@id": "iadopt:Entity"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Een organisme dat in een ecotoxicologische of bioanalytische toets als meetinstrument dient: het wordt blootgesteld aan het staal, en zijn reactie (lichtuitstraling, groei, mobiliteit, sterfte) geeft de giftigheid van het staal. Geen csor:Variabele: niet het testorganisme wordt bekeken, maar het staal. In I-ADOPT een iadopt:ContextObject."
+      },
+      "skos:example": {
+        "@language": "nl",
+        "@value": "Aliivibrio fischeri (vroeger Vibrio fischeri) in de luminescentieremmingstoets ISO 11348; Daphnia magna; Danio rerio."
+      }
+    },
+    {
+      "@id": "csor:eionetDD",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "EionetDD-code gekoppeld aan de parameter. Gedeclareerd maar nul instanties in de huidige data — zie ontwerpprincipe hierboven."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "eionetDD-code"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "De code van een parameter in de Eionet Data Dictionary van het Europees Milieuagentschap."
+      },
+      "skos:scopeNote": {
+        "@language": "nl",
+        "@value": "Nul instanties in het register."
+      }
+    },
+    {
+      "@id": "csor:omkeerbaar",
+      "@type": [
+        "owl:DatatypeProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "Geeft aan of een omzetting tussen parameteraspecten in beide richtingen mag gebeuren."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Omkeerbaar"
+      },
+      "rdfs:range": {
+        "@id": "xsd:boolean"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Waar als de omzetting ook in de omgekeerde richting toegepast mag worden, met de inverse van de conversiefactor."
+      }
+    },
+    {
+      "@id": "dcterms:modified",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "dc:subject",
+      "@type": "owl:DatatypeProperty"
+    },
+    {
+      "@id": "csor:heeftDrager",
+      "@type": [
+        "owl:ObjectProperty",
+        "rdf:Property"
+      ],
+      "rdfs:comment": {
+        "@language": "nl",
+        "@value": "De drager of context waarin de observatie gebeurt."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "csor:"
+      },
+      "rdfs:label": {
+        "@language": "nl",
+        "@value": "Drager"
+      },
+      "rdfs:range": {
+        "@id": "csor:Drager"
+      },
+      "skos:definition": {
+        "@language": "nl",
+        "@value": "Koppelt een parameter aan het medium waarin de variabele zich bevindt (water, lucht, vaste deel van de aarde, biota). Precies één per parameter. Komt in I-ADOPT overeen met iadopt:hasMatrix. Is de geobserveerde eigenschap een eigenschap van het medium zelf, dan is de variabele hetzelfde ding (temperatuur van water: variabele water, drager water) en is de drager redundant."
+      }
+    }
+  ]
+}

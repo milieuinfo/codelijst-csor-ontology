@@ -1,0 +1,3628 @@
+
+<!doctype html>
+<html lang="nl" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ontologie voor de codelijsten van het Vlaamse CSO-register">
+      
+      
+      
+        <link rel="canonical" href="https://milieuinfo.github.io/codelijst-csor-ontology/changelog/">
+      
+      
+        <link rel="prev" href="../iadopt/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Wijzigingen - CSOR-ontologie</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#changelog-csorttl-en-csor-criteriattl" class="md-skip">
+          Ga naar inhoud
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="CSOR-ontologie" class="md-header__button md-logo" aria-label="CSOR-ontologie" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CSOR-ontologie
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Wijzigingen
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Donker thema"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Donker thema" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="teal"  aria-label="Licht thema"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Licht thema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Zoeken" placeholder="Zoeken" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Zoeken">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Leegmaken" aria-label="Leegmaken" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Zoeken initialiseren
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/milieuinfo/codelijst-csor-ontology" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/codelijst-csor-ontology
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigatie" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="CSOR-ontologie" class="md-nav__button md-logo" aria-label="CSOR-ontologie" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CSOR-ontologie
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/milieuinfo/codelijst-csor-ontology" title="Ga naar repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    milieuinfo/codelijst-csor-ontology
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Het model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../klassen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Klassen
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Klassen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Codelijstklassen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Codelijstklassen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Drager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Drager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Eenheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eenheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/KwalificeerbaarAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KwalificeerbaarAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/KwantificeerbaarAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KwantificeerbaarAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/NatuurkundigeDimensie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NatuurkundigeDimensie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Parameter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Parameter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/ParameterAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParameterAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Resultaattype/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resultaattype
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/SoortWaardebepaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SoortWaardebepaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Variabele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Variabele
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deelklassen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deelklassen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Fenomeen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fenomeen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/FractieOfVorm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FractieOfVorm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Materiaal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Materiaal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Organisme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Organisme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Referentievoorwaarde/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Referentievoorwaarde
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Statistiek/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistiek
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Stof/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stof
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Stofgroep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stofgroep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Afleidingen en hulpklassen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Afleidingen en hulpklassen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/OrganisatieSpecifiekeReferentie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OrganisatieSpecifiekeReferentie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/ParameterAfleidingRWZIRendement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParameterAfleidingRWZIRendement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/ParameterAfleidingVeelterm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParameterAfleidingVeelterm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/ParameterAfleidingVerhouding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParameterAfleidingVerhouding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/ParameterAspectOmzetting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParameterAspectOmzetting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/ParameterTerm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ParameterTerm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/VeeltermParameterTerm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VeeltermParameterTerm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overige klassen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overige klassen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../klassen/Testorganisme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testorganisme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../eigenschappen/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eigenschappen
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Eigenschappen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Objecteigenschappen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Objecteigenschappen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/classificatielijst/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    classificatielijst
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/grensEenheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grensEenheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/grensGrootheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    grensGrootheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftAfleiding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftAfleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftBeperkingOpDrager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftBeperkingOpDrager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftBeperkingOpVariabele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftBeperkingOpVariabele
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftBronEenheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftBronEenheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftBronParameter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftBronParameter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftBronParameterAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftBronParameterAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftContextObject/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftContextObject
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftDoelEenheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftDoelEenheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftDoelParameter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftDoelParameter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftDoelParameterAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftDoelParameterAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftDrager/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftDrager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftKwantificeerbaarAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftKwantificeerbaarAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftNatuurkundigeDimensie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftNatuurkundigeDimensie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftNoemer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftNoemer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftParameter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftParameter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftParameterAspect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftParameterAspect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftResultaattype/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftResultaattype
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftSoortWaardebepaling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftSoortWaardebepaling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftTeller/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftTeller
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftTerm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftTerm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/heeftVariabele/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    heeftVariabele
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/referentieEenheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    referentieEenheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/toepasbareEenheid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    toepasbareEenheid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/uitgedruktIn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    uitgedruktIn
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Datatype-eigenschappen
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Datatype-eigenschappen
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/bovengrens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    bovengrens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/cas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    cas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/conversiefactor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    conversiefactor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/eea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eea
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/eionetDD/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eionetDD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/factor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    factor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/geldigTot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    geldigTot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/inchikey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    inchikey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/iupacNaam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    iupacNaam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/kwantificeerbaarAspectType/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kwantificeerbaarAspectType
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/omkeerbaar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    omkeerbaar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/ondergrens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ondergrens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/saroadCode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    saroadCode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/symbool/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    symbool
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/verkorteNotatie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    verkorteNotatie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eigenschappen/verplicht/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    verplicht
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../diagram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Klassendiagram
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../iadopt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    I-ADOPT en SOSA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wijzigingen
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wijzigingen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#07-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#09-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9 — 2026-12-15
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#08-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#06-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#05-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#04-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voorstellen-aan-het-register-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voorstellen aan het register — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#03-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#02-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Inhoudsopgave">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Inhoudsopgave
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#07-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#09-2026-12-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.9 — 2026-12-15
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#08-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.8 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#06-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#05-2026-12-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5 — 2026-12-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#04-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.4 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#voorstellen-aan-het-register-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Voorstellen aan het register — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#03-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.3 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#02-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.2 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#01-2026-12-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.1 — 2026-12-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="changelog-csorttl-en-csor-criteriattl">Changelog — csor.ttl en csor-criteria.ttl<a class="headerlink" href="#changelog-csorttl-en-csor-criteriattl" title="Permanent link">&para;</a></h1>
+<p>Elke wijziging aan een definitie of criterium komt hier, met datum en reden. De volgende run
+van de pipeline toont in <code>output/verschil.csv</code> welke elementen daardoor verschuiven.</p>
+<h2 id="07-2026-12-14">0.7 — 2026-12-14<a class="headerlink" href="#07-2026-12-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>csor.ttl</code>: het parameteraspect is de geobserveerde eigenschap uit SOSA
+  (<code>rdfs:subClassOf sosa:ObservableProperty</code>, prefix sosa toegevoegd); wat bij de procedure hoort,
+  zit er enkel in als afkooksel via de soort waardebepaling (beslist 2026-12-14).</li>
+<li><code>csor.ttl</code>: een referentiebasis (droge stof, nat gewicht) is een soort waardebepaling op de
+  drager, het afkooksel van de voorbehandeling (beslist 2026-12-14). Opgenomen in de definitie van
+  <code>csor:FractieOfVorm</code>, het voorbeeld van <code>csor:SoortWaardebepaling</code> en de scopeNote van
+  <code>csor:KwantificeerbaarAspect</code>. Dit draait de eerdere verhuizing van de basis naar de aspecten
+  terug (zie documents/REVIEW.md §2).</li>
+<li>
+<p><code>csor-criteria.ttl</code>: nieuw hard criterium aspect-referentiebasis: 17 aspecten met 'droge stof' of
+  'nat gewicht' in het label → Opsplitsen (KWA_109–120, 126, 134, 135, 145, 147). Gevolg na s06:
+  1907 parameteraspecten herschikken (was 546).</p>
+</li>
+<li>
+<p><code>csor.ttl</code>: voorbeeld bij <code>csor:Materiaal</code>: V_2115 Droge stof (beslist 2026-12-14), met de
+  twee rollen van 'droge stof' (variabele tegenover referentiebasis). <code>beslissingen.csv</code> en
+  <code>ijkset.csv</code>: V_2115 → Materiaal.</p>
+</li>
+<li>
+<p><code>csor.ttl</code>: water als variabele is de stof H2O (voorbeeld bij <code>csor:Stof</code>); de drager water is
+  het medium, niet de stof (scopeNote <code>csor:Drager</code>). <code>beslissingen.csv</code> en <code>ijkset.csv</code>: V_2216
+  Vochtgehalte → Opsplitsen (water + massaverhouding).</p>
+</li>
+<li>
+<p><code>csor.ttl</code>: eigenschap van het medium (beslist 2026-12-14): bij temperatuur van water is water
+  de variabele en de drager; de drager is redundant maar blijft (temperatuur van water in het vaste
+  deel van de aarde). De uitspraken dat de drager dan het ObjectOfInterest is, zijn vervangen
+  (Variabele, Drager, heeftDrager, Fenomeen, kopcommentaar; scopeNote srt:Opsplitsen).
+  <code>beslissingen.csv</code>: V_785 Temperatuur → KwantificeerbaarAspect.</p>
+</li>
+<li>
+<p>Herstel: de herschrijving van <code>csor:SoortWaardebepaling</code> in 0.6 was door een te ruim zoekpatroon
+  in het blok van <code>csor:Variabele</code> beland (definitie, scopeNote en voorbeelden van Variabele
+  overschreven, die van SoortWaardebepaling ongewijzigd). Variabele hersteld uit git HEAD, de
+  nieuwe tekst naar SoortWaardebepaling verplaatst; drie leestekenfouten ('.;') hersteld.</p>
+</li>
+<li>
+<p>pH (beslist 2026-12-14): voorstel KWA_149 'pH' (dimensie en eenheid 'Geen'), correctie V_1750
+  'Zuurtegraad' → 'Waterstofion'; voorbeeld bij <code>csor:Stof</code>. <code>beslissingen.csv</code>: V_1750 Stof,
+  V_786 aspect, V_310 en V_705 opsplitsen. Omhangen en samenvoegen van parameters nog open.</p>
+</li>
+<li>
+<p>Twee grootheden in één parameteraspect zijn onmogelijk (beslist 2026-12-14, aanleiding PAS_7181
+  'pH (standaard in water): massaconcentratie'): scopeNote <code>csor:ParameterAspect</code>, regel in
+  <code>s06_doorrekenen.py</code> (variabele is zelf een grootheid + ander aspect → verwijderen). 7 treffers.</p>
+</li>
+<li>
+<p>De oorzaak wegnemen, niet alleen de gevolgen (2026-12-14): <code>voorstellen/correcties.ru</code> hangt de
+  pH-parameters om naar V_1750 waterstofion met aspect KWA_149, en P_1200 Temperatuur in water naar
+  de stof water (V_2244, nieuw voorstel in <code>voorstellen/variabele.ttl</code>). <code>beslissingen.csv</code> kreeg
+  een optionele kolom <code>doelconcept</code> (V_785 → KWA_13, V_786 → KWA_149) en zes PAS als Verwijderen.
+  s06 overschrijft een element met een eigen beslissing (verwijderen, misplaatst) niet meer.</p>
+</li>
+<li>
+<p>P_3910 'Zuurtegraad in water' samengevoegd in P_1204 'pH in water' (beslist 2026-12-14): verouderd
+  met dcterms:isReplacedBy, net als PAS_5330 (→ PAS_2117), volgens de gewoonte van het register.</p>
+</li>
+<li>
+<p>Temperatuur van bodem en lucht (beslist 2026-12-14): voorstellen V_2245 'Vaste deel van de aarde'
+  en V_2246 'Lucht' (Materiaal); P_1201 en P_3069 hangen erheen. V_785 heeft geen gebruik meer.</p>
+</li>
+<li>
+<p>Twee variabelen water (beslist 2026-12-14): zuiver water V_2244 (Stof, H2O) en water als medium
+  V_2247 (Materiaal), plus regen V_2248; het medium is de variabele bij eigenschappen van het medium.
+  P_1200 gaat naar V_2247; de geleidbaarheidsparameters (V_860) naar het medium. Drager-scopeNote,
+  Stof- en Materiaalvoorbeelden aangepast.</p>
+</li>
+</ul>
+<h2 id="09-2026-12-15">0.9 — 2026-12-15<a class="headerlink" href="#09-2026-12-15" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>csor.ttl</code>: depositie (keuze b, gebruiker). Wet-only depositie (DR_13) en bulk depositie (DR_10)
+  zijn geen dragers: de collector is de procedure, het opgevangen deel het afkooksel. Nieuw (voorstel):
+  drager DR_15 atmosferische depositie, soorten waardebepaling SWB_93 nat en SWB_94 nat + droog
+  (FractieOfVorm). Drager-scopeNote en FractieOfVorm-voorbeeld aangepast; de onbesliste zin
+  'materiaal (DR_14) is geen afgebakend medium' is vervangen door 'open'.</li>
+<li><code>voorstellen/correcties.ru</code>: de 177 parameters met DR_13 of DR_10 krijgen DR_15 en SWB_93 of SWB_94
+  (SWB_1 standaard vervangen, een andere soort waardebepaling blijft ernaast); de labels van hun
+  parameteraspecten volgen ('(nat in atmosferische depositie)'). Parameterlabels nog niet aangepast.</li>
+<li>Regen (keuze b, gebruiker): regen (DR_11) is natte atmosferische depositie; de soort neerslag is
+  een kenmerk van het staal (zoals oppervlaktewater bij water), geen drager en geen hiërarchie
+  (broader/narrower afgewezen). <code>csor.ttl</code>: zin in de scopeNote van <code>csor:Drager</code>. Correcties: 21
+  parameters in regen vallen samen met een parameter in wet-only depositie en worden verouderd
+  (<code>dcterms:isReplacedBy</code>); 22 dubbele parameteraspecten idem; 24 andere parameteraspecten verhuizen
+  naar de wet-only-parameter; alle 67 regenparameters krijgen DR_15 + SWB_93.</li>
+<li>s04: nieuwe ijkstatus 'verouderd' als zonder modellen geen enkel oordeel met de huidige prompt in
+  de cache staat (de definities zijn gewijzigd). Vroeger gaf dat 'gezakt' en ging alle modeluitvoer
+  naar review. s05 gebruikt dan de consensus van de vorige modelrun, gemarkeerd als verouderd.</li>
+<li>Gevolg na s06 (zonder modellen): whitelist 10614 → 11098, herschikken 2453 → 2371, review 2084 →</li>
+<li>De wijziging aan <code>csor.ttl</code> verandert alle prompts: de volgende modelrun beoordeelt alle 904
+  elementen opnieuw (~3,5 u).</li>
+</ul>
+<h2 id="08-2026-12-14">0.8 — 2026-12-14<a class="headerlink" href="#08-2026-12-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>2026-12-15: V_49 'Koolwaterstoffen, totaal' blijft voorlopig een variabele (Stofgroep, gebruiker). De
+  opsplitsing (V_2249 Koolwaterstoffen + SWB_3 totaal) is teruggedraaid; zie OPEN_VRAGEN.md.</li>
+<li><code>voorstellen/correcties.ru</code>: PAS_4463 (P_2706, wet-only depositie): aspect KWA_15 'geen' → KWA_149 pH,
+  label '…: pH' (gebruiker).</li>
+<li><code>beslissingen.csv</code>: nieuwe uitkomst Review (bewust open; wint van criteria en modellen, status
+  review). DR_14 'materiaal' → Review (gebruiker), in plaats van het modeloordeel Verwijderen.
+  Gevolg na s06: herschikken 3153 → 2453, review 1383 → 2084. Zie OPEN_VRAGEN.md bij <code>csor:Drager</code>.</li>
+<li>Pipeline: kolom <code>correctie</code> in <code>status.csv</code>, <code>misplaatst.csv</code>, <code>review.csv</code>, <code>verwijderen.csv</code>
+  en de whitelists. Ze noemt het blok uit <code>voorstellen/correcties.ru</code> dat het element wijzigde,
+  of <code>via &lt;rol&gt; &lt;notatie&gt;</code> voor een gecorrigeerde koppeling. Aanleiding: P_3179 'pH in regen' stond
+  op de whitelist, terwijl het register nog V_786 als variabele heeft; het klopt pas na de
+  pH-correctie (V_786 → V_1750). s07 publiceert daarom de gecorrigeerde graph. Run 2026-12-14:
+  26 elementen op de whitelist met correctie, statussen ongewijzigd.</li>
+<li>Model: Qwen4-35B-A3B (unsloth UD-Q4_K_M, 35 GB; Q6_K past niet in 48 GB) vervangt Qwen3.8 27B in
+  de sorteerrun (<code>config.yml</code>). Proef: 3,9 s/element tegen 12 s voor Qwen3.8.</li>
+<li>SWB_12 'na Zahn Wellens' → FractieOfVorm (beslist 2026-12-14): een toets die tegelijk procedure en
+  afkooksel is, is binnen het CSOR een soort waardebepaling (scopeNote srt:Procedure, voorbeeld
+  bij FractieOfVorm, dat er nog geen had).</li>
+<li>Samengestelde soorten waardebepaling mogen samen blijven (beslist 2026-12-14): SWB_11 → FractieOfVorm;
+  scopeNote srt:Opsplitsen en definitie csor:heeftSoortWaardebepaling.</li>
+<li>SWB_1 'standaard' blijft (beslist 2026-12-14): Parameter krijgt minCardinality 1 op
+  heeftSoortWaardebepaling; 'standaard' staat nooit naast een andere (SoortWaardebepaling,
+  heeftSoortWaardebepaling, srt:GeenBeperking aangepast).</li>
+<li>Nieuwe klasse <code>csor:Referentievoorwaarde</code> (soort waardebepaling: herleid naar 25°C, normaalcondities),
+  disjunct met FractieOfVorm en Statistiek; toegelaten in de codelijst soortwaardebepaling.</li>
+<li><code>csor:heeftSoortWaardebepaling</code>: definitie volgt het afkooksel-principe; meerdere per parameter
+  mag (beslist 2026-12-14). Voorstel SWB_92 'herleid naar 25°C'; correcties op P_1317, P_1318,
+  P_2646 (in plaats van SWB_1) en P_2025 (naast SWB_12), labels PAS_2305, 2306, 4366.</li>
+<li>QUDT nagekeken: quantitykind:ElectrolyticConductivity past bij KWA_14; geen grootheid met een
+  referentietemperatuur.</li>
+</ul>
+<h2 id="06-2026-12-14">0.6 — 2026-12-14<a class="headerlink" href="#06-2026-12-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Werkwijze (beslist 2026-12-14): vertrek van het parameteraspect en ontleed het; van daaruit
+  blijkt welk onderdeel een element is. Vastgelegd in de scopeNote van <code>csor:ParameterAspect</code>
+  (die ook de oude uitsluiting van statistiek corrigeert) en in de systeemprompt. s03 toont de
+  modellen nu bij elk element tot 5 parameteraspecten waarin het voorkomt, ontleed in variabele,
+  drager, soort waardebepaling en aspect.</li>
+<li><code>csor-criteria.ttl</code>: <code>srt:Opsplitsen</code> dekt 'twee of meer' onderdelen; voorbeeld V_1801
+  Deeltjesaantal 10-20 nm (deeltjes + aantal + fractie). <code>beslissingen.csv</code>: de 12
+  deeltjesaantallen → Opsplitsen.</li>
+<li><code>csor.ttl</code>: definitie van <code>csor:SoortWaardebepaling</code> herschreven vanuit het afkooksel-principe
+  (beslist 2026-12-14): een soort waardebepaling is het benoemde afkooksel van een procedure, het
+  deel dat verandert wat de waarde betekent. Twee soorten: <code>csor:FractieOfVorm</code> (beperking) en de
+  nieuwe klasse <code>csor:Statistiek</code> (afkooksel van de aggregatiestap; iadopt:StatisticalModifier).
+  De volledige procedure blijft bij de observatie (sosa:usedProcedure). scopeNote: statistieken
+  staan niet meer bij 'niet op zijn plaats'; voorbehandelingen noemen de procedure, het afkooksel
+  is de fractie. De voorgestelde hernoeming naar 'Beperking' vervalt: de klasse omvat nu meer dan
+  beperkingen.</li>
+<li><code>csor-criteria.ttl</code>: bestemming <code>srt:Statistiek</code> (buiten CSOR) vervangen door <code>csor:Statistiek</code>,
+  toegelaten in de codelijst soort waardebepaling. Criterium swb-statistiek beslist nu dat een
+  statistiek in die codelijst op zijn plaats is (SWB_40 standaard deviatie → whitelist); regex
+  uitgebreid met mediaan, maximaal, minimaal. <code>srt:Procedure</code> kreeg een scopeNote die het
+  afkooksel uitsluit.</li>
+</ul>
+<h2 id="05-2026-12-14">0.5 — 2026-12-14<a class="headerlink" href="#05-2026-12-14" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>csor.ttl</code>: scopeNote bij <code>csor:Stof</code>: een InChI kan meer of minder specifiek zijn. Een InChIKey
+  zonder stereolaag (middenblok UHFFFAOYSA) is één stof met open stereochemie; de stereo-isomeren
+  zijn specifiekere stoffen eronder (skos:broader). Constitutie-isomeren samen blijven een stofgroep.</li>
+<li><code>csor.ttl</code>: V_2 Hexachloorcyclohexaan van voorbeeld bij <code>csor:Stofgroep</code> naar voorbeeld bij
+  <code>csor:Stof</code>; nieuwe scopeNote bij <code>csor:Stofgroep</code> sluit stereo-isomeren van één verbinding uit.
+  Aanleiding: het InChIKey-criterium besliste Stof, het voorbeeld zei Stofgroep. Het criterium
+  klopt (PubChem CID 727).</li>
+<li><code>ijkset.csv</code>: V_2 verwacht Stof (beslist, gecontroleerd).</li>
+<li><code>csor.ttl</code>: rdfs:comment van <code>csor:eea</code> herschreven. De eigenschap bevat twee codesystemen
+  (120 EC-nummers, 41 EEA WISE ObservedProperty-codes, 5 onbekend), zonder prefix en dus
+  dubbelzinnig (V_16: EEA_32-23-5 tegenover CAS_32-23-5). De vorige toelichting ('vaak het
+  EC/EINECS-nummer') was te stellig. Geen invloed op de vragen aan de modellen.</li>
+<li><code>csor-criteria.ttl</code>: scopeNote van <code>srt:Opsplitsen</code> dekt nu een grootheid met een statistiek of
+  begrenzing in het label (V_1946 Maximale Temperatuur = temperatuur + maximaal); voorheen ging
+  Statistiek voor. Een element dat enkel een statistiek is (SWB_40) blijft Statistiek. Voorbeelden
+  bij <code>srt:Statistiek</code> en <code>srt:Opsplitsen</code> aangepast.</li>
+<li><code>beslissingen.csv</code>: V_1946 → Opsplitsen (beslist); V_1947 Minimale Temperatuur naar analogie.</li>
+<li><code>ijkset.csv</code>: V_1946 verwacht Opsplitsen (beslist, gecontroleerd).</li>
+<li>Nieuwe map <code>bronnen/</code> met de EEA WISE-lijst ObservedProperty (1021 codes) en
+  <code>pipeline/haal_eea.py</code> om ze op te halen. Eionet gaf op 2026-12-14 HTTP 503; de lijst is daarom
+  voorlopig overgenomen uit <code>csor-testing/data/source/</code> (ophaaldatum onbekend, zie <code>.meta.json</code>).
+  Opnieuw ophalen met <code>pipeline/haal_eea.py</code> zodra Eionet bereikbaar is.</li>
+</ul>
+<h2 id="04-2026-12-11">0.4 — 2026-12-11<a class="headerlink" href="#04-2026-12-11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>csor-criteria.ttl</code>: nieuwe bestemming <code>srt:Opsplitsen</code> voor elementen die in één label twee
+  onderdelen samenvoegen (Windrichting = wind + richting). Kandidaat in de taalkundige stap.
+  Aanleiding: de modellen waren het oneens over Windrichting en Windsnelheid, omdat geen klasse
+  'samengesteld' uitdrukte.</li>
+<li><code>csor.ttl</code>: scopeNote van <code>csor:Fenomeen</code> verwijst naar <code>srt:Opsplitsen</code>.</li>
+<li>Prompt (<code>pipeline/prompts/taalkundig_systeem.md</code>): regel over grootheden in het label aangepast
+  (enkel grootheid → aspect; ding of fenomeen + grootheid → Opsplitsen).</li>
+</ul>
+<h2 id="voorstellen-aan-het-register-2026-12-11">Voorstellen aan het register — 2026-12-11<a class="headerlink" href="#voorstellen-aan-het-register-2026-12-11" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Nieuwe map <code>voorstellen/</code>: voorgestelde concepten (<code>*.ttl</code>, vorm zoals in het register, met
+  <code>srt:status "voorstel"</code>) en correcties op bestaande elementen (<code>correcties.ru</code>, SPARQL Update).
+  s01 laadt ze na het register, stopt als een voorgestelde URI of notatie al bestaat, en
+  <code>elementen.csv</code> krijgt de kolom <code>herkomst</code> (register/voorstel).</li>
+<li>KWA_148 'snelheid' (dimensie ND_20, eenheid E_214 m/s) voorgesteld; PAS_4424 en PAS_5109
+  (Windsnelheid vectorieel en scalair) van KWA_22 'neerslag' naar KWA_148.</li>
+<li>E_214 m/s geschrapt als toepasbare eenheid van KWA_22 'neerslag' (kwam van windsnelheid).</li>
+</ul>
+<h2 id="03-2026-12-11">0.3 — 2026-12-11<a class="headerlink" href="#03-2026-12-11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>csor.ttl</code>: nieuwe deelklasse <code>csor:Fenomeen</code> van <code>csor:Variabele</code> (wind, neerslag), disjunct
+  met Stof, Stofgroep, Organisme en Materiaal. De definitie en scopeNote van <code>csor:Variabele</code> zijn
+  aangepast: Windrichting en Windsnelheid zijn niet langer een eigenschap-als-variabele, maar een
+  fenomeen (wind) met de grootheid in het label. Aanleiding: review van de analysedocumenten
+  (<code>documents/REVIEW.md</code> §3.3). Het Domein-document noemde windrichting een observatiekenmerk.</li>
+<li><code>csor-criteria.ttl</code>: <code>csor:Fenomeen</code> is toegelaten in de codelijst variabele en is een kandidaat
+  in de taalkundige stap.</li>
+</ul>
+<h2 id="02-2026-12-11">0.2 — 2026-12-11<a class="headerlink" href="#02-2026-12-11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>srt:stof-cas</code> van hard naar signaal, en enkel nog voor variabelen zonder InChIKey. Reden: een
+  CAS-nummer identificeert ook mineralen, UVCB's en micro-organismen. In het register beslisten
+  het nummer alleen 51 variabelen, waaronder V_1357 '= PFOStotaal - PFOS' (een afleiding) en V_2243
+  'testvariabele ZS' (te verwijderen). Die 51 gaan nu naar de taalkundige stap.</li>
+</ul>
+<h2 id="01-2026-12-11">0.1 — 2026-12-11<a class="headerlink" href="#01-2026-12-11" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>csor.ttl</code>: klassen, properties, restricties en definities overgenomen uit
+  <code>csor-testing/model_herwerking/ontologie/csor-model.ttl</code> (2026-11-18), zonder open modelvragen en
+  zonder verwijzingen naar bevindingen.</li>
+<li><code>csor-criteria.ttl</code>: eerste versie. Bestemmingen buiten CSOR, toegelaten klassen per codelijst,
+  17 criteria: 12 hard, 4 standaard, 1 signaal (vanaf 0.2: 11 hard, 2 signaal).</li>
+<li><code>OPEN_VRAGEN.md</code>: de 58 open modelvragen (29 termen) uit de editorialNotes van csor-model.ttl.</li>
+<li>Overgang: <code>standaard</code> (SWB_1) blijft toegelaten in de soort waardebepaling (<code>srt:GeenBeperking</code>).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Terug naar boven
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../iadopt/" class="md-footer__link md-footer__link--prev" aria-label="Vorige: I-ADOPT en SOSA">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Vorige
+              </span>
+              <div class="md-ellipsis">
+                I-ADOPT en SOSA
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "search.highlight", "search.suggest", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Gekopieerd naar klembord", "clipboard.copy": "Kopi\u00ebren naar klembord", "search.result.more.one": "1 extra overeenkomst op deze pagina", "search.result.more.other": "# extra overeenkomsten op deze pagina", "search.result.none": "Geen overeenkomende documenten", "search.result.one": "1 overeenkomende document", "search.result.other": "# overeenkomende documenten", "search.result.placeholder": "Typ om te beginnen met zoeken", "search.result.term.missing": "Ontbreekt", "select.version": "Selecteer versie"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
