@@ -179,6 +179,20 @@ Werkwijze: een vraag verdwijnt hier zodra er een beslissing is en `csor.ttl` (en
   volgt nog niet: wordt het 'atmosferische depositie'? (2) Calcium, Kalium, Magnesium, Natrium in
   regen hebben een andere variabele dan 'Calcium, tweewaardig' enz. in wet-only: ook dubbel?
   (3) P_3112 'Volume in regen' (variabele V_703 Volume, in review): de hoeveelheid neerslag?
+- [ ] Hiërarchie tussen dragers (2026-12-15, voor het team; nota "CSOR: hiërarchie tussen dragers").
+  DR_11 regen staat als Review in `beslissingen.csv`; de parameters blijven op DR_15 + SWB_93.
+  (a) advies: hiërarchie voor het staal, parameters alleen op het brede niveau:
+  ```turtle
+  dr:DR_11  skos:broader dr:DR_15 ;
+      skos:scopeNote "Soort neerslag: kenmerk van het staal, niet op een parameter."@nl .
+  par:P_2833  csor:heeftDrager dr:DR_15 .
+  [] a sosa:Sample ; csor:heeftDrager dr:DR_11 .   # bij de observatie
+  ```
+  (b) parameters op elk niveau (`par:P_2830 csor:heeftDrager dr:DR_11`): de 21 dubbels komen terug.
+  (c) geen hiërarchie: DR_11 `owl:deprecated true ; dcterms:isReplacedBy dr:DR_15`.
+  Bij (a): DR_11 naar de whitelist en een nieuw criterium 'parameter met een smallere drager =
+  misplaatst'. Zelfde opbouw mogelijk voor water (oppervlaktewater, grondwater, afvalwater onder DR_1).
+  Atmosferische depositie komt niet onder lucht (stroom van lucht naar het oppervlak, geen deel ervan).
 
 ## `csor:FractieOfVorm`
 

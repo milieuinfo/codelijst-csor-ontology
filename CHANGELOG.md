@@ -69,11 +69,15 @@ van de pipeline toont in `output/verschil.csv` welke elementen daardoor verschui
   (SWB_1 standaard vervangen, een andere soort waardebepaling blijft ernaast); de labels van hun
   parameteraspecten volgen ('(nat in atmosferische depositie)'). Parameterlabels nog niet aangepast.
 - Regen (keuze b, gebruiker): regen (DR_11) is natte atmosferische depositie; de soort neerslag is
-  een kenmerk van het staal (zoals oppervlaktewater bij water), geen drager en geen hiërarchie
-  (broader/narrower afgewezen). `csor.ttl`: zin in de scopeNote van `csor:Drager`. Correcties: 21
+  een kenmerk van het staal (zoals oppervlaktewater bij water), geen drager op de parameter
+  (een hiërarchie voor het staal is open voor het team). `csor.ttl`: zin in de scopeNote van `csor:Drager`. Correcties: 21
   parameters in regen vallen samen met een parameter in wet-only depositie en worden verouderd
   (`dcterms:isReplacedBy`); 22 dubbele parameteraspecten idem; 24 andere parameteraspecten verhuizen
   naar de wet-only-parameter; alle 67 regenparameters krijgen DR_15 + SWB_93.
+- DR_11 regen naar Review (gebruiker): of de dragers een hiërarchie krijgen (regen als smallere drager
+  voor het staal, `skos:broader` DR_15) beslist het team; zie OPEN_VRAGEN.md. De regenbeslissing zelf
+  blijft. `csor.ttl`: regen niet langer als voorbeeld van een drager (definitie Drager, scopeNote
+  Fenomeen).
 - s04: nieuwe ijkstatus 'verouderd' als zonder modellen geen enkel oordeel met de huidige prompt in
   de cache staat (de definities zijn gewijzigd). Vroeger gaf dat 'gezakt' en ging alle modeluitvoer
   naar review. s05 gebruikt dan de consensus van de vorige modelrun, gemarkeerd als verouderd.
