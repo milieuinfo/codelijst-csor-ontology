@@ -14,30 +14,20 @@ hooks:
 theme:
   name: material
   language: nl
+  font: false            # geen Google Fonts; de stijl gebruikt systeemlettertypes zoals de W3C
+  icon:
+    logo: material/graph-outline
   features:
-    - navigation.sections
     - navigation.indexes
     - navigation.top
-    - navigation.footer
     - search.highlight
     - search.suggest
     - content.code.copy
     - toc.follow
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: teal
-      toggle:
-        icon: material/weather-night
-        name: Donker thema
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: teal
-      toggle:
-        icon: material/weather-sunny
-        name: Licht thema
+    scheme: default
+    primary: custom
+    accent: custom
 
 extra_css:
   - stylesheets/extra.css
@@ -49,6 +39,7 @@ plugins:
 markdown_extensions:
   - admonition
   - attr_list
+  - md_in_html
   - tables
   - toc:
       permalink: true

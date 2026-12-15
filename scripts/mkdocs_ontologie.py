@@ -82,7 +82,8 @@ def tekst(g: Graph, s, p) -> str | None:
 
 
 def escape(t: str) -> str:
-    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("*", r"\*")
+    return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("*", r"\*").replace("|", r"\|").replace("\n", " "))
 
 
 def kardinaliteit(soort: str, n: int) -> tuple[str, str]:
@@ -218,23 +219,31 @@ def linkify(o: Ontologie, t: str, vanuit: str) -> str:
 # Pagina's
 # --------------------------------------------------------------------------------------------
 
-def blok(o, x, pred, titel, soort, vanuit):
-    t = tekst(o.g, x, pred)
-    if not t:
-        return ""
-    inhoud = linkify(o, t, vanuit).replace("\n", "\n    ")
-    return f'!!! {soort} "{titel}"\n\n    {inhoud}\n\n'
+def term_tabel(rijen) -> str:
+    """Definitietabel in de stijl van de W3C-vocabularia: kop links, waarde rechts."""
+    uit = ['<div class="term-def" markdown>', "", "| | |", "|---|---|"]
+    for kop, waarde in rijen:
+        if waarde:
+            uit.append(f"| {kop} | {waarde} |")
+    uit += ["", "</div>", ""]
+    return "\n".join(uit)
 
 
-def tekstblokken(o, x, vanuit):
-    uit = ""
-    uit += blok(o, x, SKOS.definition, "Definitie (normatief)", "abstract", vanuit)
-    uit += blok(o, x, SKOS.scopeNote, "Toelichting", "info", vanuit)
-    uit += blok(o, x, SKOS.example, "Voorbeelden", "example", vanuit)
-    c = tekst(o.g, x, RDFS.comment)
-    if c:
-        uit += f"## Beschrijving\n\n{linkify(o, c, vanuit)}\n\n"
-    return uit
+def tekstrijen(o, x, vanuit) -> list:
+    def t(pred):
+        w = tekst(o.g, x, pred)
+        return linkify(o, w, vanuit) if w else None
+
+    return [
+        ("Definitie", t(SKOS.definition)),
+        ("Toelichting", t(SKOS.scopeNote)),
+        ("Voorbeelden", t(SKOS.example)),
+        ("Opmerking", t(RDFS.comment)),
+    ]
+
+
+def lijst(o, iris, vanuit, sep=", ") -> str:
+    return sep.join(link(o, i, vanuit) for i in iris)
 
 
 def mermaid_id(iri) -> str:
@@ -243,49 +252,47 @@ def mermaid_id(iri) -> str:
 
 def klasse_pagina(o: Ontologie, k) -> str:
     v = "klassen"
-    regels = [f"# {o.label(k)}\n"]
-    regels.append(f"`{curie(k)}` · {GROEP_ENKELVOUD[o.groep(k)]}\n")
-    regels.append(f"**IRI:** <{k}>\n")
-    regels.append(tekstblokken(o, k, v))
-
+    rs = o.restricties.get(k, [])
     sup = o.superklassen(k)
     sub = o.subklassen(k)
-    if sup or sub:
-        regels.append("## Hiërarchie\n")
-        if sup:
-            regels.append("**Superklassen:** " + ", ".join(link(o, s, v) for s in sup) + "\n")
-        if sub:
-            regels.append("**Deelklassen:** " + ", ".join(link(o, s, v) for s in sub) + "\n")
+    disj = [m for groep in o.disjunct if k in groep for m in groep if m != k]
+    regels = [f"# Klasse: {o.label(k)}\n"]
+    regels.append(term_tabel(
+        [("IRI", f"`{k}`"), ("Soort", GROEP_ENKELVOUD[o.groep(k)])]
+        + tekstrijen(o, k, v)
+        + [
+            ("Subklasse van", lijst(o, sup, v)),
+            ("Superklasse van", lijst(o, sub, v)),
+            ("Disjunct met", lijst(o, disj, v)),
+        ]
+    ))
 
-    rs = o.restricties.get(k, [])
     if rs:
         regels.append("## Restricties\n")
         regels.append("| Eigenschap | Kardinaliteit | Bereik |")
         regels.append("|---|---|---|")
         for p, soort, n in rs:
-            bereik = ", ".join(link(o, b, v) for b in o.bereik(p)) or "–"
+            bereik = lijst(o, o.bereik(p), v) or "–"
             regels.append(f"| {link(o, p, v)} | {kardinaliteit(soort, n)[0]} | {bereik} |")
         regels.append("")
 
     met_domein = [p for p in o.eigenschappen if k in o.domein(p)
                   and p not in {q for q, _, _ in rs}]
     if met_domein:
-        regels.append("## Eigenschappen met dit domein\n")
+        regels.append("## In domein van\n")
         regels.append("| Eigenschap | Bereik |")
         regels.append("|---|---|")
         for p in met_domein:
-            bereik = ", ".join(link(o, b, v) for b in o.bereik(p)) or "–"
-            regels.append(f"| {link(o, p, v)} | {bereik} |")
+            regels.append(f"| {link(o, p, v)} | {lijst(o, o.bereik(p), v) or '–'} |")
         regels.append("")
 
     inkomend = [p for p in o.eigenschappen if k in o.bereik(p)]
     if inkomend:
-        regels.append("## Eigenschappen met deze klasse als bereik\n")
+        regels.append("## In bereik van\n")
         regels.append("| Eigenschap | Gebruikt op |")
         regels.append("|---|---|")
         for p in inkomend:
-            op = ", ".join(link(o, d, v) for d in o.gebruikt_op(p)) or "–"
-            regels.append(f"| {link(o, p, v)} | {op} |")
+            regels.append(f"| {link(o, p, v)} | {lijst(o, o.gebruikt_op(p), v) or '–'} |")
         regels.append("")
 
     # klein diagram met de uitgaande objectrelaties
@@ -296,53 +303,34 @@ def klasse_pagina(o: Ontologie, k) -> str:
                 pijlen.append(
                     f'    {mermaid_id(k)} --> "{kardinaliteit(soort, n)[1]}" {mermaid_id(b)} : {lokaal(p)}'
                 )
-    for s in sub:
-        pijlen.append(f"    {mermaid_id(k)} <|-- {mermaid_id(s)}")
-    for s in sup:
-        if is_csor(s):
-            pijlen.append(f"    {mermaid_id(s)} <|-- {mermaid_id(k)}")
+    for s_ in sub:
+        pijlen.append(f"    {mermaid_id(k)} <|-- {mermaid_id(s_)}")
+    for s_ in sup:
+        if is_csor(s_):
+            pijlen.append(f"    {mermaid_id(s_)} <|-- {mermaid_id(k)}")
     if pijlen:
         regels.append("## Diagram\n")
         regels.append("```mermaid\nclassDiagram\n" + "\n".join(pijlen) + "\n```\n")
-
-    disj = [m for groep in o.disjunct if k in groep for m in groep if m != k]
-    if disj:
-        regels.append("## Disjunct met\n")
-        regels.append(", ".join(link(o, d, v) for d in disj) + "\n")
 
     return "\n".join(regels)
 
 
 def eigenschap_pagina(o: Ontologie, p) -> str:
     v = "eigenschappen"
-    regels = [f"# {o.label(p)}\n"]
-    regels.append(f"`{curie(p)}` · {o.soort(p)}\n")
-    regels.append(f"**IRI:** <{p}>\n")
-
-    regels.append("| | |")
-    regels.append("|---|---|")
-    dom = o.domein(p)
-    if dom:
-        regels.append("| Domein | " + ", ".join(link(o, d, v) for d in dom) + " |")
-    op = o.gebruikt_op(p)
-    if op:
-        regels.append("| Gebruikt op | " + ", ".join(link(o, d, v) for d in op) + " |")
     ber = o.bereik(p)
-    if ber:
-        sep = " of " if len(ber) > 1 else ""
-        regels.append("| Bereik | " + sep.join(link(o, b, v) for b in ber) + " |")
-    sup = list(o.g.objects(p, RDFS.subPropertyOf))
-    if sup:
-        regels.append("| Deeleigenschap van | " + ", ".join(link(o, s, v) for s in sup) + " |")
-    sub = sorted(o.g.subjects(RDFS.subPropertyOf, p), key=str)
-    if sub:
-        regels.append("| Deeleigenschappen | " + ", ".join(link(o, s, v) for s in sub) + " |")
-    inv = o.inverse(p)
-    if inv:
-        regels.append("| Inverse van | " + ", ".join(link(o, i, v) for i in inv) + " |")
-    regels.append("")
-
-    regels.append(tekstblokken(o, p, v))
+    regels = [f"# Eigenschap: {o.label(p)}\n"]
+    regels.append(term_tabel(
+        [("IRI", f"`{p}`"), ("Soort", f"`owl:{o.soort(p)}`" if o.soort(p) != "Property" else "`rdf:Property`")]
+        + tekstrijen(o, p, v)
+        + [
+            ("Domein", lijst(o, o.domein(p), v)),
+            ("Gebruikt op", lijst(o, o.gebruikt_op(p), v)),
+            ("Bereik", lijst(o, ber, v, sep=" of ")),
+            ("Subeigenschap van", lijst(o, o.g.objects(p, RDFS.subPropertyOf), v)),
+            ("Supereigenschap van", lijst(o, sorted(o.g.subjects(RDFS.subPropertyOf, p), key=str), v)),
+            ("Inverse van", lijst(o, o.inverse(p), v)),
+        ]
+    ))
 
     rij = [(k, soort, n) for k, rs in o.restricties.items() for (q, soort, n) in rs if q == p]
     if rij:
@@ -440,12 +428,13 @@ def diagram(o: Ontologie) -> str:
 
 def diagram_pagina(o: Ontologie) -> str:
     return (
+        "---\nhide:\n  - navigation\n  - toc\n---\n\n"
         "# Klassendiagram\n\n"
         "Het diagram toont de klassen van de ontologie met hun overerving en de relaties uit de "
         "kardinaliteitsrestricties en `rdfs:domain`/`rdfs:range`. Datatype-eigenschappen staan als "
         "attribuut in de klasse. Eigenschappen zonder restrictie of domein (bv. "
         "`csor:heeftAfleiding`) ontbreken.\n\n"
-        "!!! tip\n\n    Klik op het diagram en gebruik de zoomfunctie van de browser; elke klasse heeft "
+        "!!! tip\n\n    Gebruik de zoomfunctie van de browser om details te lezen. Elke klasse heeft "
         "ook een eigen pagina met een kleiner diagram.\n\n"
         f"```mermaid\n{diagram(o)}\n```\n"
     )
@@ -503,6 +492,18 @@ def iadopt_pagina(o: Ontologie) -> str:
     return "\n".join(regels)
 
 
+MAANDEN = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus",
+           "september", "oktober", "november", "december"]
+
+
+def lange_datum(d) -> str:
+    try:
+        v = d.toPython()
+        return f"{v.day} {MAANDEN[v.month - 1]} {v.year}"
+    except Exception:
+        return str(d)
+
+
 def index_pagina(o: Ontologie) -> str:
     g = o.g
     ont = URIRef(CSOR)
@@ -512,46 +513,67 @@ def index_pagina(o: Ontologie) -> str:
     gewijzigd = g.value(ont, DCTERMS.modified)
     n_obj = sum(1 for p in o.eigenschappen if o.soort(p) == "ObjectProperty")
     n_dat = sum(1 for p in o.eigenschappen if o.soort(p) == "DatatypeProperty")
-    return f"""# {titel}
+    datum = lange_datum(gewijzigd) if gewijzigd else ""
+    repo = "https://github.com/milieuinfo/codelijst-csor-ontology"
+    return f"""---
+hide:
+  - navigation
+---
+
+<div class="spec-head" markdown>
+
+# {titel}
+
+<p class="spec-status">Werkversie {versie or ''} — {datum}</p>
+
+<dl>
+<dt>Namespace</dt>
+<dd><code>{CSOR}</code> (prefix <code>csor:</code>)</dd>
+<dt>Deze versie</dt>
+<dd>{versie or '–'}, laatst gewijzigd {datum or '–'}</dd>
+<dt>Downloads</dt>
+<dd><a href="downloads/csor.ttl">Turtle</a> · <a href="downloads/csor.nt">N-Triples</a> · <a href="downloads/csor.jsonld">JSON-LD</a></dd>
+<dt>Bron</dt>
+<dd><a href="{repo}">{repo.removeprefix("https://")}</a></dd>
+<dt>Wijzigingen</dt>
+<dd><a href="changelog/">Changelog</a></dd>
+</dl>
+
+</div>
+
+---
+
+## Samenvatting {{: .no-num }}
 
 {escape(commentaar)}
 
-| | |
+## Status van dit document {{: .no-num }}
+
+Dit is een werkversie van de CSOR-ontologie. De ontologie wordt iteratief verfijnd: de
+`skos:definition` van elke klasse is normatief, en de sorteerpipeline van dit project toetst
+elk element van de CSOR-codelijsten aan die definitie, de `skos:scopeNote` en de `skos:example`.
+Een definitie aanscherpen verandert dus meteen de toetsing. Wijzigingen staan in de
+[changelog](changelog.md).
+
+Deze pagina's worden gegenereerd uit `csor.ttl`. Opmerkingen en voorstellen zijn welkom als
+issue in de [GitHub-repository]({repo}/issues).
+
+## Inhoud {{: .no-num }}
+
+<ol class="toc">
+<li><a href="model/">Het model</a>: hoe CSOR een observatie opdeelt in variabele, drager, soort waardebepaling en aspect</li>
+<li><a href="klassen/">Klassen</a> ({len(o.klassen)})</li>
+<li><a href="eigenschappen/">Eigenschappen</a> ({len(o.eigenschappen)}: {n_obj} object, {n_dat} datatype)</li>
+<li><a href="diagram/">Klassendiagram</a></li>
+<li><a href="iadopt/">Alignering met I-ADOPT en SOSA</a></li>
+<li><a href="changelog/">Wijzigingen</a></li>
+</ol>
+
+## Namespaces {{: .no-num }}
+
+| Prefix | Namespace |
 |---|---|
-| Namespace | `{CSOR}` |
-| Prefix | `csor:` |
-| Versie | {versie or '–'} |
-| Laatst gewijzigd | {gewijzigd or '–'} |
-| Klassen | [{len(o.klassen)}](klassen/index.md) |
-| Eigenschappen | [{len(o.eigenschappen)}](eigenschappen/index.md) ({n_obj} object, {n_dat} datatype) |
-| Triples | {len(g)} |
-
-## Inhoud
-
-- [Het model](model.md): hoe CSOR een observatie opdeelt in variabele, drager, soort
-  waardebepaling en aspect.
-- [Klassen](klassen/index.md) en [eigenschappen](eigenschappen/index.md): per term de
-  normatieve definitie, toelichting, voorbeelden en restricties.
-- [Klassendiagram](diagram.md): het volledige model in één beeld.
-- [I-ADOPT en SOSA](iadopt.md): de alignering met externe vocabularia.
-- [Wijzigingen](changelog.md).
-
-## Downloads
-
-| Formaat | Bestand |
-|---|---|
-| Turtle | [csor.ttl](downloads/csor.ttl) |
-| N-Triples | [csor.nt](downloads/csor.nt) |
-| JSON-LD | [csor.jsonld](downloads/csor.jsonld) |
-
-!!! note "Normatieve definities"
-
-    De `skos:definition` van elke klasse is normatief: de sorteerpipeline van dit project
-    toetst elk element van de CSOR-codelijsten aan die definitie, de `skos:scopeNote` en de
-    `skos:example`. Een definitie aanscherpen verandert dus meteen de toetsing.
-
-*Deze site wordt gegenereerd uit `csor.ttl`; pas de ontologie aan, niet de pagina's.*
-"""
+""" + "\n".join(f"| `{p}` | `{ns}` |" for p, ns in PREFIXEN.items()) + "\n"
 
 
 # --------------------------------------------------------------------------------------------
